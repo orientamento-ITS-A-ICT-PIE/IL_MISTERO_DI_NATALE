@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xmas Debug Challenge // 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #121215;
+      --panel-bg: #1a1a1f;
+      --tab-inactive: #141418;
+      --border-color: #2d2d36;
+      --text-main: #d4d4d4;
+      --kw-pink: #f92672;
+      --fn-green: #a6e22e;
+      --type-cyan: #66d9ef;
+      --str-yellow: #e6db74;
+      --num-purple: #ae81ff;
+      --star-gold: #ffd166;
+      --trunk-red: #e05a6d;
+      --accent-mint: #49E2B2;
+      --error-red: #ff5f56;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Fira Code', monospace;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ide-window {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 620px;
+      background: rgba(24, 24, 29, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .ide-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #1f1f25;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.74rem;
+      color: #8e8e9e;
+    }
+
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .ide-tabs {
+      display: flex;
+      background: var(--tab-inactive);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 12px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border-color);
+      color: #888898;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:last-child { border-right: none; }
+
+    .tab-btn.active {
+      background: var(--panel-bg);
+      color: #ffffff;
+      border-top: 2px solid var(--accent-mint);
+      font-weight: 600;
+    }
+
+    .tab-btn:hover:not(.active) { background: #1c1c22; color: #ccc; }
+
+    .badge-pulse {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--star-gold);
+      box-shadow: 0 0 8px var(--star-gold);
+    }
+
+    .view-panel { display: none; padding: 20px 14px; }
+    .view-panel.active { display: block; }
+
+    .readme-content {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #dcdce2;
+      padding: 4px 8px;
+    }
+
+    .readme-content h2 {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.05rem;
+      color: var(--accent-mint);
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 6px;
+    }
+
+    .readme-content p { margin-bottom: 12px; }
+
+    .puzzle-box {
+      background: #131317;
+      border: 1px solid #2e2e38;
+      border-left: 3px solid var(--star-gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .puzzle-box h3 {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      color: var(--star-gold);
+      margin-bottom: 6px;
+    }
+
+    .puzzle-box ul { padding-left: 18px; font-size: 0.86rem; }
+    .puzzle-box li { margin-bottom: 8px; }
+
+    .code-pill {
+      font-family: 'Fira Code', monospace;
+      background: #25252e;
+      color: var(--type-cyan);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+
+    .tree-stage {
+      text-align: center;
+      overflow-x: auto;
+      padding: 6px 0 12px;
+    }
+
+    pre#ascii-tree {
+      display: inline-block;
+      text-align: center;
+      font-family: 'Fira Code', monospace;
+      font-size: clamp(0.60rem, 2.55vw, 0.90rem);
+      line-height: 1.55;
+      white-space: pre;
+    }
+
+    .code-slot {
+      font-family: 'Fira Code', monospace;
+      font-size: inherit;
+      font-weight: 700;
+      background: #282833;
+      color: var(--star-gold);
+      border: 1px dashed var(--star-gold);
+      border-radius: 4px;
+      padding: 1px 4px;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .code-slot:focus {
+      background: #323242;
+      border-style: solid;
+      box-shadow: 0 0 10px rgba(255, 209, 102, 0.35);
+    }
+
+    .code-slot.valid {
+      background: rgba(73, 226, 178, 0.14);
+      color: var(--accent-mint);
+      border: 1px solid var(--accent-mint);
+    }
+
+    .code-slot.invalid {
+      background: rgba(255, 95, 86, 0.18);
+      color: var(--error-red);
+      border: 1px solid var(--error-red);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .star {
+      color: #555562;
+      font-size: 1.6em;
+      display: inline-block;
+      transition: all 0.5s ease;
+    }
+    .star.lit {
+      color: var(--star-gold);
+      animation: pulseStar 1.8s infinite ease-in-out;
+      text-shadow: 0 0 14px rgba(255, 209, 102, 0.85);
+    }
+
+    @keyframes pulseStar {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22) rotate(8deg); }
+    }
+
+    .leaf { color: #7a8288; }
+    .kw { color: var(--kw-pink); }
+    .fn { color: var(--fn-green); }
+    .type { color: var(--type-cyan); }
+    .str { color: var(--str-yellow); }
+    .num { color: var(--num-purple); }
+    .trunk { color: var(--trunk-red); font-weight: 700; }
+
+    .ornament { transition: color 0.3s, text-shadow 0.3s; }
+    .blink-1 { color: #ff5f56; text-shadow: 0 0 8px #ff5f56; }
+    .blink-2 { color: #49E2B2; text-shadow: 0 0 8px #49E2B2; }
+    .blink-3 { color: #ffd166; text-shadow: 0 0 8px #ffd166; }
+    .blink-4 { color: #66d9ef; text-shadow: 0 0 8px #66d9ef; }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 16px 14px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      background: #25252e;
+      color: var(--accent-mint);
+      border: 1px solid #3a3a46;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-mint);
+      color: #111;
+      border-color: var(--accent-mint);
+    }
+
+    .action-btn.secondary { color: #c5c5d2; }
+    .action-btn.secondary:hover { background: #383844; color: #fff; border-color: #555; }
+
+    .console-output {
+      margin: 0 16px 16px;
+      padding: 12px 14px;
+      background: #101013;
+      border: 1px solid #292932;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      min-height: 54px;
+      color: #a8a8b8;
+    }
+
+    .console-output.error { border-color: rgba(255, 95, 86, 0.5); color: var(--error-red); }
+    .console-output.success { border-color: rgba(73, 226, 178, 0.5); color: var(--accent-mint); }
+
+    /* Reward Card */
+    .reward-section {
+      display: none;
+      margin: 0 16px 18px;
+      padding: 18px 16px;
+      background: linear-gradient(145deg, #1d2228, #16181d);
+      border: 1px solid var(--accent-mint);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .reward-section.unlocked {
+      display: block;
+      animation: giftThrow 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes giftThrow {
+      0% { opacity: 0; transform: scale(0.35) rotate(-8deg) translateY(30px); }
+      70% { opacity: 1; transform: scale(1.03) rotate(1deg) translateY(0); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+    }
+
+    .reward-badge {
+      display: inline-block;
+      background: rgba(73, 226, 178, 0.15);
+      color: var(--accent-mint);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .reward-media {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #ffffff 45%, #dbeafe 100%);
+      border: 2px solid var(--accent-mint);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+    }
+
+    .reward-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .reward-title {
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .reward-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: #c2c9d4;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    /* Box Link Regalo sotto l'immagine */
+    .gift-link-box {
+      background: #111318;
+      border: 1px dashed var(--star-gold);
+      border-radius: 10px;
+      padding: 14px 12px;
+      margin-top: 8px;
+    }
+
+    .gift-link-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      color: var(--star-gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .gift-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #49E2B2, #2dc997);
+      color: #0d1114;
+      text-decoration: none;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(73, 226, 178, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .gift-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(73, 226, 178, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow-canvas"></canvas>
+
+  <main class="ide-window">
+    <div class="ide-topbar">
+      <div class="dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span>xmas-repo // v1.0</span>
+      <span id="status-badge" style="color: #ffbd2e;">● 3 BUGS FOUND</span>
+    </div>
+
+    <div class="ide-tabs">
+      <button class="tab-btn active" data-tab="code-view">
+        <span>🎄 xmas_holidays.java</span>
+      </button>
+      <button class="tab-btn" data-tab="readme-view">
+        <span class="badge-pulse"></span>
+        <span>📖 README.md</span>
+      </button>
+    </div>
+
+    <!-- PANNELLO 1: CODICE COMPILABILE -->
+    <section id="code-view" class="view-panel active">
+      <div class="tree-stage">
+        <pre id="ascii-tree">
+<span class="star" id="tree-star">*</span>
+<span class="leaf">/\</span>
+<span class="leaf">//\\</span>
+<span class="leaf">///\\\</span>
+<span class="leaf">////\\\\</span>
+<span class="kw">import</span> <span class="type">javac.io</span>;
+<span class="kw">import</span> <span class="type">javac.xmas</span>;
+<span class="kw">class</span> <span class="type">XmasHolidays</span> {
+<span class="type">String</span> <span class="fn">countDown</span>(dd) {
+<span class="kw">return</span>((<input type="text" id="slot-1" class="code-slot" maxlength="2" size="2" placeholder="??" aria-label="Giorno di Natale">)-dd)*<span class="num">24</span> + <span class="str">'h'</span>;
+}<span class="kw">void</span> <span class="fn">toSanta</span>(<span class="type">String</span> gift){
+<span class="fn">send</span>(<span class="str">"Dear "</span> + <input type="text" id="slot-2" class="code-slot" maxlength="7" size="6" placeholder="?????" aria-label="Destinatario"> + gift);
+}<span class="kw">public boolean</span> <span class="fn">doesSantaExist</span>(){
+<span class="kw">while</span>(<input type="text" id="slot-3" class="code-slot" maxlength="5" size="5" placeholder="????" aria-label="Booleano">) <span class="kw">return true</span>; <span class="kw">continue</span>;
+}<span class="kw">void</span> <span class="fn">IwantXmasBack</span>() {<span class="kw">return false</span>}}}
+<span class="trunk">||||||</span>
+<span class="trunk">||||||</span>
+        </pre>
+      </div>
+
+      <div class="controls">
+        <button class="action-btn" id="btn-compile">▶ Compila & Run</button>
+        <button class="action-btn secondary" id="btn-go-readme">📖 Leggi README.md</button>
+      </div>
+    </section>
+
+    <!-- PANNELLO 2: README CON PUZZLE -->
+    <section id="readme-view" class="view-panel">
+      <div class="readme-content">
+        <h2># 🎅 Operazione: Salva il Natale!</h2>
+        <p>
+          Oh no! Il codice dell'albero di Natale in <span class="code-pill">xmas_holidays.java</span> è corrotto e non riesce a compilare. 
+          Risolvi i <strong>3 indovinelli</strong> qui sotto e inserisci i valori mancanti direttamente nei rami dell'albero!
+        </p>
+
+        <div class="puzzle-box">
+          <h3>// 🧩 Puzzle 1 — Il Countdown (Riga 10)</h3>
+          <ul>
+            <li>La funzione <span class="code-pill">countDown(dd)</span> calcola quante ore mancano al giorno di Natale.</li>
+            <li>Qual è il numero del giorno di dicembre in cui si festeggia Natale? <em>(Inserisci solo il numero a 2 cifre)</em>.</li>
+          </ul>
+        </div>
+
+        <div class="puzzle-box">
+          <h3>// 🦌 Puzzle 2 — Il Destinatario (Riga 12)</h3>
+          <ul>
+            <li>Nella funzione <span class="code-pill">toSanta(gift)</span> manca la variabile stringa del destinatario al Polo Nord.</li>
+            <li>In inglese si chiama <em>"____ Claus"</em> (5 lettere, iniziali o minuscolo vanno bene!).</li>
+          </ul>
+        </div>
+
+        <div class="puzzle-box">
+          <h3>// ✨ Puzzle 3 — La Logica del Natale (Riga 14)</h3>
+          <ul>
+            <li>Affinché il ciclo <span class="code-pill">while(???) return true;</span> restituisca vero e confermi che Babbo Natale esiste, quale valore <strong>booleano</strong> devi inserire?</li>
+            <li><em>Suggerimento:</em> l'opposto di <span class="code-pill">false</span>.</li>
+          </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 14px;">
+          <button class="action-btn" id="btn-back-code">← Torna all'Albero e Compila</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSOLE DI DEBUG -->
+    <div class="console-output" id="console-output">
+      > [COMPILER] Trovati 3 parametri mancanti (??) in xmas_holidays.java.<br>
+      > Apri il tab <strong>README.md</strong> per risolvere il puzzle!
+    </div>
+
+    <!-- PREMIO SBLOCCATO + LINK AL TOOL CARTOLINE -->
+    <div class="reward-section" id="reward-section">
+      <div class="reward-badge">✓ BUILD SUCCEEDED — PAYLOAD DECRYPTED</div>
+      <div class="reward-media" id="reward-media-container"></div>
+      <div class="reward-title">TIENI, PRENDI QUESTO REGALO! 🎁🎄</div>
+      <p class="reward-sub">
+        Codice compilato al 100% senza bug! Buone vacanze di Natale a tutti: staccate la spina, ricaricate le batterie e godetevi le feste!
+      </p>
+
+      <!-- Link al generatore di cartoline per i ragazzi -->
+      <div class="gift-link-box">
+        <div class="gift-link-label">✨ Ecco qui il tuo regalo:</div>
+        <a href="crea-cartolina.html" class="gift-cta-btn">
+          🎄 Crea la tua Cartolina Natalizia Digitale →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".view-panel");
+
+    function switchTab(targetId) {
+      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === targetId));
+      panels.forEach(p => p.classList.toggle("active", p.id === targetId));
+    }
+
+    tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.getElementById("btn-go-readme").addEventListener("click", () => switchTab("readme-view"));
+    document.getElementById("btn-back-code").addEventListener("click", () => switchTab("code-view"));
+
+    const slot1 = document.getElementById("slot-1");
+    const slot2 = document.getElementById("slot-2");
+    const slot3 = document.getElementById("slot-3");
+    const consoleOut = document.getElementById("console-output");
+    const statusBadge = document.getElementById("status-badge");
+    const treeStar = document.getElementById("tree-star");
+    const rewardSection = document.getElementById("reward-section");
+
+    let isSolved = false;
+
+    function checkHash(str, expected) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) === expected;
+    }
+
+    async function unlockEncryptedGift(k1, k2, k3) {
+      const secretKey = `${k1}|${k2}|${k3}`;
+      const response = await fetch("payload.dat");
+      if (!response.ok) throw new Error("File payload.dat non trovato");
+
+      const encryptedBuffer = await response.arrayBuffer();
+      const encrypted = new Uint8Array(encryptedBuffer);
+      const keyBytes = new TextEncoder().encode(secretKey);
+      const decrypted = new Uint8Array(encrypted.length);
+
+      for (let i = 0; i < encrypted.length; i++) {
+        const k = keyBytes[i % keyBytes.length] ^ ((i * 31) & 0xff);
+        decrypted[i] = encrypted[i] ^ k;
+      }
+
+      const blob = new Blob([decrypted], { type: "image/png" });
+      const objectUrl = URL.createObjectURL(blob);
+
+      const container = document.getElementById("reward-media-container");
+      const img = document.createElement("img");
+      img.src = objectUrl;
+      img.alt = "Regalo di Natale sbloccato!";
+      container.innerHTML = "";
+      container.appendChild(img);
+    }
+
+    document.getElementById("btn-compile").addEventListener("click", () => {
+      [slot1, slot2, slot3].forEach(s => s.classList.remove("valid", "invalid"));
+      consoleOut.className = "console-output";
+
+      const v1 = slot1.value.trim().toLowerCase();
+      const v2 = slot2.value.trim().toLowerCase().replace(/['"]/g, "");
+      const v3 = slot3.value.trim().toLowerCase();
+
+      const ok1 = checkHash(v1, 1344880550);
+      const ok2 = checkHash(v2, 3199567676);
+      const ok3 = checkHash(v3, 1303515621);
+
+      slot1.classList.add(ok1 ? "valid" : "invalid");
+      slot2.classList.add(ok2 ? "valid" : "invalid");
+      slot3.classList.add(ok3 ? "valid" : "invalid");
+
+      consoleOut.innerHTML = "> Compiling xmas_holidays.java...";
+      statusBadge.textContent = "● COMPILING...";
+      statusBadge.style.color = "#66d9ef";
+
+      setTimeout(() => {
+        if (!ok1) {
+          consoleOut.classList.add("error");
+          consoleOut.innerHTML = `> [ERROR] Riga 10: valore '<span style="color:#fff">${v1 || "??"}</span>' non valido in countDown().<br>> Controlla il Puzzle 1 nel <strong>README.md</strong>!`;
+          statusBadge.textContent = "✖ BUILD FAILED";
+          statusBadge.style.color = "#ff5f56";
+          return;
+        }
+        if (!ok2) {
+          consoleOut.classList.add("error");
+          consoleOut.innerHTML = `> [ERROR] Riga 12: destinatario '<span style="color:#fff">${v2 || "?????"}</span>' sconosciuto in toSanta().<br>> Controlla il Puzzle 2 nel <strong>README.md</strong>!`;
+          statusBadge.textContent = "✖ BUILD FAILED";
+          statusBadge.style.color = "#ff5f56";
+          return;
+        }
+        if (!ok3) {
+          consoleOut.classList.add("error");
+          consoleOut.innerHTML = `> [ERROR] Riga 14: condizione '<span style="color:#fff">${v3 || "????"}</span>' non booleana in while().<br>> Controlla il Puzzle 3 nel <strong>README.md</strong>!`;
+          statusBadge.textContent = "✖ BUILD FAILED";
+          statusBadge.style.color = "#ff5f56";
+          return;
+        }
+
+        consoleOut.innerHTML = "> [DEBUG] Verifica sintassi... OK!<br>> [DECRYPT] Decifratura pacco regalo dal Polo Nord...";
+        
+        setTimeout(async () => {
+          try {
+            await unlockEncryptedGift(v1, v2, v3);
+            isSolved = true;
+            [slot1, slot2, slot3].forEach(s => s.setAttribute("readonly", true));
+            treeStar.classList.add("lit");
+            decorateTreeLights();
+
+            statusBadge.textContent = "★ RUNNING (0 ERRORS)";
+            statusBadge.style.color = "#49E2B2";
+
+            consoleOut.classList.add("success");
+            consoleOut.innerHTML = "> [SUCCESS] Pacco regalo decifrato e consegnato! 🎁";
+
+            rewardSection.classList.add("unlocked");
+            rewardSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (err) {
+            consoleOut.classList.add("error");
+            consoleOut.innerHTML = `> [ERROR] Assicurati che 'payload.dat' sia nella cartella del sito (${err.message}).`;
+          }
+        }, 650);
+      }, 450);
+    });
+
+    function decorateTreeLights() {
+      const pre = document.getElementById("ascii-tree");
+      pre.querySelectorAll(".leaf, .num, .str").forEach(el => {
+        el.classList.add("ornament");
+      });
+    }
+
+    setInterval(() => {
+      if (!isSolved) return;
+      document.querySelectorAll(".ornament").forEach(el => {
+        el.classList.remove("blink-1", "blink-2", "blink-3", "blink-4");
+        if (Math.random() < 0.45) {
+          el.classList.add("blink-" + (Math.floor(Math.random() * 4) + 1));
+        }
+      });
+    }, 500);
+
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let width, height, flakes;
+    const SNOW_CHARS = ["*", ".", "+", "·"];
+
+    function initSnow() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.floor((width * height) / 16000);
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        speedY: 0.4 + Math.random() * 1.0,
+        speedX: (Math.random() - 0.5) * 0.4,
+        char: SNOW_CHARS[Math.floor(Math.random() * SNOW_CHARS.length)],
+        size: 10 + Math.random() * 8,
+        alpha: 0.15 + Math.random() * 0.4
+      }));
+    }
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, width, height);
+      flakes.forEach(f => {
+        ctx.fillStyle = `rgba(215, 230, 245, ${isSolved ? Math.min(f.alpha + 0.3, 0.85) : f.alpha})`;
+        ctx.font = `${f.size}px 'Fira Code', monospace`;
+        ctx.fillText(f.char, f.x, f.y);
+
+        f.y += isSolved ? f.speedY * 1.8 : f.speedY;
+        f.x += f.speedX;
+
+        if (f.y > height + 10) { f.y = -10; f.x = Math.random() * width; }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      });
+      requestAnimationFrame(animateSnow);
+    }
+
+    window.addEventListener("resize", initSnow);
+    initSnow();
+    animateSnow();
+  </script>
+</body>
+</html>
