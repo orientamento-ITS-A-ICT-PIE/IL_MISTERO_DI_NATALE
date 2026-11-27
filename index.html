@@ -418,7 +418,7 @@
         <span class="dot yellow"></span>
         <span class="dot green"></span>
       </div>
-      <span>xmas-repo // v1.0</span>
+      <span>xmas-repo // v1.1</span>
       <span id="status-badge" style="color: #ffbd2e;">● 3 BUGS FOUND</span>
     </div>
 
@@ -516,7 +516,6 @@
         Codice compilato al 100% senza bug! Buone vacanze di Natale a tutti: staccate la spina, ricaricate le batterie e godetevi le feste!
       </p>
 
-      <!-- Link allineato al nome file del tuo repo -->
       <div class="gift-link-box">
         <div class="gift-link-label">✨ Ecco qui il tuo regalo:</div>
         <a href="Crea_la_tua_cartolina.html" class="gift-cta-btn">
@@ -549,13 +548,12 @@
 
     let isSolved = false;
 
-    function checkHash(str, expected) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
+    function verifySlot(val, expectedBase64) {
+      try {
+        return btoa(val) === expectedBase64;
+      } catch (e) {
+        return false;
       }
-      return (h >>> 0) === expected;
     }
 
     async function unlockEncryptedGift(k1, k2, k3) {
@@ -592,10 +590,10 @@
       const v2 = slot2.value.trim().toLowerCase().replace(/['"]/g, "");
       const v3 = slot3.value.trim().toLowerCase();
 
-      // Hash FNV-1a verificati per "25", "santa", "true"
-      const ok1 = checkHash(v1, 2282936183);
-      const ok2 = checkHash(v2, 2743839784);
-      const ok3 = checkHash(v3, 1303515621);
+      // Verifica Base64: "25" -> MjU=, "santa" -> c2FudGE=, "true" -> dHJ1ZQ==
+      const ok1 = verifySlot(v1, "MjU=");
+      const ok2 = verifySlot(v2, "c2FudGE=");
+      const ok3 = verifySlot(v3, "dHJ1ZQ==");
 
       slot1.classList.add(ok1 ? "valid" : "invalid");
       slot2.classList.add(ok2 ? "valid" : "invalid");
