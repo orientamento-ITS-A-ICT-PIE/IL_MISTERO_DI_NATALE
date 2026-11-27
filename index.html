@@ -3,26 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xmas Debug Challenge // 🎄</title>
+  <title>Xmas Challenge // ITS Academy ICT Piemonte</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #121215;
-      --panel-bg: #1a1a1f;
-      --tab-inactive: #141418;
-      --border-color: #2d2d36;
-      --text-main: #d4d4d4;
-      --kw-pink: #f92672;
-      --fn-green: #a6e22e;
-      --type-cyan: #66d9ef;
-      --str-yellow: #e6db74;
-      --num-purple: #ae81ff;
-      --star-gold: #ffd166;
-      --trunk-red: #e05a6d;
-      --accent-mint: #49E2B2;
-      --error-red: #ff5f56;
+      --bg-color: #0b0c10;
+      --panel-bg: #15171e;
+      --tab-inactive: #101116;
+      --border-color: #292c38;
+      --text-main: #e2e4ec;
+      --mint: #49E2B2;
+      --blue: #1E7DD3;
+      --pink: #E82888;
+      --gold: #ffd166;
+      --cyan: #66d9ef;
+      --green: #a6e22e;
+      --purple: #ae81ff;
+      --error: #ff5f56;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,35 +49,153 @@
       z-index: 0;
     }
 
+    /* ================= SCHERMATA INIZIALE SKILL CHECK ================= */
+    .gate-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 580px;
+      background: rgba(21, 23, 30, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(73, 226, 178, 0.1);
+      border: 1px solid rgba(73, 226, 178, 0.3);
+      color: var(--mint);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .gate-title {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1.45rem, 4.5vw, 1.95rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .gate-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: #a6abbe;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .skill-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .skill-options { grid-template-columns: 1fr; }
+    }
+
+    .skill-btn {
+      background: #101218;
+      border: 2px solid #2b2f3d;
+      border-radius: 14px;
+      padding: 20px 16px;
+      color: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-btn.easy:hover {
+      border-color: var(--mint);
+      background: rgba(73, 226, 178, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .skill-btn.hard:hover {
+      border-color: var(--pink);
+      background: rgba(232, 40, 136, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .skill-emoji { font-size: 1.8rem; }
+
+    .skill-name {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .skill-btn.easy .skill-name { color: var(--mint); }
+    .skill-btn.hard .skill-name { color: var(--pink); }
+
+    .skill-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: #9ba0b4;
+      line-height: 1.4;
+    }
+
+    /* ================= FINESTRA IDE PRINCIPALE ================= */
     .ide-window {
+      display: none;
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 620px;
-      background: rgba(24, 24, 29, 0.94);
+      max-width: 660px;
+      background: rgba(21, 23, 30, 0.95);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border-color);
       border-radius: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
       overflow: hidden;
     }
+
+    .ide-window.active { display: block; }
 
     .ide-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: #1f1f25;
+      background: #1b1e27;
       border-bottom: 1px solid var(--border-color);
-      font-size: 0.74rem;
-      color: #8e8e9e;
+      font-size: 0.73rem;
+      color: #8e93a6;
+      gap: 8px;
     }
 
-    .dots { display: flex; gap: 6px; }
+    .dots { display: flex; gap: 6px; align-items: center; }
     .dot { width: 10px; height: 10px; border-radius: 50%; }
     .dot.red { background: #ff5f56; }
     .dot.yellow { background: #ffbd2e; }
     .dot.green { background: #27c93f; }
+
+    .switch-mode-btn {
+      background: #262a36;
+      border: 1px solid #383d4e;
+      color: #cfd3e2;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .switch-mode-btn:hover { border-color: var(--mint); color: #fff; }
 
     .ide-tabs {
       display: flex;
@@ -92,7 +209,7 @@
       background: transparent;
       border: none;
       border-right: 1px solid var(--border-color);
-      color: #888898;
+      color: #888d9e;
       font-family: 'Fira Code', monospace;
       font-size: 0.78rem;
       cursor: pointer;
@@ -100,91 +217,39 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: all 0.2s;
     }
-
-    .tab-btn:last-child { border-right: none; }
 
     .tab-btn.active {
       background: var(--panel-bg);
       color: #ffffff;
-      border-top: 2px solid var(--accent-mint);
+      border-top: 2px solid var(--mint);
       font-weight: 600;
     }
 
-    .tab-btn:hover:not(.active) { background: #1c1c22; color: #ccc; }
-
     .badge-pulse {
-      display: inline-block;
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--star-gold);
-      box-shadow: 0 0 8px var(--star-gold);
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
     }
 
-    .view-panel { display: none; padding: 20px 14px; }
+    .view-panel { display: none; padding: 18px 14px; }
     .view-panel.active { display: block; }
 
-    .readme-content {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: #dcdce2;
-      padding: 4px 8px;
-    }
-
-    .readme-content h2 {
-      font-family: 'Fira Code', monospace;
-      font-size: 1.05rem;
-      color: var(--accent-mint);
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 6px;
-    }
-
-    .readme-content p { margin-bottom: 12px; }
-
-    .puzzle-box {
-      background: #131317;
-      border: 1px solid #2e2e38;
-      border-left: 3px solid var(--star-gold);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .puzzle-box h3 {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.82rem;
-      color: var(--star-gold);
-      margin-bottom: 6px;
-    }
-
-    .puzzle-box ul { padding-left: 18px; font-size: 0.86rem; }
-    .puzzle-box li { margin-bottom: 8px; }
-
-    .code-pill {
-      font-family: 'Fira Code', monospace;
-      background: #25252e;
-      color: var(--type-cyan);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.82rem;
-    }
-
+    /* ================= PERCORSO 1: SO ACCENDERLO (6 VARIABILI) ================= */
     .tree-stage {
       text-align: center;
       overflow-x: auto;
-      padding: 6px 0 12px;
+      padding: 4px 0 12px;
     }
 
     pre#ascii-tree {
       display: inline-block;
       text-align: center;
       font-family: 'Fira Code', monospace;
-      font-size: clamp(0.60rem, 2.55vw, 0.90rem);
-      line-height: 1.55;
+      font-size: clamp(0.56rem, 2.35vw, 0.86rem);
+      line-height: 1.58;
       white-space: pre;
     }
 
@@ -192,9 +257,9 @@
       font-family: 'Fira Code', monospace;
       font-size: inherit;
       font-weight: 700;
-      background: #282833;
-      color: var(--star-gold);
-      border: 1px dashed var(--star-gold);
+      background: #252834;
+      color: var(--gold);
+      border: 1px dashed var(--gold);
       border-radius: 4px;
       padding: 1px 4px;
       text-align: center;
@@ -203,21 +268,21 @@
     }
 
     .code-slot:focus {
-      background: #323242;
+      background: #303445;
       border-style: solid;
       box-shadow: 0 0 10px rgba(255, 209, 102, 0.35);
     }
 
     .code-slot.valid {
-      background: rgba(73, 226, 178, 0.14);
-      color: var(--accent-mint);
-      border: 1px solid var(--accent-mint);
+      background: rgba(73, 226, 178, 0.15);
+      color: var(--mint);
+      border: 1px solid var(--mint);
     }
 
     .code-slot.invalid {
       background: rgba(255, 95, 86, 0.18);
-      color: var(--error-red);
-      border: 1px solid var(--error-red);
+      color: var(--error);
+      border: 1px solid var(--error);
       animation: shake 0.3s ease;
     }
 
@@ -227,30 +292,15 @@
       75% { transform: translateX(4px); }
     }
 
-    .star {
-      color: #555562;
-      font-size: 1.6em;
-      display: inline-block;
-      transition: all 0.5s ease;
-    }
-    .star.lit {
-      color: var(--star-gold);
-      animation: pulseStar 1.8s infinite ease-in-out;
-      text-shadow: 0 0 14px rgba(255, 209, 102, 0.85);
-    }
-
-    @keyframes pulseStar {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.22) rotate(8deg); }
-    }
-
-    .leaf { color: #7a8288; }
-    .kw { color: var(--kw-pink); }
-    .fn { color: var(--fn-green); }
-    .type { color: var(--type-cyan); }
-    .str { color: var(--str-yellow); }
-    .num { color: var(--num-purple); }
-    .trunk { color: var(--trunk-red); font-weight: 700; }
+    .star { color: #555a6a; font-size: 1.6em; display: inline-block; transition: all 0.5s; }
+    .star.lit { color: var(--gold); text-shadow: 0 0 14px rgba(255, 209, 102, 0.9); transform: scale(1.2); }
+    .leaf { color: #7e8694; }
+    .kw { color: var(--pink); }
+    .fn { color: var(--green); }
+    .type { color: var(--cyan); }
+    .str { color: #e6db74; }
+    .num { color: var(--purple); }
+    .trunk { color: #e05a6d; font-weight: 700; }
 
     .ornament { transition: color 0.3s, text-shadow 0.3s; }
     .blink-1 { color: #ff5f56; text-shadow: 0 0 8px #ff5f56; }
@@ -258,6 +308,154 @@
     .blink-3 { color: #ffd166; text-shadow: 0 0 8px #ffd166; }
     .blink-4 { color: #66d9ef; text-shadow: 0 0 8px #66d9ef; }
 
+    /* README 6 PUZZLE */
+    .readme-content {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #dcdce5;
+    }
+
+    .readme-content h2 {
+      font-family: 'Fira Code', monospace;
+      font-size: 1rem;
+      color: var(--mint);
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 6px;
+    }
+
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .puzzle-grid { grid-template-columns: 1fr; }
+    }
+
+    .puzzle-box {
+      background: #101217;
+      border: 1px solid #2b2f3c;
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .puzzle-box h3 {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .code-pill {
+      font-family: 'Fira Code', monospace;
+      background: #232631;
+      color: var(--cyan);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+
+    /* ================= PERCORSO 2: TROPP' FORT' (CTF SECURITY) ================= */
+    .ctf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ctf-steps {
+      display: flex;
+      gap: 6px;
+    }
+
+    .step-pill {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #101218;
+      border: 1px solid #2e3240;
+      color: #7c8296;
+    }
+
+    .step-pill.active {
+      border-color: var(--pink);
+      color: #fff;
+      background: rgba(232, 40, 136, 0.16);
+    }
+
+    .step-pill.done {
+      border-color: var(--mint);
+      color: var(--mint);
+      background: rgba(73, 226, 178, 0.12);
+    }
+
+    .ctf-stage { display: none; }
+    .ctf-stage.active { display: block; }
+
+    .code-audit-box {
+      background: #0d0f14;
+      border: 1px solid #282c3a;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+    }
+
+    .ctf-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ctf-input {
+      flex: 1;
+      background: #0e1015;
+      border: 1px solid #383d4f;
+      color: var(--mint);
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .ctf-input:focus { border-color: var(--pink); }
+
+    .hint-toggle {
+      background: none;
+      border: none;
+      color: #8f95aa;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.74rem;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 8px;
+      background: rgba(30, 125, 211, 0.12);
+      border-left: 3px solid var(--blue);
+      padding: 8px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: #c5d4e8;
+      border-radius: 4px;
+    }
+
+    /* ================= CONTROLLI & CONSOLE ================= */
     .controls {
       display: flex;
       justify-content: center;
@@ -267,9 +465,9 @@
     }
 
     .action-btn {
-      background: #25252e;
-      color: var(--accent-mint);
-      border: 1px solid #3a3a46;
+      background: #232632;
+      color: var(--mint);
+      border: 1px solid #383d4e;
       font-family: 'Fira Code', monospace;
       font-size: 0.78rem;
       font-weight: 600;
@@ -280,35 +478,37 @@
     }
 
     .action-btn:hover {
-      background: var(--accent-mint);
-      color: #111;
-      border-color: var(--accent-mint);
+      background: var(--mint);
+      color: #0d1015;
+      border-color: var(--mint);
     }
 
-    .action-btn.secondary { color: #c5c5d2; }
-    .action-btn.secondary:hover { background: #383844; color: #fff; border-color: #555; }
+    .action-btn.pink { color: var(--pink); border-color: rgba(232, 40, 136, 0.5); }
+    .action-btn.pink:hover { background: var(--pink); color: #fff; }
+    .action-btn.secondary { color: #c5c9d6; }
 
     .console-output {
       margin: 0 16px 16px;
       padding: 12px 14px;
-      background: #101013;
-      border: 1px solid #292932;
+      background: #0d0e12;
+      border: 1px solid #262934;
       border-radius: 8px;
       font-size: 0.76rem;
       line-height: 1.5;
       min-height: 54px;
-      color: #a8a8b8;
+      color: #a5aab8;
     }
 
-    .console-output.error { border-color: rgba(255, 95, 86, 0.5); color: var(--error-red); }
-    .console-output.success { border-color: rgba(73, 226, 178, 0.5); color: var(--accent-mint); }
+    .console-output.error { border-color: rgba(255, 95, 86, 0.55); color: var(--error); }
+    .console-output.success { border-color: rgba(73, 226, 178, 0.55); color: var(--mint); }
 
+    /* ================= PREMIO SBLOCCATO ================= */
     .reward-section {
       display: none;
       margin: 0 16px 18px;
       padding: 18px 16px;
-      background: linear-gradient(145deg, #1d2228, #16181d);
-      border: 1px solid var(--accent-mint);
+      background: linear-gradient(145deg, #191d26, #13151c);
+      border: 1px solid var(--mint);
       border-radius: 12px;
       text-align: center;
     }
@@ -319,21 +519,20 @@
     }
 
     @keyframes giftThrow {
-      0% { opacity: 0; transform: scale(0.35) rotate(-8deg) translateY(30px); }
-      70% { opacity: 1; transform: scale(1.03) rotate(1deg) translateY(0); }
+      0% { opacity: 0; transform: scale(0.4) rotate(-6deg) translateY(25px); }
+      70% { opacity: 1; transform: scale(1.02) rotate(1deg) translateY(0); }
       100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
     }
 
     .reward-badge {
       display: inline-block;
       background: rgba(73, 226, 178, 0.15);
-      color: var(--accent-mint);
+      color: var(--mint);
       font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 12px;
-      letter-spacing: 0.05em;
     }
 
     .reward-media {
@@ -343,19 +542,15 @@
       border-radius: 12px;
       overflow: hidden;
       background: radial-gradient(circle at center, #ffffff 45%, #dbeafe 100%);
-      border: 2px solid var(--accent-mint);
+      border: 2px solid var(--mint);
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
     }
 
-    .reward-media img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .reward-media img { width: 100%; height: auto; display: block; }
 
     .reward-title {
       color: #ffffff;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -369,17 +564,15 @@
     }
 
     .gift-link-box {
-      background: #111318;
-      border: 1px dashed var(--star-gold);
+      background: #0e1015;
+      border: 1px dashed var(--gold);
       border-radius: 10px;
       padding: 14px 12px;
-      margin-top: 8px;
     }
 
     .gift-link-label {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.8rem;
-      color: var(--star-gold);
+      font-size: 0.82rem;
+      color: var(--gold);
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -389,177 +582,301 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: linear-gradient(135deg, #49E2B2, #2dc997);
-      color: #0d1114;
+      background: linear-gradient(135deg, var(--mint), #2dc997);
+      color: #0b0e12;
       text-decoration: none;
-      font-family: 'Fira Code', monospace;
-      font-size: 0.84rem;
       font-weight: 700;
-      padding: 11px 18px;
+      font-size: 0.84rem;
+      padding: 12px 18px;
       border-radius: 8px;
       box-shadow: 0 6px 20px rgba(73, 226, 178, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s;
     }
 
-    .gift-cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(73, 226, 178, 0.5);
+    .gift-cta-btn:hover { transform: translateY(-2px); }
+
+    .footer-credits {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      font-size: 0.7rem;
+      color: #6d7285;
+      text-align: center;
     }
   </style>
 </head>
-<body>
+<!-- HINT PER GLI HACKER CHE ISPEZIONANO IL DOM (STEP 2 CTF): X-Santa-Token-B64 = U0FOVEFfMjAyNl9ST09U -->
+<body data-x-santa-token-b64="U0FOVEFfMjAyNl9ST09U">
 
   <canvas id="snow-canvas"></canvas>
 
-  <main class="ide-window">
+  <!-- 1. SCHERMATA INIZIALE: SKILL CHECK -->
+  <section class="gate-card" id="skill-gate">
+    <div class="brand-pill">⚡ ITS ACADEMY ICT PIEMONTE // XMAS CHALLENGE</div>
+    <h1 class="gate-title">Quanto sei skillatoh con il PC?!</h1>
+    <p class="gate-sub">
+      Scegli il tuo livello per avviare il terminale e sbloccare il regalo natalizio nascosto nel sistema.
+    </p>
+
+    <div class="skill-options">
+      <button class="skill-btn easy" onclick="startChallenge('easy')">
+        <span class="skill-emoji">🔌</span>
+        <span class="skill-name">So accenderlo</span>
+        <span class="skill-desc">
+          Modalità <strong>Code Debug</strong>: ripara 6 variabili mancanti nell'albero di Natale seguendo gli indizi del README.
+        </span>
+      </button>
+
+      <button class="skill-btn hard" onclick="startChallenge('hard')">
+        <span class="skill-emoji">🏴‍☠️</span>
+        <span class="skill-name">Tropp' Fort'</span>
+        <span class="skill-desc">
+          Modalità <strong>Security &amp; Pentest</strong>: 3 falle reali tra Integer Overflow, Base64 Token e SQL Injection.
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. FINESTRA IDE / TERMINALE -->
+  <main class="ide-window" id="main-ide">
     <div class="ide-topbar">
       <div class="dots">
         <span class="dot red"></span>
         <span class="dot yellow"></span>
         <span class="dot green"></span>
+        <span style="margin-left:6px;" id="repo-label">xmas-repo // v2.0</span>
       </div>
-      <span>xmas-repo // v1.1</span>
-      <span id="status-badge" style="color: #ffbd2e;">● 3 BUGS FOUND</span>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span id="status-badge" style="color: #ffbd2e;">● LOCKED</span>
+        <button class="switch-mode-btn" onclick="resetToGate()">⇄ Cambia Livello</button>
+      </div>
     </div>
 
-    <div class="ide-tabs">
-      <button class="tab-btn active" data-tab="code-view">
-        <span>🎄 xmas_holidays.java</span>
-      </button>
-      <button class="tab-btn" data-tab="readme-view">
-        <span class="badge-pulse"></span>
-        <span>📖 README.md</span>
-      </button>
-    </div>
+    <!-- ==================== MODALITÀ A: SO ACCENDERLO (6 VARIABILI) ==================== -->
+    <div id="mode-easy" style="display:none;">
+      <div class="ide-tabs">
+        <button class="tab-btn active" data-tab="code-view">🎄 xmas_tree.java</button>
+        <button class="tab-btn" data-tab="readme-view"><span class="badge-pulse"></span> 📖 README.md (6 Indizi)</button>
+      </div>
 
-    <!-- PANNELLO 1: CODICE COMPILABILE -->
-    <section id="code-view" class="view-panel active">
-      <div class="tree-stage">
-        <pre id="ascii-tree">
+      <section id="code-view" class="view-panel active">
+        <div class="tree-stage">
+          <pre id="ascii-tree">
 <span class="star" id="tree-star">*</span>
 <span class="leaf">/\</span>
 <span class="leaf">//\\</span>
 <span class="leaf">///\\\</span>
-<span class="leaf">////\\\\</span>
-<span class="kw">import</span> <span class="type">javac.io</span>;
-<span class="kw">import</span> <span class="type">javac.xmas</span>;
+<span class="kw">import</span> <span class="type">its.ict.xmas</span>;
 <span class="kw">class</span> <span class="type">XmasHolidays</span> {
-<span class="type">String</span> <span class="fn">countDown</span>(dd) {
-<span class="kw">return</span>((<input type="text" id="slot-1" class="code-slot" maxlength="2" size="2" placeholder="??" aria-label="Giorno di Natale">)-dd)*<span class="num">24</span> + <span class="str">'h'</span>;
-}<span class="kw">void</span> <span class="fn">toSanta</span>(<span class="type">String</span> gift){
-<span class="fn">send</span>(<span class="str">"Dear "</span> + <input type="text" id="slot-2" class="code-slot" maxlength="7" size="6" placeholder="?????" aria-label="Destinatario"> + gift);
-}<span class="kw">public boolean</span> <span class="fn">doesSantaExist</span>(){
-<span class="kw">while</span>(<input type="text" id="slot-3" class="code-slot" maxlength="5" size="5" placeholder="????" aria-label="Booleano">) <span class="kw">return true</span>; <span class="kw">continue</span>;
-}<span class="kw">void</span> <span class="fn">IwantXmasBack</span>() {<span class="kw">return false</span>}}}
+<span class="type">int</span> day = <input type="text" id="s1" class="code-slot" maxlength="2" size="2" placeholder="??">;
+<span class="type">String</span> boss = <span class="str">"</span><input type="text" id="s2" class="code-slot" maxlength="6" size="5" placeholder="?????"><span class="str">"</span>;
+<span class="kw">boolean</span> magic = <input type="text" id="s3" class="code-slot" maxlength="5" size="4" placeholder="????">;
+<span class="type">int</span> nextYear = <input type="text" id="s4" class="code-slot" maxlength="4" size="4" placeholder="????">;
+<span class="type">String</span> academy = <span class="str">"</span><input type="text" id="s5" class="code-slot" maxlength="4" size="3" placeholder="???"><span class="str">"</span>;
+<span class="kw">while</span>(magic) <span class="fn">send</span>(<span class="str">"</span><input type="text" id="s6" class="code-slot" maxlength="4" size="3" placeholder="???"><span class="str">"</span>);
+}
 <span class="trunk">||||||</span>
 <span class="trunk">||||||</span>
-        </pre>
-      </div>
-
-      <div class="controls">
-        <button class="action-btn" id="btn-compile">▶ Compila & Run</button>
-        <button class="action-btn secondary" id="btn-go-readme">📖 Leggi README.md</button>
-      </div>
-    </section>
-
-    <!-- PANNELLO 2: README CON PUZZLE -->
-    <section id="readme-view" class="view-panel">
-      <div class="readme-content">
-        <h2># 🎅 Operazione: Salva il Natale!</h2>
-        <p>
-          Oh no! Il codice dell'albero di Natale in <span class="code-pill">xmas_holidays.java</span> è corrotto e non riesce a compilare. 
-          Risolvi i <strong>3 indovinelli</strong> qui sotto e inserisci i valori mancanti direttamente nei rami dell'albero!
-        </p>
-
-        <div class="puzzle-box">
-          <h3>// 🧩 Puzzle 1 — Il Countdown (Riga 10)</h3>
-          <ul>
-            <li>La funzione <span class="code-pill">countDown(dd)</span> calcola quante ore mancano al giorno di Natale.</li>
-            <li>Qual è il numero del giorno di dicembre in cui si festeggia Natale? <em>(Inserisci solo il numero a 2 cifre)</em>.</li>
-          </ul>
+          </pre>
         </div>
 
-        <div class="puzzle-box">
-          <h3>// 🦌 Puzzle 2 — Il Destinatario (Riga 12)</h3>
-          <ul>
-            <li>Nella funzione <span class="code-pill">toSanta(gift)</span> manca la variabile stringa del destinatario al Polo Nord.</li>
-            <li>In inglese si chiama <em>"____ Claus"</em> (5 lettere, iniziali o minuscolo vanno bene!).</li>
-          </ul>
+        <div class="controls">
+          <button class="action-btn" id="btn-compile-easy">▶ Compila &amp; Run</button>
+          <button class="action-btn secondary" id="btn-go-readme">📖 Leggi i 6 Indizi</button>
         </div>
+      </section>
 
-        <div class="puzzle-box">
-          <h3>// ✨ Puzzle 3 — La Logica del Natale (Riga 14)</h3>
-          <ul>
-            <li>Affinché il ciclo <span class="code-pill">while(???) return true;</span> restituisca vero e confermi che Babbo Natale esiste, quale valore <strong>booleano</strong> devi inserire?</li>
-            <li><em>Suggerimento:</em> l'opposto di <span class="code-pill">false</span>.</li>
-          </ul>
+      <section id="readme-view" class="view-panel">
+        <div class="readme-content">
+          <h2># 🎅 Ripara le 6 variabili dell'Albero!</h2>
+          <div class="puzzle-grid">
+            <div class="puzzle-box">
+              <h3>1. int day (Riga 6)</h3>
+              Il numero del giorno di dicembre in cui si festeggia Natale (2 cifre).
+            </div>
+            <div class="puzzle-box">
+              <h3>2. String boss (Riga 7)</h3>
+              Chi guida la slitta al Polo Nord? <em>"____ Claus"</em> (5 lettere).
+            </div>
+            <div class="puzzle-box">
+              <h3>3. boolean magic (Riga 8)</h3>
+              Valore booleano opposto a <span class="code-pill">false</span> per attivare il ciclo.
+            </div>
+            <div class="puzzle-box">
+              <h3>4. int nextYear (Riga 9)</h3>
+              L'anno nuovo che sta per arrivare dopo il 2026 (4 cifre).
+            </div>
+            <div class="puzzle-box">
+              <h3>5. String academy (Riga 10)</h3>
+              La sigla di 3 lettere dell'informatica e delle tecnologie digitali (ITS Academy ___).
+            </div>
+            <div class="puzzle-box">
+              <h3>6. send("???") (Riga 11)</h3>
+              Parola inglese di 3 lettere che significa "Gioia" (es. <em>___ to the world!</em>).
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 14px;">
+            <button class="action-btn" id="btn-back-code">← Torna all'Albero</button>
+          </div>
         </div>
-
-        <div style="text-align: center; margin-top: 14px;">
-          <button class="action-btn" id="btn-back-code">← Torna all'Albero e Compila</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONSOLE DI DEBUG -->
-    <div class="console-output" id="console-output">
-      > [COMPILER] Trovati 3 parametri mancanti (??) in xmas_holidays.java.<br>
-      > Apri il tab <strong>README.md</strong> per risolvere il puzzle!
+      </section>
     </div>
 
-    <!-- PREMIO SBLOCCATO + LINK AL TOOL CARTOLINE -->
+    <!-- ==================== MODALITÀ B: TROPP' FORT' (CTF SECURITY) ==================== -->
+    <div id="mode-hard" style="display:none; padding: 18px 16px;">
+      <div class="ctf-header">
+        <span style="font-size:0.82rem; color:var(--pink); font-weight:700;">🛡️ SANTA_VAULT // PENTEST LAB</span>
+        <div class="ctf-steps">
+          <span class="step-pill active" id="pill-1">1. Overflow</span>
+          <span class="step-pill" id="pill-2">2. Token</span>
+          <span class="step-pill" id="pill-3">3. SQLi</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: INTEGER OVERFLOW -->
+      <div class="ctf-stage active" id="ctf-step-1">
+        <p style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2;">
+          <strong>Falla 1/3 — Integer Overflow (16-bit):</strong> Il firewall accetta solo numeri positivi, ma converte il risultato in <span class="code-pill">short</span> (max <span class="code-pill">32767</span>). Inserisci il più piccolo numero intero <span class="code-pill">x</span> tale che <span class="code-pill">(short)(x + 10)</span> diventi negativo!
+        </p>
+        <div class="code-audit-box">
+<span class="kw">boolean</span> <span class="fn">unlockGate1</span>(<span class="type">int</span> x) {
+  <span class="kw">if</span> (x &lt;= <span class="num">0</span>) <span class="kw">return false</span>;
+  <span class="type">short</span> check = (<span class="type">short</span>)(x + <span class="num">10</span>); <span class="leaf">// Range short: -32768 .. +32767</span>
+  <span class="kw">return</span> check == <span class="num">-32768</span>;
+}
+        </div>
+        <div class="ctf-input-row">
+          <input type="number" class="ctf-input" id="ctf-in-1" placeholder="Inserisci il valore di x...">
+          <button class="action-btn pink" onclick="checkCtfStep1()">Exploit ↵</button>
+        </div>
+        <button class="hint-toggle" onclick="toggleHint('hint-1')">💡 Serve un indizio?</button>
+        <div class="hint-box" id="hint-1">
+          In Java/C un intero con segno a 16 bit (<code>short</code>) arriva fino a <strong>32767</strong>. Sommando 1 va in overflow a <strong>-32768</strong>. Quanto vale <code>32768 - 10</code>?
+        </div>
+      </div>
+
+      <!-- STEP 2: DOM INSPECTION + BASE64 -->
+      <div class="ctf-stage" id="ctf-step-2">
+        <p style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2;">
+          <strong>Falla 2/3 — Exposed Secret &amp; Base64:</strong> Il server richiede l'header <span class="code-pill">X-Santa-Token</span>. Uno sviluppatore distratto ha lasciato il token codificato in <strong>Base64</strong> dentro un attributo HTML di questa pagina (<span class="code-pill">&lt;body&gt;</span>). Trovalo e decodificalo!
+        </p>
+        <div class="code-audit-box">
+<span class="leaf">// HTTP Request Interceptor</span>
+<span class="kw">if</span> (request.header(<span class="str">"X-Santa-Token"</span>) != <span class="fn">base64Decode</span>(DOM.body.dataset.xSantaTokenB64)) {
+  <span class="kw">throw new</span> <span class="type">SecurityException</span>(<span class="str">"403 Forbidden: Invalid Token"</span>);
+}
+        </div>
+        <div class="ctf-input-row">
+          <input type="text" class="ctf-input" id="ctf-in-2" placeholder="Inserisci il token decodificato (es. SANTA_...)">
+          <button class="action-btn pink" onclick="checkCtfStep2()">Invia Token ↵</button>
+        </div>
+        <button class="hint-toggle" onclick="toggleHint('hint-2')">💡 Serve un indizio?</button>
+        <div class="hint-box" id="hint-2">
+          Apri Strumenti per sviluppatori (<code>F12</code> → tab <em>Elements</em> o <em>Console</em>) e guarda l'attributo <code>data-x-santa-token-b64</code> sul tag <code>&lt;body&gt;</code>, poi decodificalo con <code>atob("...")</code> nella console!
+        </div>
+      </div>
+
+      <!-- STEP 3: SQL INJECTION -->
+      <div class="ctf-stage" id="ctf-step-3">
+        <p style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2;">
+          <strong>Falla 3/3 — SQL Authentication Bypass:</strong> Ultimo ostacolo! La query di login concatena direttamente l'input utente senza PreparedStatement. Inserisci un payload <strong>SQL Injection</strong> classico per rendere la condizione sempre vera!
+        </p>
+        <div class="code-audit-box">
+<span class="type">String</span> query = <span class="str">"SELECT * FROM santa_vault WHERE user = '"</span> + userInput + <span class="str">"' AND active = 1;"</span>;
+        </div>
+        <div class="ctf-input-row">
+          <input type="text" class="ctf-input" id="ctf-in-3" placeholder="Payload SQLi (es. ' OR ...)">
+          <button class="action-btn pink" onclick="checkCtfStep3()">Root Access ↵</button>
+        </div>
+        <button class="hint-toggle" onclick="toggleHint('hint-3')">💡 Serve un indizio?</button>
+        <div class="hint-box" id="hint-3">
+          Chiudi l'apice singolo della stringa con <code>'</code>, aggiungi una tautologia come <code>OR 1=1</code> (oppure <code>OR '1'='1</code>) e commenta il resto della query con <code>--</code>.
+        </div>
+      </div>
+    </div>
+
+    <!-- CONSOLE DI OUTPUT COMUNE -->
+    <div class="console-output" id="console-output">
+      > Terminale pronto. In attesa di input...
+    </div>
+
+    <!-- PREMIO SBLOCCATO -->
     <div class="reward-section" id="reward-section">
-      <div class="reward-badge">✓ BUILD SUCCEEDED — PAYLOAD DECRYPTED</div>
+      <div class="reward-badge" id="reward-badge-text">✓ ACCESS GRANTED — PAYLOAD DECRYPTED</div>
       <div class="reward-media" id="reward-media-container"></div>
       <div class="reward-title">TIENI, PRENDI QUESTO REGALO! 🎁🎄</div>
       <p class="reward-sub">
-        Codice compilato al 100% senza bug! Buone vacanze di Natale a tutti: staccate la spina, ricaricate le batterie e godetevi le feste!
+        Sfida completata! Buone vacanze di Natale da tutto il team ITS Academy ICT Piemonte: riposatevi, sperimentate e preparatevi a un 2027 super!
       </p>
 
       <div class="gift-link-box">
         <div class="gift-link-label">✨ Ecco qui il tuo regalo:</div>
         <a href="cartolina.html" class="gift-cta-btn">
-          🎄 Crea la tua Cartolina Natalizia Digitale →
+          🎨 Apri il Live Card Studio (Editor &amp; Codice) →
         </a>
       </div>
     </div>
   </main>
 
+  <div class="footer-credits">
+    Powered by ITS Academy ICT Piemonte • Xmas Edition
+  </div>
+
   <script>
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".view-panel");
-
-    function switchTab(targetId) {
-      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === targetId));
-      panels.forEach(p => p.classList.toggle("active", p.id === targetId));
-    }
-
-    tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-    document.getElementById("btn-go-readme").addEventListener("click", () => switchTab("readme-view"));
-    document.getElementById("btn-back-code").addEventListener("click", () => switchTab("code-view"));
-
-    const slot1 = document.getElementById("slot-1");
-    const slot2 = document.getElementById("slot-2");
-    const slot3 = document.getElementById("slot-3");
+    const skillGate = document.getElementById("skill-gate");
+    const mainIde = document.getElementById("main-ide");
+    const modeEasy = document.getElementById("mode-easy");
+    const modeHard = document.getElementById("mode-hard");
     const consoleOut = document.getElementById("console-output");
     const statusBadge = document.getElementById("status-badge");
-    const treeStar = document.getElementById("tree-star");
     const rewardSection = document.getElementById("reward-section");
 
     let isSolved = false;
 
-    function verifySlot(val, expectedBase64) {
-      try {
-        return btoa(val) === expectedBase64;
-      } catch (e) {
-        return false;
+    function startChallenge(mode) {
+      skillGate.style.display = "none";
+      mainIde.classList.add("active");
+      rewardSection.classList.remove("unlocked");
+      consoleOut.className = "console-output";
+
+      if (mode === "easy") {
+        modeEasy.style.display = "block";
+        modeHard.style.display = "none";
+        document.getElementById("repo-label").textContent = "xmas_tree.java // 6 BUGS";
+        statusBadge.textContent = "● 6 VARS MISSING";
+        statusBadge.style.color = "#ffbd2e";
+        consoleOut.innerHTML = "> [MODE: SO ACCENDERLO] Trovate 6 variabili mancanti nell'albero.<br>> Apri il tab <strong>README.md</strong> per leggere i 6 indizi!";
+      } else {
+        modeEasy.style.display = "none";
+        modeHard.style.display = "block";
+        document.getElementById("repo-label").textContent = "santa_vault // PENTEST";
+        statusBadge.textContent = "● 3 VULNS ACTIVE";
+        statusBadge.style.color = "#E82888";
+        consoleOut.innerHTML = "> [MODE: TROPP' FORT'] Benvenuto nel Pentest Lab. Supera i 3 livelli di sicurezza per decifrare il regalo!";
       }
     }
 
-    async function unlockEncryptedGift(k1, k2, k3) {
-      const secretKey = `${k1}|${k2}|${k3}`;
+    function resetToGate() {
+      mainIde.classList.remove("active");
+      skillGate.style.display = "block";
+    }
+
+    // Tabs Easy Mode
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".view-panel");
+    function switchTab(targetId) {
+      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === targetId));
+      panels.forEach(p => p.classList.toggle("active", p.id === targetId));
+    }
+    tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.getElementById("btn-go-readme").addEventListener("click", () => switchTab("readme-view"));
+    document.getElementById("btn-back-code").addEventListener("click", () => switchTab("code-view"));
+
+    // Decifratura comune del file payload.dat (chiave storica 25|santa|true)
+    async function unlockEncryptedGift(modeLabel) {
+      const secretKey = "25|santa|true";
       const response = await fetch("payload.dat");
-      if (!response.ok) throw new Error("File payload.dat non trovato");
+      if (!response.ok) throw new Error("File payload.dat non trovato nel repository");
 
       const encryptedBuffer = await response.arrayBuffer();
       const encrypted = new Uint8Array(encryptedBuffer);
@@ -577,95 +894,97 @@
       const container = document.getElementById("reward-media-container");
       const img = document.createElement("img");
       img.src = objectUrl;
-      img.alt = "Regalo di Natale sbloccato!";
+      img.alt = "Regalo sbloccato!";
       container.innerHTML = "";
       container.appendChild(img);
+
+      isSolved = true;
+      statusBadge.textContent = "★ PWNED / UNLOCKED";
+      statusBadge.style.color = "#49E2B2";
+      document.getElementById("reward-badge-text").textContent = `✓ ${modeLabel} — PAYLOAD DECRYPTED`;
+      rewardSection.classList.add("unlocked");
+      rewardSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    document.getElementById("btn-compile").addEventListener("click", () => {
-      [slot1, slot2, slot3].forEach(s => s.classList.remove("valid", "invalid"));
+    // ==================== VALIDAZIONE PERCORSO EASY (6 VARIABILI) ====================
+    document.getElementById("btn-compile-easy").addEventListener("click", async () => {
+      const checks = [
+        { el: document.getElementById("s1"), expected: "MjU=", name: "day (Riga 6)" },
+        { el: document.getElementById("s2"), expected: "c2FudGE=", name: "boss (Riga 7)" },
+        { el: document.getElementById("s3"), expected: "dHJ1ZQ==", name: "magic (Riga 8)" },
+        { el: document.getElementById("s4"), expected: "MjAyNw==", name: "nextYear (Riga 9)" },
+        { el: document.getElementById("s5"), expected: "aWN0", name: "academy (Riga 10)" },
+        { el: document.getElementById("s6"), expected: "am95", name: "send() (Riga 11)" }
+      ];
+
       consoleOut.className = "console-output";
+      let firstError = null;
 
-      const v1 = slot1.value.trim().toLowerCase();
-      const v2 = slot2.value.trim().toLowerCase().replace(/['"]/g, "");
-      const v3 = slot3.value.trim().toLowerCase();
+      checks.forEach(item => {
+        item.el.classList.remove("valid", "invalid");
+        const val = item.el.value.trim().toLowerCase().replace(/['"]/g, "");
+        let ok = false;
+        try { ok = btoa(val) === item.expected; } catch (e) { ok = false; }
 
-      // Verifica Base64: "25" -> MjU=, "santa" -> c2FudGE=, "true" -> dHJ1ZQ==
-      const ok1 = verifySlot(v1, "MjU=");
-      const ok2 = verifySlot(v2, "c2FudGE=");
-      const ok3 = verifySlot(v3, "dHJ1ZQ==");
-
-      slot1.classList.add(ok1 ? "valid" : "invalid");
-      slot2.classList.add(ok2 ? "valid" : "invalid");
-      slot3.classList.add(ok3 ? "valid" : "invalid");
-
-      consoleOut.innerHTML = "> Compiling xmas_holidays.java...";
-      statusBadge.textContent = "● COMPILING...";
-      statusBadge.style.color = "#66d9ef";
-
-      setTimeout(() => {
-        if (!ok1) {
-          consoleOut.classList.add("error");
-          consoleOut.innerHTML = `> [ERROR] Riga 10: valore '<span style="color:#fff">${v1 || "??"}</span>' non valido in countDown().<br>> Controlla il Puzzle 1 nel <strong>README.md</strong>!`;
-          statusBadge.textContent = "✖ BUILD FAILED";
-          statusBadge.style.color = "#ff5f56";
-          return;
+        if (ok) {
+          item.el.classList.add("valid");
+        } else {
+          item.el.classList.add("invalid");
+          if (!firstError) firstError = item.name;
         }
-        if (!ok2) {
-          consoleOut.classList.add("error");
-          consoleOut.innerHTML = `> [ERROR] Riga 12: destinatario '<span style="color:#fff">${v2 || "?????"}</span>' sconosciuto in toSanta().<br>> Controlla il Puzzle 2 nel <strong>README.md</strong>!`;
-          statusBadge.textContent = "✖ BUILD FAILED";
-          statusBadge.style.color = "#ff5f56";
-          return;
-        }
-        if (!ok3) {
-          consoleOut.classList.add("error");
-          consoleOut.innerHTML = `> [ERROR] Riga 14: condizione '<span style="color:#fff">${v3 || "????"}</span>' non booleana in while().<br>> Controlla il Puzzle 3 nel <strong>README.md</strong>!`;
-          statusBadge.textContent = "✖ BUILD FAILED";
-          statusBadge.style.color = "#ff5f56";
-          return;
-        }
+      });
 
-        consoleOut.innerHTML = "> [DEBUG] Verifica sintassi... OK!<br>> [DECRYPT] Decifratura pacco regalo dal Polo Nord...";
-        
-        setTimeout(async () => {
-          try {
-            await unlockEncryptedGift(v1, v2, v3);
-            isSolved = true;
-            [slot1, slot2, slot3].forEach(s => s.setAttribute("readonly", true));
-            treeStar.classList.add("lit");
-            decorateTreeLights();
+      if (firstError) {
+        consoleOut.classList.add("error");
+        consoleOut.innerHTML = `> [COMPILE ERROR] Controlla la variabile <strong>${firstError}</strong>.<br>> Leggi gli indizi nel tab <strong>README.md</strong>!`;
+        return;
+      }
 
-            statusBadge.textContent = "★ RUNNING (0 ERRORS)";
-            statusBadge.style.color = "#49E2B2";
+      consoleOut.classList.add("success");
+      consoleOut.innerHTML = "> [BUILD SUCCESS] Tutte e 6 le variabili sono corrette! Decifratura regalo...";
+      document.getElementById("tree-star").classList.add("lit");
+      document.querySelectorAll("#ascii-tree .leaf, #ascii-tree .str").forEach(el => el.classList.add("ornament"));
 
-            consoleOut.classList.add("success");
-            consoleOut.innerHTML = "> [SUCCESS] Pacco regalo decifrato e consegnato! 🎁";
-
-            rewardSection.classList.add("unlocked");
-            rewardSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          } catch (err) {
-            consoleOut.classList.add("error");
-            consoleOut.innerHTML = `> [ERROR] Assicurati che 'payload.dat' sia nella cartella del sito (${err.message}).`;
-          }
-        }, 650);
-      }, 450);
+      try {
+        await unlockEncryptedGift("CODE DEBUG COMPLETED");
+      } catch (err) {
+        consoleOut.className = "console-output error";
+        consoleOut.innerHTML = `> [ERROR] ${err.message}`;
+      }
     });
 
-    function decorateTreeLights() {
-      const pre = document.getElementById("ascii-tree");
-      pre.querySelectorAll(".leaf, .num, .str").forEach(el => {
-        el.classList.add("ornament");
-      });
+    // ==================== VALIDAZIONE PERCORSO HARD (CTF 3 STEP) ====================
+    function toggleHint(id) {
+      const box = document.getElementById(id);
+      box.style.display = box.style.display === "block" ? "none" : "block";
     }
 
+    function checkCtfStep1() {
+      const val = parseInt(document.getElementById("ctf-in-1").value.trim(), 10);
+      consoleOut.className = "console-output";
+      if (val === 32758) {
+        consoleOut.classList.add("success");
+        consoleOut.innerHTML = "> [STEP 1 PWNED] Integer Overflow riuscito! (short)(32758 + 10) = -32768.<br>> Caricamento Step 2...";
+        document.getElementById("pill-1").className = "step-pill done";
+        document.getElementById("pill-2").className = "step-pill active";
+        document.getElementById("ctf-step-1").classList.remove("active");
+        document.getElementById("ctf-step-2").classList.add("active");
+      } else {
+        consoleOut.classList.add("error");
+        consoleOut.innerHTML = `> [FAIL] Con x = ${isNaN(val) ? "null" : val}, check vale ${(val + 10) << 16 >> 16} (atteso: -32768).`; } }  function checkCtfStep2() { const val = document.getElementById("ctf-in-2").value.trim().toUpperCase(); consoleOut.className = "console-output"; if (btoa(val) === "U0FOVEFfMjAyNl9ST09U") { consoleOut.classList.add("success"); consoleOut.innerHTML = "> [STEP 2 PWNED] Header X-Santa-Token accettato!<br>> Caricamento Step 3 (Ultimo livello)..."; document.getElementById("pill-2").className = "step-pill done"; document.getElementById("pill-3").className = "step-pill active"; document.getElementById("ctf-step-2").classList.remove("active"); document.getElementById("ctf-step-3").classList.add("active"); } else { consoleOut.classList.add("error"); consoleOut.innerHTML = "> [403 FORBIDDEN] Token non valido. Controlla gli attributi del tag &lt;body&gt;!"; } }  async function checkCtfStep3() { const raw = document.getElementById("ctf-in-3").value.trim().toLowerCase(); consoleOut.className = "console-output"; // Riconosce payload SQLi realistici con chiusura apice + OR + commento const hasQuote = raw.includes("'"); const hasOr = /\bor\b/.test(raw); const hasTautology = /(1\s*=\s*1\vert{}'1'\s*=\s*'1'\vert{}true\vert{}'a'\s*=\s*'a')/.test(raw); const hasComment = raw.includes("--") \vert{}\vert{} raw.includes("#");  if (hasQuote && hasOr && hasTautology && hasComment) { document.getElementById("pill-3").className = "step-pill done"; consoleOut.classList.add("success"); consoleOut.innerHTML = "> [ROOT SHELL] SQL Injection eseguita con successo! Estrazione pacco regalo..."; try { await unlockEncryptedGift("PENTEST MASTER // ROOT"); } catch (err) { consoleOut.className = "console-output error"; consoleOut.innerHTML = `> [ERROR] ${err.message}`;
+        }
+      } else {
+        consoleOut.classList.add("error");
+        consoleOut.innerHTML = "> [SQL SYNTAX / AUTH FAIL] Assicurati di chiudere l'apice ('), inserire una condizione OR sempre vera (es. 1=1) e commentare la fine (--).";
+      }
+    }
+
+    // Luci albero & Neve
     setInterval(() => {
       if (!isSolved) return;
       document.querySelectorAll(".ornament").forEach(el => {
         el.classList.remove("blink-1", "blink-2", "blink-3", "blink-4");
-        if (Math.random() < 0.45) {
-          el.classList.add("blink-" + (Math.floor(Math.random() * 4) + 1));
-        }
+        if (Math.random() < 0.45) el.classList.add("blink-" + (Math.floor(Math.random() * 4) + 1));
       });
     }, 500);
 
@@ -692,13 +1011,10 @@
     function animateSnow() {
       ctx.clearRect(0, 0, width, height);
       flakes.forEach(f => {
-        ctx.fillStyle = `rgba(215, 230, 245, ${isSolved ? Math.min(f.alpha + 0.3, 0.85) : f.alpha})`;
-        ctx.font = `${f.size}px 'Fira Code', monospace`;
+        ctx.fillStyle = `rgba(215, 230, 245, ${isSolved ? Math.min(f.alpha + 0.3, 0.85) : f.alpha})`; ctx.font = `${f.size}px 'Fira Code', monospace`;
         ctx.fillText(f.char, f.x, f.y);
-
         f.y += isSolved ? f.speedY * 1.8 : f.speedY;
         f.x += f.speedX;
-
         if (f.y > height + 10) { f.y = -10; f.x = Math.random() * width; }
         if (f.x > width) f.x = 0;
         if (f.x < 0) f.x = width;
