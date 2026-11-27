@@ -6,8 +6,7 @@
   <title>Xmas Live Card Studio // Editor & Code</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
-  <!-- Libreria per esportare in PNG qualsiasi modifica HTML/CSS fatta dai ragazzi -->
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
@@ -37,7 +36,7 @@
 
     .topbar {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -67,14 +66,14 @@
 
     .workspace {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 22px;
+      gap: 24px;
       align-items: start;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 920px) {
       .workspace { grid-template-columns: 1fr; }
     }
 
@@ -143,7 +142,7 @@
       padding: 9px 11px;
       border-radius: 8px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .field input:focus,
@@ -181,19 +180,71 @@
       cursor: pointer;
     }
 
-    .file-btn {
+    /* SEZIONE FOTO INDIPENDENTE */
+    .photo-manager {
+      background: #0e1016;
+      border: 1px solid #303444;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .photo-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #0e1016;
+      gap: 8px;
+    }
+
+    .file-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       border: 1px dashed #42475c;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 8px;
       font-size: 0.8rem;
-      color: #b0b5c8;
+      color: #c2c7da;
       cursor: pointer;
     }
     .file-btn:hover { border-color: var(--mint); color: #fff; }
+
+    .btn-remove-photo {
+      background: rgba(255, 95, 86, 0.15);
+      border: 1px solid rgba(255, 95, 86, 0.45);
+      color: #ff5f56;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.74rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+    }
+    .btn-remove-photo:hover { background: #ff5f56; color: #fff; }
+
+    .photo-controls {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #232633;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      color: #9da3b8;
+    }
+
+    .photo-controls select,
+    .photo-controls input[type="range"] {
+      width: 100%;
+      margin-top: 4px;
+      background: #161923;
+      color: #fff;
+      border: 1px solid #323648;
+      border-radius: 6px;
+      padding: 4px;
+    }
 
     /* EDITOR DI CODICE LIBERO */
     #code-editor-area {
@@ -204,14 +255,14 @@
 
     #raw-code-input {
       width: 100%;
-      height: 390px;
+      height: 430px;
       background: #0a0b0f;
       color: #a6e22e;
       border: 1px solid #2e3242;
       border-radius: 8px;
       padding: 12px;
       font-family: 'Fira Code', monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       line-height: 1.5;
       resize: vertical;
     }
@@ -222,6 +273,16 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .code-tip {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.7rem;
+      color: #8f96ad;
+      background: #101219;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border-left: 2px solid var(--mint);
     }
 
     /* PULSANTI AZIONE */
@@ -258,7 +319,7 @@
     }
     .btn-alt:hover { border-color: var(--mint); }
 
-    /* ================= PREVIEW CARTOLINA RENDERIZZATA ================= */
+    /* ================= PREVIEW CARTOLINA PIÙ GRANDE (480x640) ================= */
     .preview-col {
       display: flex;
       flex-direction: column;
@@ -274,13 +335,15 @@
 
     #card-render-stage {
       width: 100%;
-      max-width: 430px;
-      aspect-ratio: 4 / 5;
+      max-width: 480px;
+      min-height: 640px;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
       border: 1px solid #333748;
-      background: #14151c;
+      background: #12141c;
+      display: flex;
+      flex-direction: column;
     }
 
     #hidden-qr { display: none; }
@@ -306,12 +369,12 @@
         <div id="visual-editor-area">
           <div class="grid-2">
             <div class="field">
-              <label>Illustrazione / Elemento Centrale:</label>
+              <label>Elemento Grafico / ASCII:</label>
               <select id="vis-art" onchange="syncVisualToCode()">
-                <option value="village">🏠 Villaggio Marzapane &amp; Pupazzo ASCII</option>
-                <option value="tree">🎄 Albero di Codice Java Compilato</option>
-                <option value="minimal">✨ Solo Testo &amp; Badge Gigante</option>
-                <option value="photo">📷 La mia Foto / Selfie</option>
+                <option value="village">🏠 Villaggio Marzapane &amp; Pupazzo</option>
+                <option value="tree">🎄 Albero di Codice Java</option>
+                <option value="minimal">✨ Titolo Festivo &amp; Emoji</option>
+                <option value="none">🚫 Nessuno (solo Foto / Dedica)</option>
               </select>
             </div>
 
@@ -319,6 +382,7 @@
               <label>Stile Tipografico (Font):</label>
               <select id="vis-font" onchange="syncVisualToCode()">
                 <option value="'Fira Code', monospace">💻 Hacker Monospace</option>
+                <option value="'Space Grotesk', sans-serif">🚀 Tech Geometric</option>
                 <option value="'Inter', sans-serif">⚡ Modern Sans</option>
                 <option value="'Playfair Display', serif">🎩 Classic Elegant</option>
               </select>
@@ -338,7 +402,33 @@
 
             <div class="field">
               <label>Badge in alto:</label>
-              <input type="text" id="vis-badge" value="// MERRY_XMAS_2026" maxlength="26" oninput="syncVisualToCode()">
+              <input type="text" id="vis-badge" value="// NATALE_27" maxlength="26" oninput="syncVisualToCode()">
+            </div>
+          </div>
+
+          <!-- GESTIONE FOTO INDIPENDENTE (SENZA STRETCHING) -->
+          <div class="photo-manager">
+            <div class="photo-top-row">
+              <label class="file-btn" for="vis-photo">
+                <span id="photo-status">📷 Aggiungi una foto (affiancabile all'ASCII!)</span>
+                <span style="color:var(--mint); font-weight:700;">Sfoglia</span>
+              </label>
+              <button type="button" class="btn-remove-photo" id="btn-remove-photo" onclick="removeUploadedPhoto()">✕ Rimuovi</button>
+              <input type="file" id="vis-photo" accept="image/*" style="display:none;">
+            </div>
+
+            <div class="photo-controls" id="photo-controls">
+              <div>
+                <label>Adattamento (zero stretch):</label>
+                <select id="photo-fit" onchange="syncVisualToCode()">
+                  <option value="contain">🖼️ Intera (Proporzioni Originali)</option>
+                  <option value="cover">📐 Riempi Riquadro (Crop)</option>
+                </select>
+              </div>
+              <div>
+                <label>Altezza Riquadro Foto: <span id="photo-h-val">180</span>px</label>
+                <input type="range" id="photo-height" min="110" max="280" value="180" oninput="document.getElementById('photo-h-val').textContent=this.value; syncVisualToCode();">
+              </div>
             </div>
           </div>
 
@@ -370,23 +460,18 @@
 
           <div class="field">
             <label>Messaggio di Auguri:</label>
-            <textarea id="vis-msg" rows="2" maxlength="160" oninput="syncVisualToCode()">Che il 2027 sia pieno di idee geniali, zero bug e tanta felicità. Buone Feste!</textarea>
-          </div>
-
-          <div class="field">
-            <label class="file-btn" for="vis-photo">
-              <span id="photo-status">📷 Carica una tua foto (attiva modalità Foto)</span>
-              <span style="color:var(--mint); font-weight:700;">Sfoglia</span>
-            </label>
-            <input type="file" id="vis-photo" accept="image/*" style="display:none;">
+            <textarea id="vis-msg" rows="2" maxlength="180" oninput="syncVisualToCode()">Che il 2027 sia pieno di idee geniali, zero bug e tanta felicità. Buone Feste!</textarea>
           </div>
         </div>
 
         <!-- 2. EDITOR CODICE HTML/CSS LIBERO -->
         <div id="code-editor-area">
           <div class="code-toolbar">
-            <span style="font-size:0.74rem; color:#9da3b8;">Modifica liberamente HTML e CSS qui sotto:</span>
+            <span style="font-size:0.74rem; color:#9da3b8;">Editor Live HTML + &lt;style&gt; CSS:</span>
             <button class="btn-alt" style="padding:5px 10px; font-size:0.72rem;" onclick="syncVisualToCode()">↺ Ripristina da Visuale</button>
+          </div>
+          <div class="code-tip">
+            💡 Puoi scrivere qualsiasi tag HTML e blocchi <code>&lt;style&gt; @keyframes ... &lt;/style&gt;</code>: l'anteprima a destra e il file <strong>.HTML</strong> esportato eseguiranno tutte le tue animazioni CSS!
           </div>
           <textarea id="raw-code-input" spellcheck="false" oninput="renderFromRawCode()"></textarea>
         </div>
@@ -401,7 +486,7 @@
 
     <!-- COLONNA DESTRA: ANTEPRIMA LIVE -->
     <div class="preview-col">
-      <span class="preview-hint">LIVE RENDER — Ci&ograve; che vedi qui viene esportato</span>
+      <span class="preview-hint">LIVE RENDER (480×640) — Supporta HTML &amp; Animazioni CSS</span>
       <div id="card-render-stage"></div>
     </div>
   </div>
@@ -412,7 +497,6 @@
     let uploadedPhotoDataUrl = "";
     let qrDataUrl = "";
 
-    // Genera QR Code che rimanda alla sfida
     function generateChallengeQR() {
       const url = window.location.href.replace("cartolina.html", "index.html");
       const box = document.getElementById("hidden-qr");
@@ -453,30 +537,29 @@
     }
 
     function getArtBlock(artType, accent, text) {
-      if (artType === "photo" && uploadedPhotoDataUrl) {
-        return `<div style="width:100%; height:175px; border-radius:12px; overflow:hidden; border:2px solid ${accent};">
-          <img src="${uploadedPhotoDataUrl}" style="width:100%; height:100%; object-fit:cover;">
-        </div>`;
-      }
+      if (artType === "none") return "";
+
       if (artType === "tree") {
-        return `<pre style="font-family:'Fira Code',monospace; font-size:10.5px; line-height:1.35; color:${text}; text-align:center; margin:0;">
-<span style="color:#ffd166; font-size:16px;">★</span>
+        return `<pre class="xmas-art" style="font-family:'Fira Code',monospace; font-size:11px; line-height:1.35; color:${text}; text-align:center; margin:0;">
+<span class="xmas-star" style="color:#ffd166; font-size:17px; display:inline-block;">★</span>
 /\\
 //\\\\
 <span style="color:#66d9ef;">import</span> its.ict.xmas;
-<span style="color:#f92672;">class</span> Xmas2026 {
+<span style="color:#f92672;">class</span> Natale27 {
   <span style="color:${accent};">while</span>(isXmas) <span style="color:#a6e22e;">stayHappy</span>();
 }
 <span style="color:#e05a6d;">||||||</span></pre>`;
       }
+
       if (artType === "minimal") {
-        return `<div style="text-align:center; padding:18px 0;">
-          <div style="font-size:44px; line-height:1;">🎄✨🎁</div>
-          <div style="margin-top:8px; font-size:12px; letter-spacing:0.15em; color:${accent}; font-weight:700;">HAPPY HOLIDAYS</div>
+        return `<div style="text-align:center; padding:10px 0;">
+          <div style="font-size:42px; line-height:1.1;">🎄✨🎁</div>
+          <div style="margin-top:6px; font-size:13px; letter-spacing:0.16em; color:${accent}; font-weight:700;">BUON NATALE &amp; FELICE 2027</div>
         </div>`;
       }
-      // Default: Villaggio Marzapane + Pupazzo di neve ASCII
-      return `<pre style="font-family:'Fira Code',monospace; font-size:9.2px; line-height:1.22; color:${text}; text-align:center; margin:0;">
+
+      // Default: Villaggio Marzapane + Pupazzo di Neve ASCII
+      return `<pre class="xmas-art" style="font-family:'Fira Code',monospace; font-size:10px; line-height:1.25; color:${text}; text-align:center; margin:0;">
        (  )          <span style="color:${accent};">.-----.</span>
       _||_          _|_____|_
      /    \\         ( o   o )
@@ -486,6 +569,15 @@
   |    __    |   '  |  o   |   '
 __|___|..|___|______|______|____
 ~~~~ ~  ~~  ~  ~~~   ~  ~~  ~~~~</pre>`;
+    }
+
+    function getPhotoBlock(accent) {
+      if (!uploadedPhotoDataUrl) return "";
+      const fit = document.getElementById("photo-fit").value;
+      const height = document.getElementById("photo-height").value;
+      return `<div style="width:100%; height:${height}px; border-radius:12px; overflow:hidden; border:2px solid ${accent}; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center;">
+    <img src="${uploadedPhotoDataUrl}" alt="Foto" style="width:100%; height:100%; object-fit:${fit}; display:block;">
+  </div>`;
     }
 
     function syncVisualToCode() {
@@ -502,34 +594,46 @@ __|___|..|___|______|______|____
 
       let bgCss = `background: ${bg};`;
       if (pattern === "grid") {
-        bgCss = `background-color: ${bg}; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;`;
+        bgCss = `background-color: ${bg}; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 22px 22px;`;
       } else if (pattern === "dots" || pattern === "snow") {
-        bgCss = `background-color: ${bg}; background-image: radial-gradient(rgba(255,255,255,0.16) 1.2px, transparent 1.2px); background-size: 18px 18px;`;
+        bgCss = `background-color: ${bg}; background-image: radial-gradient(rgba(255,255,255,0.18) 1.2px, transparent 1.2px); background-size: 18px 18px;`;
       }
 
-      const htmlCode = `<div style="${bgCss} color:${text}; font-family:${font}; width:100%; height:100%; padding:20px; display:flex; flex-direction:column; justify-content:space-between; border:3px solid ${accent}; border-radius:14px; box-sizing:border-box;">
+      const artHtml = getArtBlock(art, accent, text);
+      const photoHtml = getPhotoBlock(accent);
+
+      const htmlCode = `<style>
+  @keyframes starPulse {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.18); filter: brightness(1.3); }
+  }
+  .xmas-star { animation: starPulse 2s infinite ease-in-out; }
+</style>
+
+<div class="xmas-card" style="${bgCss} color:${text}; font-family:${font}; width:100%; min-height:640px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; border:3px solid ${accent}; border-radius:14px; box-sizing:border-box;">
   <!-- HEADER -->
-  <div style="display:flex; justify-content:space-between; align-items:center; font-family:'Fira Code',monospace; font-size:11px; color:${accent}; font-weight:700;">
+  <div style="display:flex; justify-content:space-between; align-items:center; font-family:'Fira Code',monospace; font-size:12px; color:${accent}; font-weight:700;">
     <span>${badge}</span>
     <span>★ 2027</span>
   </div>
 
-  <!-- ILLUSTRAZIONE -->
-  <div style="margin:6px 0;">
-    ${getArtBlock(art, accent, text)}
+  <!-- ILLUSTRAZIONE + FOTO (COMBINABILI) -->
+  <div style="display:flex; flex-direction:column; gap:12px; justify-content:center; flex:1;">
+    ${artHtml}
+    ${photoHtml}
   </div>
 
   <!-- DEDICA -->
-  <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.12); border-left:3px solid ${accent}; border-radius:10px; padding:12px;">
-    <div style="font-size:11px; color:${accent}; font-family:'Fira Code',monospace; margin-bottom:4px;">PER: <strong>${to}</strong></div>
-    <p style="font-size:13px; line-height:1.45; margin:0 0 8px 0;">${msg}</p>
-    <div style="text-align:right; font-size:12px; font-weight:700; color:${accent};">— ${from}</div>
+  <div style="background:rgba(0,0,0,0.38); border:1px solid rgba(255,255,255,0.12); border-left:4px solid ${accent}; border-radius:10px; padding:14px;">
+    <div style="font-size:11.5px; color:${accent}; font-family:'Fira Code',monospace; margin-bottom:5px;">PER: <strong>${to}</strong></div>
+    <p style="font-size:14px; line-height:1.5; margin:0 0 8px 0;">${msg}</p>
+    <div style="text-align:right; font-size:12.5px; font-weight:700; color:${accent};">— ${from}</div>
   </div>
 
   <!-- FOOTER QR -->
-  <div style="display:flex; align-items:center; gap:10px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.15);">
-    ${qrDataUrl ? `<img src="${qrDataUrl}" style="width:42px; height:42px; border-radius:6px; background:#fff; padding:2px;">` : ""}
-    <div style="font-family:'Fira Code',monospace; font-size:9.5px; line-height:1.35; opacity:0.85;">
+  <div style="display:flex; align-items:center; gap:12px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.16);">
+    ${qrDataUrl ? `<img src="${qrDataUrl}" style="width:46px; height:46px; border-radius:6px; background:#fff; padding:2px;">` : ""}
+    <div style="font-family:'Fira Code',monospace; font-size:10px; line-height:1.4; opacity:0.88;">
       <strong style="color:${accent};">Sfidami al codice di Natale!</strong><br>
       ITS Academy ICT Piemonte
     </div>
@@ -545,30 +649,40 @@ __|___|..|___|______|______|____
       document.getElementById("card-render-stage").innerHTML = raw;
     }
 
-    // Upload foto utente
+    // Upload foto utente (senza sovrascrivere l'elemento grafico centrale)
     document.getElementById("vis-photo").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
         uploadedPhotoDataUrl = ev.target.result;
-        document.getElementById("vis-art").value = "photo";
-        document.getElementById("photo-status").textContent = "✓ Foto caricata con successo!";
+        document.getElementById("photo-status").textContent = "✓ Foto attiva (modificabile sotto)";
+        document.getElementById("btn-remove-photo").style.display = "inline-block";
+        document.getElementById("photo-controls").style.display = "grid";
         syncVisualToCode();
       };
       reader.readAsDataURL(file);
     });
+
+    function removeUploadedPhoto() {
+      uploadedPhotoDataUrl = "";
+      document.getElementById("vis-photo").value = "";
+      document.getElementById("photo-status").textContent = "📷 Aggiungi una foto (affiancabile all'ASCII!)";
+      document.getElementById("btn-remove-photo").style.display = "none";
+      document.getElementById("photo-controls").style.display = "none";
+      syncVisualToCode();
+    }
 
     // Esporta PNG ad alta risoluzione
     async function exportCardPNG() {
       const stage = document.getElementById("card-render-stage");
       const canvas = await html2canvas(stage, { scale: 2.5, backgroundColor: null, useCORS: true });
       canvas.toBlob(async (blob) => {
-        const file = new File([blob], "cartolina-its-natale.png", { type: "image/png" });
+        const file = new File([blob], "cartolina-natale-27.png", { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
             await navigator.share({
-              title: "Auguri di Natale! 🎄",
+              title: "Auguri di Natale 27! 🎄",
               text: "Ho creato questa cartolina natalizia! Prova anche tu la sfida:",
               files: [file]
             });
@@ -576,19 +690,32 @@ __|___|..|___|______|______|____
           } catch (e) {}
         }
         const a = document.createElement("a");
-        a.download = "cartolina-its-natale.png";
+        a.download = "cartolina-natale-27.png";
         a.href = URL.createObjectURL(blob);
         a.click();
       }, "image/png");
     }
 
-    // Esporta come file HTML autonomo
+    // Esporta come file HTML autonomo con tutte le animazioni CSS intatte
     function exportCardHTML() {
       const code = document.getElementById("raw-code-input").value;
-      const fullDoc = `<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Cartolina di Natale</title><link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#090a0f;padding:16px;"><div style="width:100%;max-width:430px;aspect-ratio:4/5;">${code}</div></body></html>`;
+      const fullDoc = `<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartolina Natale 27</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#090a0f; padding:16px;">
+  <div style="width:100%; max-width:480px;">
+    ${code}
+  </div>
+</body>
+</html>`;
       const blob = new Blob([fullDoc], { type: "text/html" });
       const a = document.createElement("a");
-      a.download = "la-mia-cartolina.html";
+      a.download = "cartolina-natale-27.html";
       a.href = URL.createObjectURL(blob);
       a.click();
     }
