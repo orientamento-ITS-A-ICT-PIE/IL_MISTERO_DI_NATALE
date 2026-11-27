@@ -49,7 +49,6 @@
       z-index: 0;
     }
 
-    /* ================= SCHERMATA INIZIALE SKILL CHECK ================= */
     .gate-card {
       position: relative;
       z-index: 2;
@@ -150,7 +149,6 @@
       line-height: 1.4;
     }
 
-    /* ================= FINESTRA IDE PRINCIPALE ================= */
     .ide-window {
       display: none;
       position: relative;
@@ -237,7 +235,6 @@
     .view-panel { display: none; padding: 18px 14px; }
     .view-panel.active { display: block; }
 
-    /* ================= PERCORSO 1: SO ACCENDERLO (6 VARIABILI) ================= */
     .tree-stage {
       text-align: center;
       overflow-x: auto;
@@ -308,7 +305,6 @@
     .blink-3 { color: #ffd166; text-shadow: 0 0 8px #ffd166; }
     .blink-4 { color: #66d9ef; text-shadow: 0 0 8px #66d9ef; }
 
-    /* README 6 PUZZLE */
     .readme-content {
       font-family: 'Inter', sans-serif;
       font-size: 0.88rem;
@@ -361,7 +357,6 @@
       font-size: 0.78rem;
     }
 
-    /* ================= PERCORSO 2: TROPP' FORT' (CTF SECURITY) ================= */
     .ctf-header {
       display: flex;
       justify-content: space-between;
@@ -371,10 +366,7 @@
       border-bottom: 1px solid var(--border-color);
     }
 
-    .ctf-steps {
-      display: flex;
-      gap: 6px;
-    }
+    .ctf-steps { display: flex; gap: 6px; }
 
     .step-pill {
       font-size: 0.72rem;
@@ -455,7 +447,6 @@
       border-radius: 4px;
     }
 
-    /* ================= CONTROLLI & CONSOLE ================= */
     .controls {
       display: flex;
       justify-content: center;
@@ -502,7 +493,6 @@
     .console-output.error { border-color: rgba(255, 95, 86, 0.55); color: var(--error); }
     .console-output.success { border-color: rgba(73, 226, 178, 0.55); color: var(--mint); }
 
-    /* ================= PREMIO SBLOCCATO ================= */
     .reward-section {
       display: none;
       margin: 0 16px 18px;
@@ -605,12 +595,10 @@
     }
   </style>
 </head>
-<!-- HINT PER GLI HACKER CHE ISPEZIONANO IL DOM (STEP 2 CTF): X-Santa-Token-B64 = U0FOVEFfMjAyNl9ST09U -->
 <body data-x-santa-token-b64="U0FOVEFfMjAyNl9ST09U">
 
   <canvas id="snow-canvas"></canvas>
 
-  <!-- 1. SCHERMATA INIZIALE: SKILL CHECK -->
   <section class="gate-card" id="skill-gate">
     <div class="brand-pill">⚡ ITS ACADEMY ICT PIEMONTE // XMAS CHALLENGE</div>
     <h1 class="gate-title">Quanto sei skillatoh con il PC?!</h1>
@@ -637,7 +625,6 @@
     </div>
   </section>
 
-  <!-- 2. FINESTRA IDE / TERMINALE -->
   <main class="ide-window" id="main-ide">
     <div class="ide-topbar">
       <div class="dots">
@@ -652,7 +639,6 @@
       </div>
     </div>
 
-    <!-- ==================== MODALITÀ A: SO ACCENDERLO (6 VARIABILI) ==================== -->
     <div id="mode-easy" style="display:none;">
       <div class="ide-tabs">
         <button class="tab-btn active" data-tab="code-view">🎄 xmas_tree.java</button>
@@ -722,7 +708,6 @@
       </section>
     </div>
 
-    <!-- ==================== MODALITÀ B: TROPP' FORT' (CTF SECURITY) ==================== -->
     <div id="mode-hard" style="display:none; padding: 18px 16px;">
       <div class="ctf-header">
         <span style="font-size:0.82rem; color:var(--pink); font-weight:700;">🛡️ SANTA_VAULT // PENTEST LAB</span>
@@ -733,7 +718,6 @@
         </div>
       </div>
 
-      <!-- STEP 1: INTEGER OVERFLOW -->
       <div class="ctf-stage active" id="ctf-step-1">
         <p style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2;">
           <strong>Falla 1/3 — Integer Overflow (16-bit):</strong> Il firewall accetta solo numeri positivi, ma converte il risultato in <span class="code-pill">short</span> (max <span class="code-pill">32767</span>). Inserisci il più piccolo numero intero <span class="code-pill">x</span> tale che <span class="code-pill">(short)(x + 10)</span> diventi negativo!
@@ -755,7 +739,6 @@
         </div>
       </div>
 
-      <!-- STEP 2: DOM INSPECTION + BASE64 -->
       <div class="ctf-stage" id="ctf-step-2">
         <p style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2;">
           <strong>Falla 2/3 — Exposed Secret &amp; Base64:</strong> Il server richiede l'header <span class="code-pill">X-Santa-Token</span>. Uno sviluppatore distratto ha lasciato il token codificato in <strong>Base64</strong> dentro un attributo HTML di questa pagina (<span class="code-pill">&lt;body&gt;</span>). Trovalo e decodificalo!
@@ -776,7 +759,6 @@
         </div>
       </div>
 
-      <!-- STEP 3: SQL INJECTION -->
       <div class="ctf-stage" id="ctf-step-3">
         <p style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2;">
           <strong>Falla 3/3 — SQL Authentication Bypass:</strong> Ultimo ostacolo! La query di login concatena direttamente l'input utente senza PreparedStatement. Inserisci un payload <strong>SQL Injection</strong> classico per rendere la condizione sempre vera!
@@ -795,12 +777,10 @@
       </div>
     </div>
 
-    <!-- CONSOLE DI OUTPUT COMUNE -->
     <div class="console-output" id="console-output">
       > Terminale pronto. In attesa di input...
     </div>
 
-    <!-- PREMIO SBLOCCATO -->
     <div class="reward-section" id="reward-section">
       <div class="reward-badge" id="reward-badge-text">✓ ACCESS GRANTED — PAYLOAD DECRYPTED</div>
       <div class="reward-media" id="reward-media-container"></div>
@@ -861,7 +841,6 @@
       skillGate.style.display = "block";
     }
 
-    // Tabs Easy Mode
     const tabBtns = document.querySelectorAll(".tab-btn");
     const panels = document.querySelectorAll(".view-panel");
     function switchTab(targetId) {
@@ -872,7 +851,6 @@
     document.getElementById("btn-go-readme").addEventListener("click", () => switchTab("readme-view"));
     document.getElementById("btn-back-code").addEventListener("click", () => switchTab("code-view"));
 
-    // Decifratura comune del file payload.dat (chiave storica 25|santa|true)
     async function unlockEncryptedGift(modeLabel) {
       const secretKey = "25|santa|true";
       const response = await fetch("payload.dat");
@@ -906,7 +884,6 @@
       rewardSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    // ==================== VALIDAZIONE PERCORSO EASY (6 VARIABILI) ====================
     document.getElementById("btn-compile-easy").addEventListener("click", async () => {
       const checks = [
         { el: document.getElementById("s1"), expected: "MjU=", name: "day (Riga 6)" },
@@ -953,7 +930,6 @@
       }
     });
 
-    // ==================== VALIDAZIONE PERCORSO HARD (CTF 3 STEP) ====================
     function toggleHint(id) {
       const box = document.getElementById(id);
       box.style.display = box.style.display === "block" ? "none" : "block";
@@ -971,7 +947,43 @@
         document.getElementById("ctf-step-2").classList.add("active");
       } else {
         consoleOut.classList.add("error");
-        consoleOut.innerHTML = `> [FAIL] Con x = ${isNaN(val) ? "null" : val}, check vale ${(val + 10) << 16 >> 16} (atteso: -32768).`; } }  function checkCtfStep2() { const val = document.getElementById("ctf-in-2").value.trim().toUpperCase(); consoleOut.className = "console-output"; if (btoa(val) === "U0FOVEFfMjAyNl9ST09U") { consoleOut.classList.add("success"); consoleOut.innerHTML = "> [STEP 2 PWNED] Header X-Santa-Token accettato!<br>> Caricamento Step 3 (Ultimo livello)..."; document.getElementById("pill-2").className = "step-pill done"; document.getElementById("pill-3").className = "step-pill active"; document.getElementById("ctf-step-2").classList.remove("active"); document.getElementById("ctf-step-3").classList.add("active"); } else { consoleOut.classList.add("error"); consoleOut.innerHTML = "> [403 FORBIDDEN] Token non valido. Controlla gli attributi del tag &lt;body&gt;!"; } }  async function checkCtfStep3() { const raw = document.getElementById("ctf-in-3").value.trim().toLowerCase(); consoleOut.className = "console-output"; // Riconosce payload SQLi realistici con chiusura apice + OR + commento const hasQuote = raw.includes("'"); const hasOr = /\bor\b/.test(raw); const hasTautology = /(1\s*=\s*1\vert{}'1'\s*=\s*'1'\vert{}true\vert{}'a'\s*=\s*'a')/.test(raw); const hasComment = raw.includes("--") \vert{}\vert{} raw.includes("#");  if (hasQuote && hasOr && hasTautology && hasComment) { document.getElementById("pill-3").className = "step-pill done"; consoleOut.classList.add("success"); consoleOut.innerHTML = "> [ROOT SHELL] SQL Injection eseguita con successo! Estrazione pacco regalo..."; try { await unlockEncryptedGift("PENTEST MASTER // ROOT"); } catch (err) { consoleOut.className = "console-output error"; consoleOut.innerHTML = `> [ERROR] ${err.message}`;
+        consoleOut.innerHTML = `> [FAIL] Con x = ${isNaN(val) ? "null" : val}, check vale ${(val + 10) << 16 >> 16} (atteso: -32768).`;
+      }
+    }
+
+    function checkCtfStep2() {
+      const val = document.getElementById("ctf-in-2").value.trim().toUpperCase();
+      consoleOut.className = "console-output";
+      if (btoa(val) === "U0FOVEFfMjAyNl9ST09U") {
+        consoleOut.classList.add("success");
+        consoleOut.innerHTML = "> [STEP 2 PWNED] Header X-Santa-Token accettato!<br>> Caricamento Step 3 (Ultimo livello)...";
+        document.getElementById("pill-2").className = "step-pill done";
+        document.getElementById("pill-3").className = "step-pill active";
+        document.getElementById("ctf-step-2").classList.remove("active");
+        document.getElementById("ctf-step-3").classList.add("active");
+      } else {
+        consoleOut.classList.add("error");
+        consoleOut.innerHTML = "> [403 FORBIDDEN] Token non valido. Controlla gli attributi del tag &lt;body&gt;!";
+      }
+    }
+
+    async function checkCtfStep3() {
+      const raw = document.getElementById("ctf-in-3").value.trim().toLowerCase();
+      consoleOut.className = "console-output";
+      const hasQuote = raw.includes("'");
+      const hasOr = /\bor\b/.test(raw);
+      const hasTautology = raw.includes("1=1") || raw.includes("'1'='1'") || raw.includes("true") || raw.includes("'a'='a'");
+      const hasComment = raw.includes("--") || raw.includes("#");
+
+      if (hasQuote && hasOr && hasTautology && hasComment) {
+        document.getElementById("pill-3").className = "step-pill done";
+        consoleOut.classList.add("success");
+        consoleOut.innerHTML = "> [ROOT SHELL] SQL Injection eseguita con successo! Estrazione pacco regalo...";
+        try {
+          await unlockEncryptedGift("PENTEST MASTER // ROOT");
+        } catch (err) {
+          consoleOut.className = "console-output error";
+          consoleOut.innerHTML = `> [ERROR] ${err.message}`;
         }
       } else {
         consoleOut.classList.add("error");
@@ -979,7 +991,6 @@
       }
     }
 
-    // Luci albero & Neve
     setInterval(() => {
       if (!isSolved) return;
       document.querySelectorAll(".ornament").forEach(el => {
@@ -1011,7 +1022,8 @@
     function animateSnow() {
       ctx.clearRect(0, 0, width, height);
       flakes.forEach(f => {
-        ctx.fillStyle = `rgba(215, 230, 245, ${isSolved ? Math.min(f.alpha + 0.3, 0.85) : f.alpha})`; ctx.font = `${f.size}px 'Fira Code', monospace`;
+        ctx.fillStyle = `rgba(215, 230, 245, ${isSolved ? Math.min(f.alpha + 0.3, 0.85) : f.alpha})`;
+        ctx.font = `${f.size}px 'Fira Code', monospace`;
         ctx.fillText(f.char, f.x, f.y);
         f.y += isSolved ? f.speedY * 1.8 : f.speedY;
         f.x += f.speedX;
