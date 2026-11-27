@@ -335,7 +335,7 @@
 
     // Genera QR Code che rimanda alla pagina principale della sfida
     function initQRCode() {
-      const challengeUrl = window.location.href.replace("crea-cartolina.html", "index.html");
+      const challengeUrl = window.location.href.replace("cartolina.html", "index.html");
       const hiddenQr = document.getElementById("hidden-qr");
       new QRCode(hiddenQr, {
         text: challengeUrl,
