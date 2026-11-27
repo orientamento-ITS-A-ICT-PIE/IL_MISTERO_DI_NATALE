@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xmas Live Card Studio // Editor & Code</title>
+  <title>Xmas Live Card Studio // v2.1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -21,7 +21,11 @@
       --text: #e6e8f0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, div, span, h1, p, a, label, input, select, textarea, button, pre, img {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       background: var(--bg);
@@ -77,7 +81,6 @@
       .workspace { grid-template-columns: 1fr; }
     }
 
-    /* ================= PANNELLO EDITOR ================= */
     .studio-panel {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -180,7 +183,6 @@
       cursor: pointer;
     }
 
-    /* SEZIONE FOTO INDIPENDENTE */
     .photo-manager {
       background: #0e1016;
       border: 1px solid #303444;
@@ -246,7 +248,6 @@
       padding: 4px;
     }
 
-    /* EDITOR DI CODICE LIBERO */
     #code-editor-area {
       display: none;
       flex-direction: column;
@@ -285,7 +286,6 @@
       border-left: 2px solid var(--mint);
     }
 
-    /* PULSANTI AZIONE */
     .export-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -319,7 +319,6 @@
     }
     .btn-alt:hover { border-color: var(--mint); }
 
-    /* ================= PREVIEW CARTOLINA PIÙ GRANDE (480x640) ================= */
     .preview-col {
       display: flex;
       flex-direction: column;
@@ -352,12 +351,11 @@
 <body>
 
   <div class="topbar">
-    <h1>🎨 Xmas Live Card Studio</h1>
+    <h1>🎨 Xmas Live Card Studio // v2.1</h1>
     <a href="index.html" class="back-link">← Torna alla Sfida</a>
   </div>
 
   <div class="workspace">
-    <!-- COLONNA SINISTRA: EDITOR VISUALE + CODE EDITOR -->
     <div class="studio-panel">
       <div class="mode-tabs">
         <button class="mode-tab active" id="tab-visual" onclick="switchEditorMode('visual')">🎛️ Editor Visuale</button>
@@ -365,7 +363,6 @@
       </div>
 
       <div class="editor-body">
-        <!-- 1. EDITOR VISUALE -->
         <div id="visual-editor-area">
           <div class="grid-2">
             <div class="field">
@@ -406,7 +403,6 @@
             </div>
           </div>
 
-          <!-- GESTIONE FOTO INDIPENDENTE (SENZA STRETCHING) -->
           <div class="photo-manager">
             <div class="photo-top-row">
               <label class="file-btn" for="vis-photo">
@@ -464,7 +460,6 @@
           </div>
         </div>
 
-        <!-- 2. EDITOR CODICE HTML/CSS LIBERO -->
         <div id="code-editor-area">
           <div class="code-toolbar">
             <span style="font-size:0.74rem; color:#9da3b8;">Editor Live HTML + &lt;style&gt; CSS:</span>
@@ -476,7 +471,6 @@
           <textarea id="raw-code-input" spellcheck="false" oninput="renderFromRawCode()"></textarea>
         </div>
 
-        <!-- ESPORTAZIONE -->
         <div class="export-bar">
           <button class="btn-main" onclick="exportCardPNG()">📸 Scarica / Condividi PNG</button>
           <button class="btn-alt" onclick="exportCardHTML()">💾 Esporta Codice .HTML</button>
@@ -484,7 +478,6 @@
       </div>
     </div>
 
-    <!-- COLONNA DESTRA: ANTEPRIMA LIVE -->
     <div class="preview-col">
       <span class="preview-hint">LIVE RENDER (480×640) — Supporta HTML &amp; Animazioni CSS</span>
       <div id="card-render-stage"></div>
@@ -498,7 +491,7 @@
     let qrDataUrl = "";
 
     function generateChallengeQR() {
-      const url = window.location.href.replace("cartolina.html", "index.html");
+      const url = window.location.href.split("?")[0].replace("cartolina.html", "index.html");
       const box = document.getElementById("hidden-qr");
       new QRCode(box, {
         text: url,
@@ -558,7 +551,6 @@
         </div>`;
       }
 
-      // Default: Villaggio Marzapane + Pupazzo di Neve ASCII
       return `<pre class="xmas-art" style="font-family:'Fira Code',monospace; font-size:10px; line-height:1.25; color:${text}; text-align:center; margin:0;">
        (  )          <span style="color:${accent};">.-----.</span>
       _||_          _|_____|_
@@ -611,26 +603,22 @@ __|___|..|___|______|______|____
 </style>
 
 <div class="xmas-card" style="${bgCss} color:${text}; font-family:${font}; width:100%; min-height:640px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; border:3px solid ${accent}; border-radius:14px; box-sizing:border-box;">
-  <!-- HEADER -->
   <div style="display:flex; justify-content:space-between; align-items:center; font-family:'Fira Code',monospace; font-size:12px; color:${accent}; font-weight:700;">
     <span>${badge}</span>
     <span>★ 2027</span>
   </div>
 
-  <!-- ILLUSTRAZIONE + FOTO (COMBINABILI) -->
   <div style="display:flex; flex-direction:column; gap:12px; justify-content:center; flex:1;">
     ${artHtml}
     ${photoHtml}
   </div>
 
-  <!-- DEDICA -->
   <div style="background:rgba(0,0,0,0.38); border:1px solid rgba(255,255,255,0.12); border-left:4px solid ${accent}; border-radius:10px; padding:14px;">
     <div style="font-size:11.5px; color:${accent}; font-family:'Fira Code',monospace; margin-bottom:5px;">PER: <strong>${to}</strong></div>
     <p style="font-size:14px; line-height:1.5; margin:0 0 8px 0;">${msg}</p>
     <div style="text-align:right; font-size:12.5px; font-weight:700; color:${accent};">— ${from}</div>
   </div>
 
-  <!-- FOOTER QR -->
   <div style="display:flex; align-items:center; gap:12px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.16);">
     ${qrDataUrl ? `<img src="${qrDataUrl}" style="width:46px; height:46px; border-radius:6px; background:#fff; padding:2px;">` : ""}
     <div style="font-family:'Fira Code',monospace; font-size:10px; line-height:1.4; opacity:0.88;">
@@ -649,7 +637,6 @@ __|___|..|___|______|______|____
       document.getElementById("card-render-stage").innerHTML = raw;
     }
 
-    // Upload foto utente (senza sovrascrivere l'elemento grafico centrale)
     document.getElementById("vis-photo").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -673,7 +660,6 @@ __|___|..|___|______|______|____
       syncVisualToCode();
     }
 
-    // Esporta PNG ad alta risoluzione
     async function exportCardPNG() {
       const stage = document.getElementById("card-render-stage");
       const canvas = await html2canvas(stage, { scale: 2.5, backgroundColor: null, useCORS: true });
@@ -696,7 +682,6 @@ __|___|..|___|______|______|____
       }, "image/png");
     }
 
-    // Esporta come file HTML autonomo con tutte le animazioni CSS intatte
     function exportCardHTML() {
       const code = document.getElementById("raw-code-input").value;
       const fullDoc = `<!DOCTYPE html>
