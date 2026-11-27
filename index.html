@@ -24,7 +24,7 @@
       --error: #ff5f56;
     }
 
-    html, body, div, span, h1, h2, h3, p, button, input, pre, section, main {
+    html, body, div, span, h1, h2, h3, p, button, input, pre, section, main, label {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -58,7 +58,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       background: rgba(21, 23, 30, 0.96);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border-color);
@@ -168,7 +168,7 @@
     .track-card.cyber .track-title { color: var(--pink); }
     .track-card.backend .track-title { color: var(--mint); }
     .track-card.cloud .track-title { color: var(--cyan); }
-    .track-info { font-family: 'Inter', sans-serif; font-size: 0.75rem; color: #9da2b6; line-height: 1.35; }
+    .track-info { font-family: 'Inter', sans-serif; font-size: 0.74rem; color: #9da2b6; line-height: 1.35; }
 
     /* ================= FINESTRA IDE PRINCIPALE ================= */
     .ide-window {
@@ -176,7 +176,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       background: rgba(21, 23, 30, 0.96);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border-color);
@@ -341,7 +341,8 @@
     .ctf-steps { display: flex; gap: 6px; }
 
     .step-pill {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       background: #101218;
@@ -369,8 +370,26 @@
 
     .ctf-input-row { display: flex; gap: 8px; margin-top: 10px; }
 
-    .ctf-input {
+    .ctf-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       flex: 1;
+    }
+
+    .ctf-field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ctf-field-wrap label {
+      font-size: 0.7rem;
+      color: #9ba2b8;
+    }
+
+    .ctf-input {
+      width: 100%;
       background: #0e1015;
       border: 1px solid #383d4f;
       color: var(--mint);
@@ -437,7 +456,7 @@
       border-radius: 8px;
       font-size: 0.75rem;
       line-height: 1.48;
-      min-height: 50px;
+      min-height: 52px;
       color: #a5aab8;
       flex-shrink: 0;
     }
@@ -537,6 +556,7 @@
       }
 
       .ctf-input-row { flex-direction: column; }
+      .ctf-dual-grid { grid-template-columns: 1fr; }
       .ctf-input-row .action-btn { width: 100%; padding: 12px; }
       .controls { flex-direction: column; }
       .controls .action-btn { width: 100%; }
@@ -569,7 +589,7 @@
         <span class="skill-emoji">🏴‍☠️</span>
         <span class="skill-name">Tropp' Fort'</span>
         <span class="skill-desc">
-          Modalità <strong>Pro Challenge</strong>: scegli tra <strong>Cyber Security</strong>, <strong>Backend</strong> o <strong>Cloud &amp; DevOps</strong>.
+          Modalità <strong>Pro Challenge</strong> (Noob → Mid → Pro): scegli tra <strong>Cyber Security</strong>, <strong>Backend</strong> o <strong>Cloud &amp; DevOps</strong>.
         </span>
       </button>
     </div>
@@ -578,17 +598,17 @@
     <div class="track-grid" id="track-selector">
       <button class="track-card cyber" onclick="startHardTrack('cyber')">
         <span class="track-title">🛡️ Cyber Security</span>
-        <span class="track-info">Integer Overflow, Base64 DOM Token &amp; SQL Injection.</span>
+        <span class="track-info">DOM Base64, SQLite Auth Bypass &amp; 16-bit Overflow.</span>
       </button>
 
       <button class="track-card backend" onclick="startHardTrack('backend')">
         <span class="track-title">⚙️ Backend Dev</span>
-        <span class="track-info">Race Condition, JWT Payload Tampering &amp; HTTP Rate Limit.</span>
+        <span class="track-info">AtomicInteger, HTTP 429 &amp; JWT Claims (RFC 7519).</span>
       </button>
 
       <button class="track-card cloud" onclick="startHardTrack('cloud')">
         <span class="track-title">☁️ Cloud &amp; DevOps</span>
-        <span class="track-info">Docker Port Mapping, IAM Least Privilege &amp; K8s Liveness Probe.</span>
+        <span class="track-info">Docker Ports, AWS IAM &amp; Kubernetes startupProbe.</span>
       </button>
     </div>
   </section>
@@ -600,7 +620,7 @@
         <span class="dot red"></span>
         <span class="dot yellow"></span>
         <span class="dot green"></span>
-        <span style="margin-left:6px;" id="repo-label">xmas-repo // v3.2</span>
+        <span style="margin-left:6px;" id="repo-label">xmas-repo // v3.4</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span id="status-badge" style="color: #ffbd2e;">● LOCKED</span>
@@ -681,24 +701,21 @@
         </section>
       </div>
 
-      <!-- ==================== MODALITÀ B: TROPP' FORT' (3 TRACCE) ==================== -->
+      <!-- ==================== MODALITÀ B: TROPP' FORT' (3 TRACCE: NOOB / MID / PRO) ==================== -->
       <div id="mode-hard" style="display:none; padding: 16px 14px;">
         <div class="ctf-header">
-          <span id="hard-track-title" style="font-size:0.82rem; color:var(--pink); font-weight:700;">🛡️ CYBER SECURITY LAB</span>
+          <span id="hard-track-title" style="font-size:0.82rem; color:var(--pink); font-weight:700;">🛡️ CYBER SECURITY // LAB</span>
           <div class="ctf-steps">
-            <span class="step-pill active" id="pill-1">1</span>
-            <span class="step-pill" id="pill-2">2</span>
-            <span class="step-pill" id="pill-3">3</span>
+            <span class="step-pill active" id="pill-1">1. NOOB</span>
+            <span class="step-pill" id="pill-2">2. MID</span>
+            <span class="step-pill" id="pill-3">3. PRO</span>
           </div>
         </div>
 
         <div class="ctf-stage active" id="ctf-step-1">
           <p id="s1-desc" style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2; line-height:1.45;"></p>
           <div class="code-audit-box" id="s1-code"></div>
-          <div class="ctf-input-row">
-            <input type="text" class="ctf-input" id="ctf-in-1" placeholder="Inserisci la soluzione...">
-            <button class="action-btn pink" onclick="verifyHardStep(1)">Verifica ↵</button>
-          </div>
+          <div class="ctf-input-row" id="s1-inputs"></div>
           <button class="hint-toggle" onclick="toggleHint('hint-1')">💡 Serve un indizio?</button>
           <div class="hint-box" id="hint-1"></div>
         </div>
@@ -706,10 +723,7 @@
         <div class="ctf-stage" id="ctf-step-2">
           <p id="s2-desc" style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2; line-height:1.45;"></p>
           <div class="code-audit-box" id="s2-code"></div>
-          <div class="ctf-input-row">
-            <input type="text" class="ctf-input" id="ctf-in-2" placeholder="Inserisci la soluzione...">
-            <button class="action-btn pink" onclick="verifyHardStep(2)">Verifica ↵</button>
-          </div>
+          <div class="ctf-input-row" id="s2-inputs"></div>
           <button class="hint-toggle" onclick="toggleHint('hint-2')">💡 Serve un indizio?</button>
           <div class="hint-box" id="hint-2"></div>
         </div>
@@ -717,10 +731,7 @@
         <div class="ctf-stage" id="ctf-step-3">
           <p id="s3-desc" style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2; line-height:1.45;"></p>
           <div class="code-audit-box" id="s3-code"></div>
-          <div class="ctf-input-row">
-            <input type="text" class="ctf-input" id="ctf-in-3" placeholder="Inserisci la soluzione...">
-            <button class="action-btn pink" onclick="verifyHardStep(3)">Sblocca Regalo ↵</button>
-          </div>
+          <div class="ctf-input-row" id="s3-inputs"></div>
           <button class="hint-toggle" onclick="toggleHint('hint-3')">💡 Serve un indizio?</button>
           <div class="hint-box" id="hint-3"></div>
         </div>
@@ -737,7 +748,7 @@
 
         <div class="gift-link-box">
           <div class="gift-link-label">✨ Ecco qui il tuo regalo:</div>
-          <a href="cartolina.html?v=3.2" class="gift-cta-btn">
+          <a href="cartolina.html?v=3.3" class="gift-cta-btn">
             🎨 Apri il Live Card Studio (Editor &amp; Codice) →
           </a>
         </div>
@@ -774,62 +785,81 @@
         color: "#E82888",
         steps: [
           {
-            desc: "<strong>Step 1/3 — Integer Overflow (16-bit):</strong> Il firewall accetta solo numeri positivi, ma converte il risultato in <span class='code-pill'>short</span> (max <span class='code-pill'>32767</span>). Inserisci l'intero positivo <span class='code-pill'>x</span> tale che <span class='code-pill'>(short)(x + 10)</span> valga <span class='code-pill'>-32768</span>.",
-            code: `<span class="kw">boolean</span> <span class="fn">unlockGate1</span>(<span class="type">int</span> x) {\n  <span class="kw">if</span> (x &lt;= <span class="num">0</span>) <span class="kw">return false</span>;\n  <span class="type">short</span> check = (<span class="type">short</span>)(x + <span class="num">10</span>);\n  <span class="kw">return</span> check == <span class="num">-32768</span>;\n}`,
-            hint: "Un <code>short</code> a 16 bit arriva fino a 32767. Aggiungendo 1 va in overflow a -32768. Calcola <code>32768 - 10</code>.",
-            validate: (v) => parseInt(v, 10) === 32758,
-            okMsg: "Integer Overflow riuscito! (short)(32758 + 10) = -32768.",
-            errMsg: "Valore errato: serve il numero che sommato a 10 superi 32767 di esattamente 1 unità."
+            id: "CYB-E1",
+            desc: "<strong>[NOOB • CYB-E1] Token nel DOM + Base64:</strong> Apri gli strumenti sviluppatore del browser. Nel tag <span class='code-pill'>&lt;body&gt;</span> è presente l'attributo <span class='code-pill'>data-x-santa-token-b64</span>. Decodificalo da Base64 e inserisci il token ottenuto.",
+            code: `<span class="kw">&lt;body</span> <span class="type">data-x-santa-token-b64</span>=<span class="str">"U0FOVEFfMjAyNl9ST09U"</span><span class="kw">&gt;</span>\n\n<span class="kw">if</span> (input.trim().toUpperCase() === <span class="fn">atob</span>(body.dataset.xSantaTokenB64)) {\n  <span class="fn">grantAccess</span>();\n}`,
+            hint: "Ispeziona il tag <code>&lt;body&gt;</code> con DevTools e decodifica <code>U0FOVEFfMjAyNl9ST09U</code> da Base64.",
+            fields: [{ id: "ctf-in-1", placeholder: "Token decodificato..." }],
+            validate: ([v]) => v.trim().toUpperCase() === "SANTA_2026_ROOT",
+            okMsg: "CYB-E1 superato! U0FOVEFfMjAyNl9ST09U → SANTA_2026_ROOT.",
+            errMsg: "Token errato: decodifica da Base64 l'attributo data-x-santa-token-b64 nel tag <body>."
           },
           {
-            desc: "<strong>Step 2/3 — DOM Inspection & Base64:</strong> Uno sviluppatore ha lasciato il token codificato in <strong>Base64</strong> nell'attributo <span class='code-pill'>data-x-santa-token-b64</span> del tag <span class='code-pill'>&lt;body&gt;</span>. Trovalo e decodificalo!",
-            code: `<span class="kw">if</span> (req.header(<span class="str">"X-Santa-Token"</span>) !=\n    <span class="fn">base64Decode</span>(body.dataset.xSantaTokenB64)) {\n  <span class="kw">throw new</span> <span class="type">SecurityException</span>(<span class="str">"403"</span>);\n}`,
-            hint: "Ispeziona il tag <code>&lt;body&gt;</code> (<code>data-x-santa-token-b64=\"U0FOVEFfMjAyNl9ST09U\"</code>) e decodificalo da Base64.",
-            validate: (v) => btoa(v.trim().toUpperCase()) === "U0FOVEFfMjAyNl9ST09U",
-            okMsg: "Header X-Santa-Token accettato!",
-            errMsg: "403 Forbidden: token errato o non decodificato da Base64."
-          },
-          {
-            desc: "<strong>Step 3/3 — SQL Authentication Bypass:</strong> La query concatena direttamente <span class='code-pill'>userInput</span>. Inserisci un payload <strong>SQL Injection</strong> classico per bypassare il login!",
-            code: `<span class="type">String</span> sql = <span class="str">"SELECT * FROM vault WHERE user = '"</span>\n           + userInput + <span class="str">"' AND active = 1;"</span>;`,
-            hint: "Chiudi l'apice singolo con <code>'</code>, aggiungi una condizione sempre vera come <code>OR 1=1</code> e commenta la fine con <code>--</code>.",
-            validate: (v) => {
-              const s = v.toLowerCase();
-              return s.includes("'") && /\bor\b/.test(s) && (s.includes("1=1") || s.includes("'1'='1'") || s.includes("true")) && (s.includes("--") || s.includes("#"));
+            id: "CYB-M1",
+            desc: "<strong>[MID • CYB-M1] SQL Auth Bypass su SQLite:</strong> Un login didattico esegue questa query su SQLite senza prepared statement. Fornisci un valore per <span class='code-pill'>&lt;input&gt;</span> che restituisca almeno una riga bypassando l'autenticazione.",
+            code: `<span class="type">SELECT</span> * <span class="type">FROM</span> vault <span class="type">WHERE</span> user = <span class="str">'&lt;input&gt;'</span> <span class="type">AND</span> active = <span class="num">1</span>;`,
+            hint: "Chiudi l'apice con <code>'</code>, rendi vera la condizione con <code>OR 1=1</code> e usa il commento SQLite <code>--</code> (nota: su SQLite <code>#</code> non è un commento valido).",
+            fields: [{ id: "ctf-in-2", placeholder: "Payload SQLite..." }],
+            validate: ([v]) => {
+              const norm = v.trim().toLowerCase().replace(/\s+/g, " ");
+              const allowed = ["' or 1=1 --", "' or '1'='1' --", "' or true --"];
+              return allowed.includes(norm);
             },
-            okMsg: "SQL Injection eseguita! Accesso root ottenuto.",
-            errMsg: "Query non bypassata: ricordati apice singolo ('), clausola OR vera e commento (--)."
+            okMsg: "CYB-M1 superato! Autenticazione SQLite bypassata.",
+            errMsg: "Query non valida: usa una forma canonica SQLite (es. ' OR 1=1 --). Ricorda che # non è valido su SQLite."
+          },
+          {
+            id: "CYB-H1",
+            desc: "<strong>[PRO • CYB-H1] Integer Overflow 16-bit:</strong> In Java, <span class='code-pill'>short</span> è un intero con segno a 16 bit. Trova il <strong>più piccolo intero positivo</strong> <span class='code-pill'>x</span> di tipo <span class='code-pill'>int</span> tale che <span class='code-pill'>(short)(x + 10) == -32768</span>.",
+            code: `<span class="kw">boolean</span> <span class="fn">checkOverflow</span>(<span class="type">int</span> x) {\n  <span class="kw">if</span> (x &lt;= <span class="num">0</span>) <span class="kw">return false</span>;\n  <span class="kw">return</span> (<span class="type">short</span>)(x + <span class="num">10</span>) == <span class="num">-32768</span>;\n}`,
+            hint: "<code>short</code> va da -32768 a 32767. Risolvi <code>x + 10 ≡ 32768 (mod 65536)</code> per il più piccolo intero positivo.",
+            fields: [{ id: "ctf-in-3", placeholder: "Valore intero di x..." }],
+            validate: ([v]) => /^\s*32758\s*$/.test(v),
+            okMsg: "CYB-H1 superato! (short)(32758 + 10) = -32768.",
+            errMsg: "Valore errato: serve il più piccolo intero positivo x tale che x + 10 = 32768."
           }
         ]
       },
       backend: {
-        title: "⚙️ BACKEND ENGINEERING // LAB",
+        title: "⚙️ BACKEND DEV // LAB",
         repo: "xmas_api // BACKEND",
         color: "#49E2B2",
         steps: [
           {
-            desc: "<strong>Step 1/3 — Concurrency & Thread-Safety:</strong> Con 1000 richieste simultanee, <span class='code-pill'>count++</span> soffre di <em>Race Condition</em>. Quale classe Java di <span class='code-pill'>java.util.concurrent.atomic</span> sostituisce <span class='code-pill'>int</span> per incrementi atomici lock-free?",
-            code: `<span class="kw">public class</span> <span class="type">GiftCounter</span> {\n  <span class="kw">private</span> <span class="type">???</span> count = <span class="kw">new</span> <span class="type">???</span>(<span class="num">0</span>);\n}`,
-            hint: "In <code>java.util.concurrent.atomic</code> inizia con <code>Atomic...</code> ed è l'equivalente atomico di <code>Integer</code>.",
-            validate: (v) => v.trim().toLowerCase() === "atomicinteger",
-            okMsg: "AtomicInteger configurato! Race condition eliminata.",
-            errMsg: "Classe non valida: serve il tipo atomico per interi di java.util.concurrent.atomic."
+            id: "BE-E1",
+            desc: "<strong>[NOOB • BE-E1] Thread Safety / Contatore atomico:</strong> In Java, quale classe di <span class='code-pill'>java.util.concurrent.atomic</span> sostituisce <span class='code-pill'>int</span> per un contatore incrementato da più thread senza race condition? Inserisci il nome semplice della classe.",
+            code: `<span class="kw">import</span> <span class="type">java.util.concurrent.atomic.*</span>;\n\n<span class="kw">public class</span> <span class="type">GiftCounter</span> {\n  <span class="kw">private final</span> <span class="type">???</span> count = <span class="kw">new</span> <span class="type">???</span>(<span class="num">0</span>);\n}`,
+            hint: "È l'equivalente atomico lock-free di <code>Integer</code> basato su CAS (Compare-And-Swap).",
+            fields: [{ id: "ctf-in-1", placeholder: "Nome classe Java..." }],
+            validate: ([v]) => {
+              const t = v.trim();
+              return t === "AtomicInteger" || t === "java.util.concurrent.atomic.AtomicInteger";
+            },
+            okMsg: "BE-E1 superato! AtomicInteger garantisce operazioni thread-safe lock-free.",
+            errMsg: "Classe non valida: inserisci il nome esatto (case-sensitive) della classe atomica per interi in Java."
           },
           {
-            desc: "<strong>Step 2/3 — JWT Claims & Authorization:</strong> Quale claim standard JWT (3 lettere) indica la scadenza Unix Timestamp e quale valore deve avere <span class='code-pill'>role</span>? Scrivi <span class='code-pill'>claim:valore</span> (es. <span class='code-pill'>sub:guest</span>).",
-            code: `{\n  <span class="str">"sub"</span>: <span class="str">"student_its"</span>,\n  <span class="str">"role"</span>: <span class="str">"admin"</span>,\n  <span class="str">"???"</span>: <span class="num">1798761600</span>\n}`,
-            hint: "Nello standard RFC 7519 (JWT), il claim di scadenza è <code>exp</code>. Combinalo con il ruolo <code>admin</code> separati dai due punti.",
-            validate: (v) => v.trim().toLowerCase().replace(/\s+/g, "") === "exp:admin",
-            okMsg: "JWT Payload validato! Claim exp e ruolo admin verificati.",
-            errMsg: "Formato atteso: claim:ruolo (es. xxx:admin secondo RFC 7519)."
+            id: "BE-M1",
+            desc: "<strong>[MID • BE-M1] HTTP Rate Limiting:</strong> La tua API limita il numero di richieste per client. Quale codice di stato HTTP restituisci quando il client supera il limite? Inserisci solo il numero.",
+            code: `<span class="kw">if</span> (rateLimiter.exceeded(clientIp)) {\n  <span class="kw">return</span> ResponseEntity.<span class="fn">status</span>(<span class="num">???</span>)\n    .<span class="fn">header</span>(<span class="str">"Retry-After"</span>, <span class="str">"60"</span>).<span class="fn">build</span>();\n}`,
+            hint: "Definito dalla RFC 6585 per <em>Too Many Requests</em> (famiglia 4xx).",
+            fields: [{ id: "ctf-in-2", placeholder: "Codice HTTP (es. 404)..." }],
+            validate: ([v]) => /^\s*429\s*$/.test(v),
+            okMsg: "BE-M1 superato! HTTP 429 Too Many Requests.",
+            errMsg: "Codice errato: inserisci solo il numero dello status code RFC 6585 per Too Many Requests."
           },
           {
-            desc: "<strong>Step 3/3 — HTTP Status Code & Rate Limiting:</strong> Qual è il codice di stato HTTP standard restituito da un API Gateway per <strong>Too Many Requests</strong>?",
-            code: `<span class="kw">if</span> (rateLimiter.isExceeded(clientIp))\n  <span class="kw">return</span> ResponseEntity.<span class="fn">status</span>(<span class="num">???</span>).<span class="fn">build</span>();`,
-            hint: "È un errore lato client della famiglia <code>4xx</code>: viene subito dopo il 428.",
-            validate: (v) => parseInt(v.trim(), 10) === 429,
-            okMsg: "HTTP 429 Too Many Requests configurato!",
-            errMsg: "Codice HTTP errato: cerca lo status code RFC 6585 per 'Too Many Requests'."
+            id: "BE-H1",
+            desc: "<strong>[PRO • BE-H1] JWT Claims & Authorization:</strong> Un token JWT deve contenere: (1) il claim standard RFC 7519 per la scadenza; (2) un claim custom per il ruolo admin nel formato <span class='code-pill'>nome:valore</span>.",
+            code: `{\n  <span class="str">"sub"</span>: <span class="str">"student_its"</span>,\n  <span class="str">"&lt;claim_scadenza&gt;"</span>: <span class="num">1798761600</span>,\n  <span class="str">"&lt;claim_ruolo&gt;"</span>\n}`,
+            hint: "Campo 1: claim standard RFC 7519 di 3 lettere per l'Expiration Time (<code>exp</code>). Campo 2: <code>role:admin</code>.",
+            fields: [
+              { id: "ctf-in-3a", label: "claim_scadenza", placeholder: "es. exp" },
+              { id: "ctf-in-3b", label: "claim_ruolo (nome:valore)", placeholder: "es. role:admin" }
+            ],
+            validate: ([c1, c2]) => c1.trim().toLowerCase() === "exp" && c2.trim().toLowerCase() === "role:admin",
+            okMsg: "BE-H1 superato! Claim exp e claim custom role:admin validati.",
+            errMsg: "Campi errati: verifica il claim standard RFC 7519 per la scadenza e il formato role:admin."
           }
         ]
       },
@@ -839,31 +869,34 @@
         color: "#66d9ef",
         steps: [
           {
-            desc: "<strong>Step 1/3 — Docker Port Publishing:</strong> Il container ascolta sulla porta <span class='code-pill'>8080</span>, ma vuoi esporlo sulla porta <span class='code-pill'>80</span> dell'host. Completa il flag <span class='code-pill'>-p</span> nel formato <span class='code-pill'>HOST:CONTAINER</span>.",
+            id: "CLO-E1",
+            desc: "<strong>[NOOB • CLO-E1] Docker Port Publishing:</strong> Vuoi esporre la porta <span class='code-pill'>8080</span> del container sulla porta <span class='code-pill'>80</span> dell'host. Completa il comando inserendo il valore di <span class='code-pill'>???</span>.",
             code: `$ docker run -d -p <span class="str">???</span> its-ict/xmas:2027`,
-            hint: "La sintassi di Docker è <code>porta_host:porta_container</code> (80 davanti, 8080 dietro).",
-            validate: (v) => v.trim() === "80:8080",
-            okMsg: "Port mapping 80:8080 attivo! Container raggiungibile.",
-            errMsg: "Mapping errato: ricorda l'ordine HOST:CONTAINER (80 verso 8080)."
+            hint: "La sintassi di Docker segue sempre l'ordine <code>PORTA_HOST:PORTA_CONTAINER</code>.",
+            fields: [{ id: "ctf-in-1", placeholder: "HOST:CONTAINER" }],
+            validate: ([v]) => /^80:8080$/.test(v.trim()),
+            okMsg: "CLO-E1 superato! Port mapping 80:8080 configurato.",
+            errMsg: "Formato errato: usa PORTA_HOST:PORTA_CONTAINER (es. 80:8080)."
           },
           {
-            desc: "<strong>Step 2/3 — Cloud IAM Least Privilege:</strong> Una policy AWS S3 concede per errore <span class='code-pill'>s3:*</span>. Quale azione IAM specifica permette soltanto la lettura degli oggetti da un bucket S3?",
-            code: `{\n  <span class="str">"Effect"</span>: <span class="str">"Allow"</span>,\n  <span class="str">"Action"</span>: <span class="str">"s3:???"</span>\n}`,
-            hint: "In AWS S3 l'azione per leggere/scaricare un file è <code>GetObject</code>.",
-            validate: (v) => {
-              const s = v.trim().toLowerCase();
-              return s === "getobject" || s === "s3:getobject";
-            },
-            okMsg: "Policy IAM messa in sicurezza con s3:GetObject!",
-            errMsg: "Azione IAM non corretta: serve il permesso S3 per leggere un singolo oggetto."
+            id: "CLO-M1",
+            desc: "<strong>[MID • CLO-M1] AWS IAM Least Privilege:</strong> Una policy IAM concede <span class='code-pill'>s3:*</span> su un bucket. Sostituisci la wildcard con la sola azione necessaria per leggere gli oggetti. Inserisci l'<strong>Action IAM completa</strong>.",
+            code: `{\n  <span class="str">"Effect"</span>: <span class="str">"Allow"</span>,\n  <span class="str">"Action"</span>: <span class="str">"???"</span>,\n  <span class="str">"Resource"</span>: <span class="str">"arn:aws:s3:::xmas-bucket/*"</span>\n}`,
+            hint: "Deve includere il prefisso del servizio AWS (<code>s3:...</code>) seguito dall'azione di lettura singolo oggetto.",
+            fields: [{ id: "ctf-in-2", placeholder: "es. servizio:Azione" }],
+            validate: ([v]) => v.trim().toLowerCase() === "s3:getobject",
+            okMsg: "CLO-M1 superato! Privilegio minimo applicato con s3:GetObject.",
+            errMsg: "Action IAM non valida: inserisci l'azione completa comprensiva di prefisso s3: (non solo GetObject)."
           },
           {
-            desc: "<strong>Step 3/3 — Kubernetes Health Checks:</strong> Un Pod va in <em>CrashLoopBackOff</em> perché impiega 20s ad avviarsi. Quale campo YAML della <span class='code-pill'>livenessProbe</span> ritarda il primo controllo?",
-            code: `<span class="kw">livenessProbe:</span>\n  <span class="type">httpGet:</span> { path: /health, port: 8080 }\n  <span class="str">???</span>: <span class="num">30</span>`,
-            hint: "In Kubernetes si chiama <code>initialDelaySeconds</code> (camelCase).",
-            validate: (v) => v.trim() === "initialDelaySeconds",
-            okMsg: "Pod stabilizzato! Cluster Kubernetes operativo al 100%.",
-            errMsg: "Campo YAML errato: controlla la sintassi camelCase di Kubernetes per il ritardo iniziale."
+            id: "CLO-H1",
+            desc: "<strong>[PRO • CLO-H1] Kubernetes Startup Probe:</strong> Un container impiega ~90s ad avviarsi e la <span class='code-pill'>livenessProbe</span> lo riavvia troppo presto. Quale campo di primo livello del container si usa per definire una sonda dedicata all'avvio lento che blocchi liveness/readiness fino al successo?",
+            code: `<span class="kw">containers:</span>\n  - <span class="type">name:</span> xmas-app\n    <span class="str">???</span>:\n      <span class="type">httpGet:</span> { path: /healthz, port: 8080 }\n      <span class="type">failureThreshold:</span> <span class="num">30</span>`,
+            hint: "È la probe specifica introdotta in Kubernetes per container lenti (camelCase, case-sensitive).",
+            fields: [{ id: "ctf-in-3", placeholder: "Nome campo YAML (camelCase)..." }],
+            validate: ([v]) => v.trim() === "startupProbe",
+            okMsg: "CLO-H1 superato! startupProbe configurata sul container Kubernetes.",
+            errMsg: "Campo YAML errato (case-sensitive): serve la probe dedicata all'avvio lento dei container."
           }
         ]
       }
@@ -905,7 +938,7 @@
       document.getElementById("repo-label").textContent = cfg.repo;
       document.getElementById("hard-track-title").textContent = cfg.title;
       document.getElementById("hard-track-title").style.color = cfg.color;
-      statusBadge.textContent = "● 3 STEPS";
+      statusBadge.textContent = "● NOOB → PRO";
       statusBadge.style.color = cfg.color;
 
       cfg.steps.forEach((st, idx) => {
@@ -914,13 +947,33 @@
         document.getElementById(`s${n}-code`).innerHTML = st.code;
         document.getElementById(`hint-${n}`).innerHTML = st.hint;
         document.getElementById(`hint-${n}`).style.display = "none";
-        document.getElementById(`ctf-in-${n}`).value = "";
+
+        const inputContainer = document.getElementById(`s${n}-inputs`);
+        if (st.fields.length === 1) {
+          inputContainer.innerHTML = `
+            <input type="text" class="ctf-input" id="${st.fields[0].id}" placeholder="${st.fields[0].placeholder}">
+            <button class="action-btn pink" onclick="verifyHardStep(${n})">${n === 3 ? "Sblocca Regalo ↵" : "Verifica ↵"}</button>
+          `;
+        } else {
+          inputContainer.innerHTML = `
+            <div class="ctf-dual-grid">
+              ${st.fields.map(f => `
+                <div class="ctf-field-wrap">
+                  <label for="${f.id}">${f.label}</label>
+                  <input type="text" class="ctf-input" id="${f.id}" placeholder="${f.placeholder}">
+                </div>
+              `).join("")}
+            </div>
+            <button class="action-btn pink" style="align-self:flex-end;" onclick="verifyHardStep(${n})">${n === 3 ? "Sblocca Regalo ↵" : "Verifica ↵"}</button>
+          `;
+        }
+
         document.getElementById(`pill-${n}`).className = n === 1 ? "step-pill active" : "step-pill";
         document.getElementById(`ctf-step-${n}`).className = n === 1 ? "ctf-stage active" : "ctf-stage";
       });
 
       consoleOut.className = "console-output";
-      consoleOut.innerHTML = `> [TRACCIA: ${trackKey.toUpperCase()}] Supera i 3 step tecnici per sbloccare il regalo!`;
+      consoleOut.innerHTML = `> [TRACCIA: ${trackKey.toUpperCase()}] Completa Noob, Mid e Pro per sbloccare il regalo!`;
     }
 
     function resetToGate() {
@@ -1025,12 +1078,12 @@
     async function verifyHardStep(stepNum) {
       const cfg = HARD_TRACKS[activeTrack];
       const stepObj = cfg.steps[stepNum - 1];
-      const inputVal = document.getElementById(`ctf-in-${stepNum}`).value;
+      const values = stepObj.fields.map(f => document.getElementById(f.id).value);
       consoleOut.className = "console-output";
 
-      if (!stepObj.validate(inputVal)) {
+      if (!stepObj.validate(values)) {
         consoleOut.classList.add("error");
-        consoleOut.innerHTML = `> [FAIL STEP ${stepNum}] ${stepObj.errMsg}`;
+        consoleOut.innerHTML = `> [FAIL ${stepObj.id}] ${stepObj.errMsg}`;
         return;
       }
 
@@ -1038,12 +1091,12 @@
       consoleOut.className = "console-output success";
 
       if (stepNum < 3) {
-        consoleOut.innerHTML = `> [STEP ${stepNum} OK] ${stepObj.okMsg}<br>> Passaggio allo Step ${stepNum + 1}...`;
+        consoleOut.innerHTML = `> [OK ${stepObj.id}] ${stepObj.okMsg}<br>> Passaggio al livello successivo...`;
         document.getElementById(`ctf-step-${stepNum}`).classList.remove("active");
         document.getElementById(`ctf-step-${stepNum + 1}`).classList.add("active");
         document.getElementById(`pill-${stepNum + 1}`).className = "step-pill active";
       } else {
-        consoleOut.innerHTML = `> [STEP 3 OK] ${stepObj.okMsg}<br>> Estrazione pacco regalo...`;
+        consoleOut.innerHTML = `> [OK ${stepObj.id}] ${stepObj.okMsg}<br>> Estrazione pacco regalo...`;
         try {
           await unlockEncryptedGift(`${activeTrack.toUpperCase()} MASTER`);
         } catch (err) {
