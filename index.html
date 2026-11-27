@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Xmas Challenge // ITS Academy ICT Piemonte</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,7 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--border-color);
       border-radius: 16px;
-      padding: 28px 22px;
+      padding: 26px 20px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
       text-align: center;
     }
@@ -71,115 +71,104 @@
     .brand-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: rgba(73, 226, 178, 0.1);
       border: 1px solid rgba(73, 226, 178, 0.3);
       color: var(--mint);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       letter-spacing: 0.04em;
     }
 
     .gate-title {
       font-family: 'Inter', sans-serif;
-      font-size: clamp(1.45rem, 4.5vw, 1.95rem);
+      font-size: clamp(1.35rem, 4.8vw, 1.95rem);
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       line-height: 1.2;
     }
 
     .gate-sub {
       font-family: 'Inter', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: #a6abbe;
-      margin-bottom: 24px;
-      line-height: 1.5;
+      margin-bottom: 20px;
+      line-height: 1.45;
     }
 
     .skill-options {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 520px) {
-      .skill-options { grid-template-columns: 1fr; }
+      gap: 12px;
     }
 
     .skill-btn {
       background: #101218;
       border: 2px solid #2b2f3d;
       border-radius: 14px;
-      padding: 20px 16px;
+      padding: 18px 15px;
       color: #fff;
       cursor: pointer;
       text-align: left;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .skill-btn.easy:hover {
+    .skill-btn.easy:hover, .skill-btn.easy:active {
       border-color: var(--mint);
       background: rgba(73, 226, 178, 0.08);
-      transform: translateY(-3px);
     }
 
-    .skill-btn.hard:hover {
+    .skill-btn.hard:hover, .skill-btn.hard:active {
       border-color: var(--pink);
       background: rgba(232, 40, 136, 0.08);
-      transform: translateY(-3px);
     }
 
-    .skill-emoji { font-size: 1.8rem; }
-    .skill-name { font-family: 'Fira Code', monospace; font-size: 1.02rem; font-weight: 700; }
+    .skill-emoji { font-size: 1.65rem; }
+    .skill-name { font-family: 'Fira Code', monospace; font-size: 1rem; font-weight: 700; }
     .skill-btn.easy .skill-name { color: var(--mint); }
     .skill-btn.hard .skill-name { color: var(--pink); }
-    .skill-desc { font-family: 'Inter', sans-serif; font-size: 0.8rem; color: #9ba0b4; line-height: 1.4; }
+    .skill-desc { font-family: 'Inter', sans-serif; font-size: 0.8rem; color: #9ba0b4; line-height: 1.38; }
 
     /* SELETTORE 3 TRACCE TROPP' FORT' */
     .track-grid {
       display: none;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 16px;
-      padding-top: 16px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px dashed #2e3242;
-    }
-
-    @media (max-width: 600px) {
-      .track-grid { grid-template-columns: 1fr; }
     }
 
     .track-card {
       background: #0d0f15;
       border: 1px solid #323648;
       border-radius: 12px;
-      padding: 14px 12px;
+      padding: 13px 11px;
       text-align: left;
       cursor: pointer;
       color: #fff;
       transition: all 0.2s;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .track-card:hover { transform: translateY(-2px); }
-    .track-card.cyber:hover { border-color: var(--pink); background: rgba(232, 40, 136, 0.08); }
-    .track-card.backend:hover { border-color: var(--mint); background: rgba(73, 226, 178, 0.08); }
-    .track-card.cloud:hover { border-color: var(--blue); background: rgba(30, 125, 211, 0.10); }
+    .track-card.cyber:hover, .track-card.cyber:active { border-color: var(--pink); background: rgba(232, 40, 136, 0.1); }
+    .track-card.backend:hover, .track-card.backend:active { border-color: var(--mint); background: rgba(73, 226, 178, 0.1); }
+    .track-card.cloud:hover, .track-card.cloud:active { border-color: var(--blue); background: rgba(30, 125, 211, 0.12); }
 
-    .track-title { font-family: 'Fira Code', monospace; font-size: 0.85rem; font-weight: 700; }
+    .track-title { font-family: 'Fira Code', monospace; font-size: 0.84rem; font-weight: 700; }
     .track-card.cyber .track-title { color: var(--pink); }
     .track-card.backend .track-title { color: var(--mint); }
     .track-card.cloud .track-title { color: var(--cyan); }
-    .track-info { font-family: 'Inter', sans-serif; font-size: 0.76rem; color: #9da2b6; line-height: 1.35; }
+    .track-info { font-family: 'Inter', sans-serif; font-size: 0.75rem; color: #9da2b6; line-height: 1.35; }
 
     /* ================= FINESTRA IDE PRINCIPALE ================= */
     .ide-window {
@@ -188,15 +177,15 @@
       z-index: 1;
       width: 100%;
       max-width: 680px;
-      background: rgba(21, 23, 30, 0.95);
+      background: rgba(21, 23, 30, 0.96);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border-color);
       border-radius: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
       overflow: hidden;
     }
 
-    .ide-window.active { display: block; }
+    .ide-window.active { display: flex; flex-direction: column; }
 
     .ide-topbar {
       display: flex;
@@ -208,10 +197,11 @@
       font-size: 0.73rem;
       color: #8e93a6;
       gap: 8px;
+      flex-shrink: 0;
     }
 
-    .dots { display: flex; gap: 6px; align-items: center; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dots { display: flex; gap: 6px; align-items: center; min-width: 0; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
     .dot.red { background: #ff5f56; }
     .dot.yellow { background: #ffbd2e; }
     .dot.green { background: #27c93f; }
@@ -221,10 +211,11 @@
       border: 1px solid #383d4e;
       color: #cfd3e2;
       font-family: 'Fira Code', monospace;
-      font-size: 0.68rem;
-      padding: 3px 8px;
-      border-radius: 5px;
+      font-size: 0.7rem;
+      padding: 5px 9px;
+      border-radius: 6px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .switch-mode-btn:hover { border-color: var(--mint); color: #fff; }
 
@@ -232,11 +223,12 @@
       display: flex;
       background: var(--tab-inactive);
       border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 10px 12px;
+      padding: 11px 10px;
       background: transparent;
       border: none;
       border-right: 1px solid var(--border-color);
@@ -263,20 +255,27 @@
       border-radius: 50%;
       background: var(--gold);
       box-shadow: 0 0 8px var(--gold);
+      flex-shrink: 0;
     }
 
-    .view-panel { display: none; padding: 18px 14px; }
+    .ide-scroll-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .view-panel { display: none; padding: 16px 14px; }
     .view-panel.active { display: block; }
 
-    /* ================= PERCORSO 1: SO ACCENDERLO (INVARIATO) ================= */
+    /* ================= PERCORSO 1: SO ACCENDERLO ================= */
     .tree-stage { text-align: center; overflow-x: auto; padding: 4px 0 12px; }
 
     pre#ascii-tree {
       display: inline-block;
       text-align: center;
       font-family: 'Fira Code', monospace;
-      font-size: clamp(0.56rem, 2.35vw, 0.86rem);
-      line-height: 1.58;
+      font-size: clamp(0.68rem, 2.7vw, 0.88rem);
+      line-height: 1.68;
       white-space: pre;
     }
 
@@ -287,8 +286,8 @@
       background: #252834;
       color: var(--gold);
       border: 1px dashed var(--gold);
-      border-radius: 4px;
-      padding: 1px 4px;
+      border-radius: 5px;
+      padding: 2px 5px;
       text-align: center;
       outline: none;
       transition: all 0.2s;
@@ -320,20 +319,19 @@
     .blink-3 { color: #ffd166; text-shadow: 0 0 8px #ffd166; }
     .blink-4 { color: #66d9ef; text-shadow: 0 0 8px #66d9ef; }
 
-    .readme-content { font-family: 'Inter', sans-serif; font-size: 0.88rem; line-height: 1.55; color: #dcdce5; }
-    .readme-content h2 { font-family: 'Fira Code', monospace; font-size: 1rem; color: var(--mint); margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
-    .puzzle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    @media (max-width: 560px) { .puzzle-grid { grid-template-columns: 1fr; } }
+    .readme-content { font-family: 'Inter', sans-serif; font-size: 0.88rem; line-height: 1.5; color: #dcdce5; }
+    .readme-content h2 { font-family: 'Fira Code', monospace; font-size: 0.96rem; color: var(--mint); margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+    .puzzle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 8px; }
     .puzzle-box { background: #101217; border: 1px solid #2b2f3c; border-left: 3px solid var(--gold); border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; }
     .puzzle-box h3 { font-family: 'Fira Code', monospace; font-size: 0.78rem; color: var(--gold); margin-bottom: 4px; }
     .code-pill { font-family: 'Fira Code', monospace; background: #232631; color: var(--cyan); padding: 1px 5px; border-radius: 4px; font-size: 0.78rem; }
 
-    /* ================= PERCORSO 2: TROPP' FORT' (3 TRACCE) ================= */
+    /* ================= PERCORSO 2: TROPP' FORT' ================= */
     .ctf-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-color);
       flex-wrap: wrap;
@@ -361,11 +359,12 @@
       background: #0d0f14;
       border: 1px solid #282c3a;
       border-radius: 10px;
-      padding: 14px;
-      font-size: 0.78rem;
-      line-height: 1.55;
+      padding: 12px;
+      font-size: 0.76rem;
+      line-height: 1.5;
       overflow-x: auto;
-      margin: 10px 0 14px;
+      margin: 10px 0 12px;
+      white-space: pre;
     }
 
     .ctf-input-row { display: flex; gap: 8px; margin-top: 10px; }
@@ -376,10 +375,11 @@
       border: 1px solid #383d4f;
       color: var(--mint);
       font-family: 'Fira Code', monospace;
-      font-size: 0.85rem;
+      font-size: 16px;
       padding: 10px 12px;
       border-radius: 8px;
       outline: none;
+      min-width: 0;
     }
 
     .ctf-input:focus { border-color: var(--pink); }
@@ -389,10 +389,10 @@
       border: none;
       color: #8f95aa;
       font-family: 'Fira Code', monospace;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       text-decoration: underline;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 10px;
       display: inline-block;
     }
 
@@ -409,16 +409,16 @@
     }
 
     /* ================= CONTROLLI & CONSOLE ================= */
-    .controls { display: flex; justify-content: center; gap: 10px; padding: 0 16px 14px; flex-wrap: wrap; }
+    .controls { display: flex; justify-content: center; gap: 10px; padding: 0 12px 12px; flex-wrap: wrap; }
 
     .action-btn {
       background: #232632;
       color: var(--mint);
       border: 1px solid #383d4e;
       font-family: 'Fira Code', monospace;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 9px 15px;
+      padding: 10px 15px;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.2s;
@@ -430,15 +430,16 @@
     .action-btn.secondary { color: #c5c9d6; }
 
     .console-output {
-      margin: 0 16px 16px;
-      padding: 12px 14px;
+      margin: 0 14px 14px;
+      padding: 11px 13px;
       background: #0d0e12;
       border: 1px solid #262934;
       border-radius: 8px;
-      font-size: 0.76rem;
-      line-height: 1.5;
-      min-height: 54px;
+      font-size: 0.75rem;
+      line-height: 1.48;
+      min-height: 50px;
       color: #a5aab8;
+      flex-shrink: 0;
     }
 
     .console-output.error { border-color: rgba(255, 95, 86, 0.55); color: var(--error); }
@@ -447,8 +448,8 @@
     /* ================= PREMIO SBLOCCATO ================= */
     .reward-section {
       display: none;
-      margin: 0 16px 18px;
-      padding: 18px 16px;
+      margin: 0 14px 16px;
+      padding: 16px 14px;
       background: linear-gradient(145deg, #191d26, #13151c);
       border: 1px solid var(--mint);
       border-radius: 12px;
@@ -476,8 +477,8 @@
 
     .reward-media {
       width: 100%;
-      max-width: 360px;
-      margin: 0 auto 14px;
+      max-width: 320px;
+      margin: 0 auto 12px;
       border-radius: 12px;
       overflow: hidden;
       background: radial-gradient(circle at center, #ffffff 45%, #dbeafe 100%);
@@ -486,11 +487,11 @@
     }
 
     .reward-media img { width: 100%; height: auto; display: block; }
-    .reward-title { color: #ffffff; font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
-    .reward-sub { font-family: 'Inter', sans-serif; font-size: 0.85rem; color: #c2c9d4; line-height: 1.5; margin-bottom: 16px; }
+    .reward-title { color: #ffffff; font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .reward-sub { font-family: 'Inter', sans-serif; font-size: 0.84rem; color: #c2c9d4; line-height: 1.48; margin-bottom: 14px; }
 
-    .gift-link-box { background: #0e1015; border: 1px dashed var(--gold); border-radius: 10px; padding: 14px 12px; }
-    .gift-link-label { font-size: 0.82rem; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+    .gift-link-box { background: #0e1015; border: 1px dashed var(--gold); border-radius: 10px; padding: 13px 12px; }
+    .gift-link-label { font-size: 0.8rem; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
 
     .gift-cta-btn {
       display: inline-flex;
@@ -501,15 +502,46 @@
       color: #0b0e12;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.84rem;
-      padding: 12px 18px;
+      font-size: 0.82rem;
+      padding: 12px 16px;
       border-radius: 8px;
       box-shadow: 0 6px 20px rgba(73, 226, 178, 0.35);
-      transition: transform 0.2s;
+      width: 100%;
     }
 
-    .gift-cta-btn:hover { transform: translateY(-2px); }
-    .footer-credits { position: relative; z-index: 1; margin-top: 16px; font-size: 0.7rem; color: #6d7285; text-align: center; }
+    .footer-credits { position: relative; z-index: 1; margin-top: 12px; font-size: 0.68rem; color: #6d7285; text-align: center; flex-shrink: 0; }
+
+    /* ================= LAYOUT STATICO SU MOBILE ================= */
+    @media (max-width: 768px) {
+      html, body {
+        height: 100dvh;
+        overflow: hidden;
+        padding: 10px;
+      }
+
+      .gate-card {
+        max-height: calc(100dvh - 46px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 20px 16px;
+      }
+
+      .skill-options { grid-template-columns: 1fr; gap: 10px; }
+      .skill-btn { padding: 14px; }
+      .track-grid { grid-template-columns: 1fr; gap: 8px; }
+      .puzzle-grid { grid-template-columns: 1fr; }
+
+      .ide-window.active {
+        height: calc(100dvh - 46px);
+        max-height: calc(100dvh - 46px);
+      }
+
+      .ctf-input-row { flex-direction: column; }
+      .ctf-input-row .action-btn { width: 100%; padding: 12px; }
+      .controls { flex-direction: column; }
+      .controls .action-btn { width: 100%; }
+      #repo-label { display: none; }
+    }
   </style>
 </head>
 <body data-x-santa-token-b64="U0FOVEFfMjAyNl9ST09U">
@@ -518,7 +550,7 @@
 
   <!-- 1. SCHERMATA INIZIALE: SKILL CHECK -->
   <section class="gate-card" id="skill-gate">
-    <div class="brand-pill">⚡ ITS ACADEMY ICT PIEMONTE // XMAS CHALLENGE</div>
+    <div class="brand-pill">⚡ ITS ACADEMY ICT PIEMONTE // XMAS</div>
     <h1 class="gate-title">Quanto sei skillatoh con il PC?!</h1>
     <p class="gate-sub">
       Scegli il tuo livello per avviare il terminale e sbloccare il regalo natalizio nascosto nel sistema.
@@ -529,7 +561,7 @@
         <span class="skill-emoji">🔌</span>
         <span class="skill-name">So accenderlo</span>
         <span class="skill-desc">
-          Modalità <strong>Code Debug</strong>: ripara 6 variabili mancanti nell'albero di Natale seguendo gli indizi del README.
+          Modalità <strong>Code Debug</strong>: ripara 6 variabili mancanti nell'albero seguendo gli indizi del README.
         </span>
       </button>
 
@@ -568,24 +600,27 @@
         <span class="dot red"></span>
         <span class="dot yellow"></span>
         <span class="dot green"></span>
-        <span style="margin-left:6px;" id="repo-label">xmas-repo // v3.0</span>
+        <span style="margin-left:6px;" id="repo-label">xmas-repo // v3.2</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span id="status-badge" style="color: #ffbd2e;">● LOCKED</span>
-        <button class="switch-mode-btn" onclick="resetToGate()">⇄ Cambia Livello</button>
+        <button class="switch-mode-btn" onclick="resetToGate()">⇄ Livello</button>
       </div>
     </div>
 
-    <!-- ==================== MODALITÀ A: SO ACCENDERLO (INVARIATA) ==================== -->
-    <div id="mode-easy" style="display:none;">
-      <div class="ide-tabs">
-        <button class="tab-btn active" data-tab="code-view">🎄 xmas_tree.java</button>
-        <button class="tab-btn" data-tab="readme-view"><span class="badge-pulse"></span> 📖 README.md (6 Indizi)</button>
-      </div>
+    <!-- TABS EASY MODE -->
+    <div class="ide-tabs" id="easy-tabs" style="display:none;">
+      <button class="tab-btn active" data-tab="code-view">🎄 xmas_tree.java</button>
+      <button class="tab-btn" data-tab="readme-view"><span class="badge-pulse"></span> 📖 README (6 Indizi)</button>
+    </div>
 
-      <section id="code-view" class="view-panel active">
-        <div class="tree-stage">
-          <pre id="ascii-tree">
+    <!-- CORPO SCROLLABILE INTERNO ALLA FINESTRA STATICA -->
+    <div class="ide-scroll-body">
+      <!-- ==================== MODALITÀ A: SO ACCENDERLO ==================== -->
+      <div id="mode-easy" style="display:none;">
+        <section id="code-view" class="view-panel active">
+          <div class="tree-stage">
+            <pre id="ascii-tree">
 <span class="star" id="tree-star">*</span>
 <span class="leaf">/\</span>
 <span class="leaf">//\\</span>
@@ -601,117 +636,117 @@
 }
 <span class="trunk">||||||</span>
 <span class="trunk">||||||</span>
-          </pre>
-        </div>
+            </pre>
+          </div>
 
-        <div class="controls">
-          <button class="action-btn" id="btn-compile-easy">▶ Compila &amp; Run</button>
-          <button class="action-btn secondary" id="btn-go-readme">📖 Leggi i 6 Indizi</button>
-        </div>
-      </section>
+          <div class="controls">
+            <button class="action-btn" id="btn-compile-easy">▶ Compila &amp; Run</button>
+            <button class="action-btn secondary" id="btn-go-readme">📖 Leggi i 6 Indizi</button>
+          </div>
+        </section>
 
-      <section id="readme-view" class="view-panel">
-        <div class="readme-content">
-          <h2># 🎅 Ripara le 6 variabili dell'Albero!</h2>
-          <div class="puzzle-grid">
-            <div class="puzzle-box">
-              <h3>1. int day (Riga 6)</h3>
-              Il numero del giorno di dicembre in cui si festeggia Natale (2 cifre).
+        <section id="readme-view" class="view-panel">
+          <div class="readme-content">
+            <h2># 🎅 Ripara le 6 variabili dell'Albero!</h2>
+            <div class="puzzle-grid">
+              <div class="puzzle-box">
+                <h3>1. int day (Riga 6)</h3>
+                Il numero del giorno di dicembre in cui si festeggia Natale (2 cifre).
+              </div>
+              <div class="puzzle-box">
+                <h3>2. String boss (Riga 7)</h3>
+                Chi guida la slitta al Polo Nord? <em>"____ Claus"</em> (5 lettere).
+              </div>
+              <div class="puzzle-box">
+                <h3>3. boolean magic (Riga 8)</h3>
+                Valore booleano opposto a <span class="code-pill">false</span> per attivare il ciclo.
+              </div>
+              <div class="puzzle-box">
+                <h3>4. int nextYear (Riga 9)</h3>
+                L'anno nuovo che sta per arrivare dopo il 2026 (4 cifre).
+              </div>
+              <div class="puzzle-box">
+                <h3>5. String academy (Riga 10)</h3>
+                La sigla di 3 lettere dell'informatica e delle tecnologie digitali (ITS Academy ___).
+              </div>
+              <div class="puzzle-box">
+                <h3>6. send("???") (Riga 11)</h3>
+                Parola inglese di 3 lettere che significa "Gioia" (es. <em>___ to the world!</em>).
+              </div>
             </div>
-            <div class="puzzle-box">
-              <h3>2. String boss (Riga 7)</h3>
-              Chi guida la slitta al Polo Nord? <em>"____ Claus"</em> (5 lettere).
-            </div>
-            <div class="puzzle-box">
-              <h3>3. boolean magic (Riga 8)</h3>
-              Valore booleano opposto a <span class="code-pill">false</span> per attivare il ciclo.
-            </div>
-            <div class="puzzle-box">
-              <h3>4. int nextYear (Riga 9)</h3>
-              L'anno nuovo che sta per arrivare dopo il 2026 (4 cifre).
-            </div>
-            <div class="puzzle-box">
-              <h3>5. String academy (Riga 10)</h3>
-              La sigla di 3 lettere dell'informatica e delle tecnologie digitali (ITS Academy ___).
-            </div>
-            <div class="puzzle-box">
-              <h3>6. send("???") (Riga 11)</h3>
-              Parola inglese di 3 lettere che significa "Gioia" (es. <em>___ to the world!</em>).
+            <div style="text-align: center; margin-top: 14px;">
+              <button class="action-btn" id="btn-back-code">← Torna all'Albero</button>
             </div>
           </div>
-          <div style="text-align: center; margin-top: 14px;">
-            <button class="action-btn" id="btn-back-code">← Torna all'Albero</button>
+        </section>
+      </div>
+
+      <!-- ==================== MODALITÀ B: TROPP' FORT' (3 TRACCE) ==================== -->
+      <div id="mode-hard" style="display:none; padding: 16px 14px;">
+        <div class="ctf-header">
+          <span id="hard-track-title" style="font-size:0.82rem; color:var(--pink); font-weight:700;">🛡️ CYBER SECURITY LAB</span>
+          <div class="ctf-steps">
+            <span class="step-pill active" id="pill-1">1</span>
+            <span class="step-pill" id="pill-2">2</span>
+            <span class="step-pill" id="pill-3">3</span>
           </div>
         </div>
-      </section>
+
+        <div class="ctf-stage active" id="ctf-step-1">
+          <p id="s1-desc" style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2; line-height:1.45;"></p>
+          <div class="code-audit-box" id="s1-code"></div>
+          <div class="ctf-input-row">
+            <input type="text" class="ctf-input" id="ctf-in-1" placeholder="Inserisci la soluzione...">
+            <button class="action-btn pink" onclick="verifyHardStep(1)">Verifica ↵</button>
+          </div>
+          <button class="hint-toggle" onclick="toggleHint('hint-1')">💡 Serve un indizio?</button>
+          <div class="hint-box" id="hint-1"></div>
+        </div>
+
+        <div class="ctf-stage" id="ctf-step-2">
+          <p id="s2-desc" style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2; line-height:1.45;"></p>
+          <div class="code-audit-box" id="s2-code"></div>
+          <div class="ctf-input-row">
+            <input type="text" class="ctf-input" id="ctf-in-2" placeholder="Inserisci la soluzione...">
+            <button class="action-btn pink" onclick="verifyHardStep(2)">Verifica ↵</button>
+          </div>
+          <button class="hint-toggle" onclick="toggleHint('hint-2')">💡 Serve un indizio?</button>
+          <div class="hint-box" id="hint-2"></div>
+        </div>
+
+        <div class="ctf-stage" id="ctf-step-3">
+          <p id="s3-desc" style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2; line-height:1.45;"></p>
+          <div class="code-audit-box" id="s3-code"></div>
+          <div class="ctf-input-row">
+            <input type="text" class="ctf-input" id="ctf-in-3" placeholder="Inserisci la soluzione...">
+            <button class="action-btn pink" onclick="verifyHardStep(3)">Sblocca Regalo ↵</button>
+          </div>
+          <button class="hint-toggle" onclick="toggleHint('hint-3')">💡 Serve un indizio?</button>
+          <div class="hint-box" id="hint-3"></div>
+        </div>
+      </div>
+
+      <!-- PREMIO SBLOCCATO -->
+      <div class="reward-section" id="reward-section">
+        <div class="reward-badge" id="reward-badge-text">✓ ACCESS GRANTED — PAYLOAD DECRYPTED</div>
+        <div class="reward-media" id="reward-media-container"></div>
+        <div class="reward-title">TIENI, PRENDI QUESTO REGALO! 🎁🎄</div>
+        <p class="reward-sub">
+          Sfida completata! Buone vacanze di Natale da tutto il team ITS Academy ICT Piemonte: riposatevi, sperimentate e preparatevi a un 2027 super!
+        </p>
+
+        <div class="gift-link-box">
+          <div class="gift-link-label">✨ Ecco qui il tuo regalo:</div>
+          <a href="cartolina.html?v=3.2" class="gift-cta-btn">
+            🎨 Apri il Live Card Studio (Editor &amp; Codice) →
+          </a>
+        </div>
+      </div>
     </div>
 
-    <!-- ==================== MODALITÀ B: TROPP' FORT' (3 TRACCE) ==================== -->
-    <div id="mode-hard" style="display:none; padding: 18px 16px;">
-      <div class="ctf-header">
-        <span id="hard-track-title" style="font-size:0.84rem; color:var(--pink); font-weight:700;">🛡️ CYBER SECURITY LAB</span>
-        <div class="ctf-steps">
-          <span class="step-pill active" id="pill-1">Step 1</span>
-          <span class="step-pill" id="pill-2">Step 2</span>
-          <span class="step-pill" id="pill-3">Step 3</span>
-        </div>
-      </div>
-
-      <!-- STEP 1 DINAMICO -->
-      <div class="ctf-stage active" id="ctf-step-1">
-        <p id="s1-desc" style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2;"></p>
-        <div class="code-audit-box" id="s1-code"></div>
-        <div class="ctf-input-row">
-          <input type="text" class="ctf-input" id="ctf-in-1" placeholder="Inserisci la soluzione...">
-          <button class="action-btn pink" onclick="verifyHardStep(1)">Verifica ↵</button>
-        </div>
-        <button class="hint-toggle" onclick="toggleHint('hint-1')">💡 Serve un indizio?</button>
-        <div class="hint-box" id="hint-1"></div>
-      </div>
-
-      <!-- STEP 2 DINAMICO -->
-      <div class="ctf-stage" id="ctf-step-2">
-        <p id="s2-desc" style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2;"></p>
-        <div class="code-audit-box" id="s2-code"></div>
-        <div class="ctf-input-row">
-          <input type="text" class="ctf-input" id="ctf-in-2" placeholder="Inserisci la soluzione...">
-          <button class="action-btn pink" onclick="verifyHardStep(2)">Verifica ↵</button>
-        </div>
-        <button class="hint-toggle" onclick="toggleHint('hint-2')">💡 Serve un indizio?</button>
-        <div class="hint-box" id="hint-2"></div>
-      </div>
-
-      <!-- STEP 3 DINAMICO -->
-      <div class="ctf-stage" id="ctf-step-3">
-        <p id="s3-desc" style="font-family:'Inter',sans-serif; font-size:0.86rem; color:#d0d4e2;"></p>
-        <div class="code-audit-box" id="s3-code"></div>
-        <div class="ctf-input-row">
-          <input type="text" class="ctf-input" id="ctf-in-3" placeholder="Inserisci la soluzione...">
-          <button class="action-btn pink" onclick="verifyHardStep(3)">Sblocca Regalo ↵</button>
-        </div>
-        <button class="hint-toggle" onclick="toggleHint('hint-3')">💡 Serve un indizio?</button>
-        <div class="hint-box" id="hint-3"></div>
-      </div>
-    </div>
-
+    <!-- CONSOLE FISSA IN BASSO NELL'IDE -->
     <div class="console-output" id="console-output">
       > Terminale pronto. In attesa di input...
-    </div>
-
-    <div class="reward-section" id="reward-section">
-      <div class="reward-badge" id="reward-badge-text">✓ ACCESS GRANTED — PAYLOAD DECRYPTED</div>
-      <div class="reward-media" id="reward-media-container"></div>
-      <div class="reward-title">TIENI, PRENDI QUESTO REGALO! 🎁🎄</div>
-      <p class="reward-sub">
-        Sfida completata! Buone vacanze di Natale da tutto il team ITS Academy ICT Piemonte: riposatevi, sperimentate e preparatevi a un 2027 super!
-      </p>
-
-      <div class="gift-link-box">
-        <div class="gift-link-label">✨ Ecco qui il tuo regalo:</div>
-        <a href="cartolina.html?v=3.1" class="gift-cta-btn">
-          🎨 Apri il Live Card Studio (Editor &amp; Codice) →
-        </a>
-      </div>
     </div>
   </main>
 
@@ -723,6 +758,7 @@
     const skillGate = document.getElementById("skill-gate");
     const mainIde = document.getElementById("main-ide");
     const modeEasy = document.getElementById("mode-easy");
+    const easyTabs = document.getElementById("easy-tabs");
     const modeHard = document.getElementById("mode-hard");
     const consoleOut = document.getElementById("console-output");
     const statusBadge = document.getElementById("status-badge");
@@ -731,16 +767,15 @@
     let isSolved = false;
     let activeTrack = "cyber";
 
-    // DEFINIZIONE DELLE 3 TRACCE DI PARI COMPLESSITÀ PER "TROPP' FORT'"
     const HARD_TRACKS = {
       cyber: {
-        title: "🛡️ CYBER SECURITY // PENTEST LAB",
+        title: "🛡️ CYBER SECURITY // LAB",
         repo: "santa_vault // CYBER",
         color: "#E82888",
         steps: [
           {
             desc: "<strong>Step 1/3 — Integer Overflow (16-bit):</strong> Il firewall accetta solo numeri positivi, ma converte il risultato in <span class='code-pill'>short</span> (max <span class='code-pill'>32767</span>). Inserisci l'intero positivo <span class='code-pill'>x</span> tale che <span class='code-pill'>(short)(x + 10)</span> valga <span class='code-pill'>-32768</span>.",
-            code: `<span class="kw">boolean</span> <span class="fn">unlockGate1</span>(<span class="type">int</span> x) {\n  <span class="kw">if</span> (x &lt;= <span class="num">0</span>) <span class="kw">return false</span>;\n  <span class="type">short</span> check = (<span class="type">short</span>)(x + <span class="num">10</span>); <span class="leaf">// Range short: -32768 .. +32767</span>\n  <span class="kw">return</span> check == <span class="num">-32768</span>;\n}`,
+            code: `<span class="kw">boolean</span> <span class="fn">unlockGate1</span>(<span class="type">int</span> x) {\n  <span class="kw">if</span> (x &lt;= <span class="num">0</span>) <span class="kw">return false</span>;\n  <span class="type">short</span> check = (<span class="type">short</span>)(x + <span class="num">10</span>);\n  <span class="kw">return</span> check == <span class="num">-32768</span>;\n}`,
             hint: "Un <code>short</code> a 16 bit arriva fino a 32767. Aggiungendo 1 va in overflow a -32768. Calcola <code>32768 - 10</code>.",
             validate: (v) => parseInt(v, 10) === 32758,
             okMsg: "Integer Overflow riuscito! (short)(32758 + 10) = -32768.",
@@ -748,15 +783,15 @@
           },
           {
             desc: "<strong>Step 2/3 — DOM Inspection & Base64:</strong> Uno sviluppatore ha lasciato il token codificato in <strong>Base64</strong> nell'attributo <span class='code-pill'>data-x-santa-token-b64</span> del tag <span class='code-pill'>&lt;body&gt;</span>. Trovalo e decodificalo!",
-            code: `<span class="leaf">// HTTP Request Interceptor</span>\n<span class="kw">if</span> (req.header(<span class="str">"X-Santa-Token"</span>) != <span class="fn">base64Decode</span>(body.dataset.xSantaTokenB64)) {\n  <span class="kw">throw new</span> <span class="type">SecurityException</span>(<span class="str">"403 Forbidden"</span>);\n}`,
-            hint: "Apri DevTools (<code>F12</code>), leggi <code>data-x-santa-token-b64</code> sul tag <code>&lt;body&gt;</code> e decodificalo in console con <code>atob(\"...\")</code>.",
+            code: `<span class="kw">if</span> (req.header(<span class="str">"X-Santa-Token"</span>) !=\n    <span class="fn">base64Decode</span>(body.dataset.xSantaTokenB64)) {\n  <span class="kw">throw new</span> <span class="type">SecurityException</span>(<span class="str">"403"</span>);\n}`,
+            hint: "Ispeziona il tag <code>&lt;body&gt;</code> (<code>data-x-santa-token-b64=\"U0FOVEFfMjAyNl9ST09U\"</code>) e decodificalo da Base64.",
             validate: (v) => btoa(v.trim().toUpperCase()) === "U0FOVEFfMjAyNl9ST09U",
             okMsg: "Header X-Santa-Token accettato!",
             errMsg: "403 Forbidden: token errato o non decodificato da Base64."
           },
           {
-            desc: "<strong>Step 3/3 — SQL Authentication Bypass:</strong> La query concatena direttamente <span class='code-pill'>userInput</span> senza PreparedStatement. Inserisci un payload <strong>SQL Injection</strong> classico per bypassare il login!",
-            code: `<span class="type">String</span> sql = <span class="str">"SELECT * FROM vault WHERE user = '"</span> + userInput + <span class="str">"' AND active = 1;"</span>;`,
+            desc: "<strong>Step 3/3 — SQL Authentication Bypass:</strong> La query concatena direttamente <span class='code-pill'>userInput</span>. Inserisci un payload <strong>SQL Injection</strong> classico per bypassare il login!",
+            code: `<span class="type">String</span> sql = <span class="str">"SELECT * FROM vault WHERE user = '"</span>\n           + userInput + <span class="str">"' AND active = 1;"</span>;`,
             hint: "Chiudi l'apice singolo con <code>'</code>, aggiungi una condizione sempre vera come <code>OR 1=1</code> e commenta la fine con <code>--</code>.",
             validate: (v) => {
               const s = v.toLowerCase();
@@ -768,53 +803,53 @@
         ]
       },
       backend: {
-        title: "⚙️ BACKEND ENGINEERING // API LAB",
+        title: "⚙️ BACKEND ENGINEERING // LAB",
         repo: "xmas_api // BACKEND",
         color: "#49E2B2",
         steps: [
           {
-            desc: "<strong>Step 1/3 — Concurrency & Thread-Safety:</strong> Con 1000 richieste simultanee al microservizio dei regali, <span class='code-pill'>count++</span> perde aggiornamenti per colpa di una <em>Race Condition</em>. Quale classe Java del package <span class='code-pill'>java.util.concurrent.atomic</span> sostituisce <span class='code-pill'>int</span> per garantire incrementi thread-safe lock-free?",
-            code: `<span class="kw">public class</span> <span class="type">GiftCounter</span> {\n  <span class="leaf">// BUG: non thread-safe sotto carico concorrente!</span>\n  <span class="kw">private</span> <span class="type">???</span> count = <span class="kw">new</span> <span class="type">???</span>(<span class="num">0</span>);\n}`,
+            desc: "<strong>Step 1/3 — Concurrency & Thread-Safety:</strong> Con 1000 richieste simultanee, <span class='code-pill'>count++</span> soffre di <em>Race Condition</em>. Quale classe Java di <span class='code-pill'>java.util.concurrent.atomic</span> sostituisce <span class='code-pill'>int</span> per incrementi atomici lock-free?",
+            code: `<span class="kw">public class</span> <span class="type">GiftCounter</span> {\n  <span class="kw">private</span> <span class="type">???</span> count = <span class="kw">new</span> <span class="type">???</span>(<span class="num">0</span>);\n}`,
             hint: "In <code>java.util.concurrent.atomic</code> inizia con <code>Atomic...</code> ed è l'equivalente atomico di <code>Integer</code>.",
             validate: (v) => v.trim().toLowerCase() === "atomicinteger",
             okMsg: "AtomicInteger configurato! Race condition eliminata.",
             errMsg: "Classe non valida: serve il tipo atomico per interi di java.util.concurrent.atomic."
           },
           {
-            desc: "<strong>Step 2/3 — JWT Claims & Authorization:</strong> L'API decodifica il payload JSON di un token JWT. Quale proprietà standard (claim) indica la scadenza del token in formato Unix Timestamp (3 lettere) e quale valore deve avere <span class='code-pill'>role</span>? Scrivi <span class='code-pill'>claim:valore</span> (es. <span class='code-pill'>sub:guest</span>).",
-            code: `<span class="leaf">// Decoded JWT Payload</span>\n{\n  <span class="str">"sub"</span>: <span class="str">"student_its"</span>,\n  <span class="str">"role"</span>: <span class="str">"admin"</span>,\n  <span class="str">"???"</span>: <span class="num">1798761600</span> <span class="leaf">// Expiration Time claim (RFC 7519)</span>\n}`,
-            hint: "Nello standard RFC 7519 (JWT), il claim di scadenza si abbrevia in 3 lettere: <code>exp</code>. Combinalo con il ruolo <code>admin</code> separati dai due punti.",
+            desc: "<strong>Step 2/3 — JWT Claims & Authorization:</strong> Quale claim standard JWT (3 lettere) indica la scadenza Unix Timestamp e quale valore deve avere <span class='code-pill'>role</span>? Scrivi <span class='code-pill'>claim:valore</span> (es. <span class='code-pill'>sub:guest</span>).",
+            code: `{\n  <span class="str">"sub"</span>: <span class="str">"student_its"</span>,\n  <span class="str">"role"</span>: <span class="str">"admin"</span>,\n  <span class="str">"???"</span>: <span class="num">1798761600</span>\n}`,
+            hint: "Nello standard RFC 7519 (JWT), il claim di scadenza è <code>exp</code>. Combinalo con il ruolo <code>admin</code> separati dai due punti.",
             validate: (v) => v.trim().toLowerCase().replace(/\s+/g, "") === "exp:admin",
             okMsg: "JWT Payload validato! Claim exp e ruolo admin verificati.",
             errMsg: "Formato atteso: claim:ruolo (es. xxx:admin secondo RFC 7519)."
           },
           {
-            desc: "<strong>Step 3/3 — HTTP Status Code & Rate Limiting:</strong> Il gateway API blocca chi invia troppe richieste al secondo. Qual è il codice di stato HTTP standard per <strong>Too Many Requests</strong>?",
-            code: `<span class="kw">if</span> (rateLimiter.isExceeded(clientIp)) {\n  <span class="kw">return</span> ResponseEntity.<span class="fn">status</span>(<span class="num">???</span>).<span class="fn">header</span>(<span class="str">"Retry-After"</span>, <span class="str">"60"</span>).<span class="fn">build</span>();\n}`,
-            hint: "È un errore lato client della famiglia <code>4xx</code>: viene subito dopo il 428 (Precondition Required).",
+            desc: "<strong>Step 3/3 — HTTP Status Code & Rate Limiting:</strong> Qual è il codice di stato HTTP standard restituito da un API Gateway per <strong>Too Many Requests</strong>?",
+            code: `<span class="kw">if</span> (rateLimiter.isExceeded(clientIp))\n  <span class="kw">return</span> ResponseEntity.<span class="fn">status</span>(<span class="num">???</span>).<span class="fn">build</span>();`,
+            hint: "È un errore lato client della famiglia <code>4xx</code>: viene subito dopo il 428.",
             validate: (v) => parseInt(v.trim(), 10) === 429,
-            okMsg: "HTTP 429 Too Many Requests configurato! Microservizio protetto.",
+            okMsg: "HTTP 429 Too Many Requests configurato!",
             errMsg: "Codice HTTP errato: cerca lo status code RFC 6585 per 'Too Many Requests'."
           }
         ]
       },
       cloud: {
-        title: "☁️ CLOUD & DEVOPS // INFRA LAB",
+        title: "☁️ CLOUD & DEVOPS // LAB",
         repo: "xmas_cluster // CLOUD",
         color: "#66d9ef",
         steps: [
           {
-            desc: "<strong>Step 1/3 — Docker Port Publishing:</strong> Il container web ascolta internamente sulla porta <span class='code-pill'>8080</span>, ma vuoi esporlo sulla porta <span class='code-pill'>80</span> dell'host. Completa il flag <span class='code-pill'>-p</span> del comando <span class='code-pill'>docker run</span> nel formato <span class='code-pill'>HOST:CONTAINER</span>.",
-            code: `$ docker run -d --name xmas-web -p <span class="str">???</span> its-ict/xmas-app:2027`,
-            hint: "La sintassi di Docker è <code>porta_esterna_host:porta_interna_container</code> (es. 80 davanti, 8080 dietro).",
+            desc: "<strong>Step 1/3 — Docker Port Publishing:</strong> Il container ascolta sulla porta <span class='code-pill'>8080</span>, ma vuoi esporlo sulla porta <span class='code-pill'>80</span> dell'host. Completa il flag <span class='code-pill'>-p</span> nel formato <span class='code-pill'>HOST:CONTAINER</span>.",
+            code: `$ docker run -d -p <span class="str">???</span> its-ict/xmas:2027`,
+            hint: "La sintassi di Docker è <code>porta_host:porta_container</code> (80 davanti, 8080 dietro).",
             validate: (v) => v.trim() === "80:8080",
             okMsg: "Port mapping 80:8080 attivo! Container raggiungibile.",
             errMsg: "Mapping errato: ricorda l'ordine HOST:CONTAINER (80 verso 8080)."
           },
           {
-            desc: "<strong>Step 2/3 — Cloud IAM Least Privilege:</strong> Una policy AWS S3 concede per errore <span class='code-pill'>\"Action\": \"s3:*\"</span> (accesso totale, incluso delete) a un servizio che deve solo scaricare file. Quale azione IAM specifica permette soltanto la lettura degli oggetti da un bucket S3?",
-            code: `{\n  <span class="str">"Effect"</span>: <span class="str">"Allow"</span>,\n  <span class="str">"Action"</span>: <span class="str">"s3:???"</span>,\n  <span class="str">"Resource"</span>: <span class="str">"arn:aws:s3:::its-xmas-gifts/*"</span>\n}`,
-            hint: "In AWS S3 l'azione per scaricare/leggere un file è <code>GetObject</code> (scrivila con o senza il prefisso <code>s3:</code>).",
+            desc: "<strong>Step 2/3 — Cloud IAM Least Privilege:</strong> Una policy AWS S3 concede per errore <span class='code-pill'>s3:*</span>. Quale azione IAM specifica permette soltanto la lettura degli oggetti da un bucket S3?",
+            code: `{\n  <span class="str">"Effect"</span>: <span class="str">"Allow"</span>,\n  <span class="str">"Action"</span>: <span class="str">"s3:???"</span>\n}`,
+            hint: "In AWS S3 l'azione per leggere/scaricare un file è <code>GetObject</code>.",
             validate: (v) => {
               const s = v.trim().toLowerCase();
               return s === "getobject" || s === "s3:getobject";
@@ -823,8 +858,8 @@
             errMsg: "Azione IAM non corretta: serve il permesso S3 per leggere un singolo oggetto."
           },
           {
-            desc: "<strong>Step 3/3 — Kubernetes Health Checks:</strong> Un Pod continua a riavviarsi in loop perché il server impiega 20s ad avviarsi ma la probe lo uccide dopo 5s. Quale campo YAML della <span class='code-pill'>livenessProbe</span> ritarda il primo controllo all'avvio del container?",
-            code: `<span class="kw">livenessProbe:</span>\n  <span class="type">httpGet:</span> { path: /health, port: 8080 }\n  <span class="str">???</span>: <span class="num">30</span> <span class="leaf"># Secondi di attesa prima del primo check</span>`,
+            desc: "<strong>Step 3/3 — Kubernetes Health Checks:</strong> Un Pod va in <em>CrashLoopBackOff</em> perché impiega 20s ad avviarsi. Quale campo YAML della <span class='code-pill'>livenessProbe</span> ritarda il primo controllo?",
+            code: `<span class="kw">livenessProbe:</span>\n  <span class="type">httpGet:</span> { path: /health, port: 8080 }\n  <span class="str">???</span>: <span class="num">30</span>`,
             hint: "In Kubernetes si chiama <code>initialDelaySeconds</code> (camelCase).",
             validate: (v) => v.trim() === "initialDelaySeconds",
             okMsg: "Pod stabilizzato! Cluster Kubernetes operativo al 100%.",
@@ -837,6 +872,9 @@
     function revealTracks() {
       const grid = document.getElementById("track-selector");
       grid.style.display = grid.style.display === "grid" ? "none" : "grid";
+      if (grid.style.display === "grid") {
+        grid.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     }
 
     function startEasyMode() {
@@ -844,12 +882,13 @@
       mainIde.classList.add("active");
       rewardSection.classList.remove("unlocked");
       modeEasy.style.display = "block";
+      easyTabs.style.display = "flex";
       modeHard.style.display = "none";
       document.getElementById("repo-label").textContent = "xmas_tree.java // 6 BUGS";
-      statusBadge.textContent = "● 6 VARS MISSING";
+      statusBadge.textContent = "● 6 VARS";
       statusBadge.style.color = "#ffbd2e";
       consoleOut.className = "console-output";
-      consoleOut.innerHTML = "> [MODE: SO ACCENDERLO] Trovate 6 variabili mancanti nell'albero.<br>> Apri il tab <strong>README.md</strong> per leggere i 6 indizi!";
+      consoleOut.innerHTML = "> [SO ACCENDERLO] Ripara le 6 variabili.<br>> Leggi gli indizi nel tab <strong>README</strong>!";
     }
 
     function startHardTrack(trackKey) {
@@ -860,15 +899,15 @@
       mainIde.classList.add("active");
       rewardSection.classList.remove("unlocked");
       modeEasy.style.display = "none";
+      easyTabs.style.display = "none";
       modeHard.style.display = "block";
 
       document.getElementById("repo-label").textContent = cfg.repo;
       document.getElementById("hard-track-title").textContent = cfg.title;
       document.getElementById("hard-track-title").style.color = cfg.color;
-      statusBadge.textContent = "● 3 CHALLENGES";
+      statusBadge.textContent = "● 3 STEPS";
       statusBadge.style.color = cfg.color;
 
-      // Popola i 3 step della traccia scelta
       cfg.steps.forEach((st, idx) => {
         const n = idx + 1;
         document.getElementById(`s${n}-desc`).innerHTML = st.desc;
@@ -881,7 +920,7 @@
       });
 
       consoleOut.className = "console-output";
-      consoleOut.innerHTML = `> [TRACCIA: ${trackKey.toUpperCase()}] Supera tutti e 3 gli step tecnici per decifrare il pacco regalo!`;
+      consoleOut.innerHTML = `> [TRACCIA: ${trackKey.toUpperCase()}] Supera i 3 step tecnici per sbloccare il regalo!`;
     }
 
     function resetToGate() {
@@ -889,7 +928,6 @@
       skillGate.style.display = "block";
     }
 
-    // Tabs Easy Mode
     const tabBtns = document.querySelectorAll(".tab-btn");
     const panels = document.querySelectorAll(".view-panel");
     function switchTab(targetId) {
@@ -900,7 +938,6 @@
     document.getElementById("btn-go-readme").addEventListener("click", () => switchTab("readme-view"));
     document.getElementById("btn-back-code").addEventListener("click", () => switchTab("code-view"));
 
-    // Decifratura payload.dat
     async function unlockEncryptedGift(modeLabel) {
       const secretKey = "25|santa|true";
       const response = await fetch("payload.dat");
@@ -929,12 +966,11 @@
       isSolved = true;
       statusBadge.textContent = "★ UNLOCKED";
       statusBadge.style.color = "#49E2B2";
-      document.getElementById("reward-badge-text").textContent = `✓ ${modeLabel} — PAYLOAD DECRYPTED`;
+      document.getElementById("reward-badge-text").textContent = `✓ ${modeLabel} — DECRYPTED`;
       rewardSection.classList.add("unlocked");
-      rewardSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      rewardSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    // Validazione Easy Mode (6 variabili)
     document.getElementById("btn-compile-easy").addEventListener("click", async () => {
       const checks = [
         { el: document.getElementById("s1"), expected: "MjU=", name: "day (Riga 6)" },
@@ -964,12 +1000,12 @@
 
       if (firstError) {
         consoleOut.classList.add("error");
-        consoleOut.innerHTML = `> [COMPILE ERROR] Controlla la variabile <strong>${firstError}</strong>.<br>> Leggi gli indizi nel tab <strong>README.md</strong>!`;
+        consoleOut.innerHTML = `> [ERRORE] Controlla <strong>${firstError}</strong>.<br>> Leggi gli indizi nel tab <strong>README</strong>!`;
         return;
       }
 
       consoleOut.classList.add("success");
-      consoleOut.innerHTML = "> [BUILD SUCCESS] Tutte e 6 le variabili sono corrette! Decifratura regalo...";
+      consoleOut.innerHTML = "> [BUILD OK] Tutte e 6 le variabili sono corrette! Decifratura...";
       document.getElementById("tree-star").classList.add("lit");
       document.querySelectorAll("#ascii-tree .leaf, #ascii-tree .str").forEach(el => el.classList.add("ornament"));
 
@@ -981,7 +1017,6 @@
       }
     });
 
-    // Validazione Hard Mode (3 tracce)
     function toggleHint(id) {
       const box = document.getElementById(id);
       box.style.display = box.style.display === "block" ? "none" : "block";
@@ -1000,7 +1035,7 @@
       }
 
       document.getElementById(`pill-${stepNum}`).className = "step-pill done";
-      consoleOut.classList.add("success");
+      consoleOut.className = "console-output success";
 
       if (stepNum < 3) {
         consoleOut.innerHTML = `> [STEP ${stepNum} OK] ${stepObj.okMsg}<br>> Passaggio allo Step ${stepNum + 1}...`;
@@ -1010,7 +1045,7 @@
       } else {
         consoleOut.innerHTML = `> [STEP 3 OK] ${stepObj.okMsg}<br>> Estrazione pacco regalo...`;
         try {
-          await unlockEncryptedGift(`${activeTrack.toUpperCase()} TRACK MASTER`);
+          await unlockEncryptedGift(`${activeTrack.toUpperCase()} MASTER`);
         } catch (err) {
           consoleOut.className = "console-output error";
           consoleOut.innerHTML = `> [ERROR] ${err.message}`;
@@ -1018,7 +1053,6 @@
       }
     }
 
-    // Luci albero & Neve
     setInterval(() => {
       if (!isSolved) return;
       document.querySelectorAll(".ornament").forEach(el => {
