@@ -303,7 +303,6 @@
     .console-output.error { border-color: rgba(255, 95, 86, 0.5); color: var(--error-red); }
     .console-output.success { border-color: rgba(73, 226, 178, 0.5); color: var(--accent-mint); }
 
-    /* Reward Card */
     .reward-section {
       display: none;
       margin: 0 16px 18px;
@@ -369,7 +368,6 @@
       margin-bottom: 16px;
     }
 
-    /* Box Link Regalo sotto l'immagine */
     .gift-link-box {
       background: #111318;
       border: 1px dashed var(--star-gold);
@@ -518,10 +516,10 @@
         Codice compilato al 100% senza bug! Buone vacanze di Natale a tutti: staccate la spina, ricaricate le batterie e godetevi le feste!
       </p>
 
-      <!-- Link al generatore di cartoline per i ragazzi -->
+      <!-- Link allineato al nome file del tuo repo -->
       <div class="gift-link-box">
         <div class="gift-link-label">✨ Ecco qui il tuo regalo:</div>
-        <a href="crea-cartolina.html" class="gift-cta-btn">
+        <a href="Crea_la_tua_cartolina.html" class="gift-cta-btn">
           🎄 Crea la tua Cartolina Natalizia Digitale →
         </a>
       </div>
@@ -594,8 +592,9 @@
       const v2 = slot2.value.trim().toLowerCase().replace(/['"]/g, "");
       const v3 = slot3.value.trim().toLowerCase();
 
-      const ok1 = checkHash(v1, 1344880550);
-      const ok2 = checkHash(v2, 3199567676);
+      // Hash FNV-1a verificati per "25", "santa", "true"
+      const ok1 = checkHash(v1, 2282936183);
+      const ok2 = checkHash(v2, 2743839784);
       const ok3 = checkHash(v3, 1303515621);
 
       slot1.classList.add(ok1 ? "valid" : "invalid");
