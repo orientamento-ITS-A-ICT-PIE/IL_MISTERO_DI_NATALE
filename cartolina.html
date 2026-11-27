@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xmas Live Card Studio // v2.1</title>
+  <title>Xmas Live Card Studio // v3.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -51,11 +51,7 @@
       gap: 10px;
     }
 
-    .topbar h1 {
-      font-family: 'Fira Code', monospace;
-      font-size: 1.05rem;
-      color: var(--mint);
-    }
+    .topbar h1 { font-family: 'Fira Code', monospace; font-size: 1.05rem; color: var(--mint); }
 
     .back-link {
       font-family: 'Fira Code', monospace;
@@ -77,9 +73,7 @@
       align-items: start;
     }
 
-    @media (max-width: 920px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 920px) { .workspace { grid-template-columns: 1fr; } }
 
     .studio-panel {
       background: var(--panel);
@@ -88,11 +82,7 @@
       overflow: hidden;
     }
 
-    .mode-tabs {
-      display: flex;
-      background: #101118;
-      border-bottom: 1px solid var(--border);
-    }
+    .mode-tabs { display: flex; background: #101118; border-bottom: 1px solid var(--border); }
 
     .mode-tab {
       flex: 1;
@@ -107,34 +97,14 @@
       border-bottom: 2px solid transparent;
     }
 
-    .mode-tab.active {
-      color: #fff;
-      background: var(--panel);
-      border-bottom-color: var(--mint);
-    }
-
+    .mode-tab.active { color: #fff; background: var(--panel); border-bottom-color: var(--mint); }
     .editor-body { padding: 18px; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.74rem;
-      color: #adb2c6;
-    }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-family: 'Fira Code', monospace; font-size: 0.74rem; color: #adb2c6; }
 
     .field input[type="text"],
     .field select,
@@ -148,19 +118,9 @@
       font-size: 0.85rem;
     }
 
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--mint);
-    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--mint); }
 
-    .color-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .color-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 
     .color-box {
       background: #0e1016;
@@ -175,14 +135,9 @@
       color: #b5bad0;
     }
 
-    .color-box input[type="color"] {
-      border: none;
-      width: 24px;
-      height: 24px;
-      background: none;
-      cursor: pointer;
-    }
+    .color-box input[type="color"] { border: none; width: 24px; height: 24px; background: none; cursor: pointer; }
 
+    /* GESTIONE FOTO CON DRAG & ZOOM */
     .photo-manager {
       background: #0e1016;
       border: 1px solid #303444;
@@ -191,12 +146,7 @@
       margin-bottom: 14px;
     }
 
-    .photo-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .photo-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .file-btn {
       flex: 1;
@@ -212,18 +162,20 @@
     }
     .file-btn:hover { border-color: var(--mint); color: #fff; }
 
-    .btn-remove-photo {
-      background: rgba(255, 95, 86, 0.15);
-      border: 1px solid rgba(255, 95, 86, 0.45);
-      color: #ff5f56;
+    .btn-small {
+      background: #1a1d28;
+      border: 1px solid #383d52;
+      color: #d0d5e6;
       font-family: 'Fira Code', monospace;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       padding: 8px 10px;
       border-radius: 8px;
       cursor: pointer;
       display: none;
     }
-    .btn-remove-photo:hover { background: #ff5f56; color: #fff; }
+    .btn-small.danger { color: #ff5f56; border-color: rgba(255, 95, 86, 0.45); }
+    .btn-small.danger:hover { background: #ff5f56; color: #fff; }
+    .btn-small:hover { border-color: var(--mint); color: #fff; }
 
     .photo-controls {
       display: none;
@@ -237,22 +189,20 @@
       color: #9da3b8;
     }
 
-    .photo-controls select,
-    .photo-controls input[type="range"] {
-      width: 100%;
-      margin-top: 4px;
-      background: #161923;
-      color: #fff;
-      border: 1px solid #323648;
+    .photo-controls input[type="range"] { width: 100%; margin-top: 4px; accent-color: var(--mint); }
+
+    .drag-badge {
+      grid-column: 1 / -1;
+      background: rgba(73, 226, 178, 0.1);
+      color: var(--mint);
+      padding: 5px 8px;
       border-radius: 6px;
-      padding: 4px;
+      font-size: 0.7rem;
+      text-align: center;
     }
 
-    #code-editor-area {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
+    /* EDITOR CODICE PULITO */
+    #code-editor-area { display: none; flex-direction: column; gap: 10px; }
 
     #raw-code-input {
       width: 100%;
@@ -263,35 +213,27 @@
       border-radius: 8px;
       padding: 12px;
       font-family: 'Fira Code', monospace;
-      font-size: 0.75rem;
-      line-height: 1.5;
+      font-size: 0.76rem;
+      line-height: 1.55;
       resize: vertical;
+      white-space: pre;
+      overflow-x: auto;
     }
 
-    .code-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .code-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .code-tip {
       font-family: 'Fira Code', monospace;
       font-size: 0.7rem;
-      color: #8f96ad;
+      color: #9ba2b8;
       background: #101219;
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 6px;
       border-left: 2px solid var(--mint);
+      line-height: 1.45;
     }
 
-    .export-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
+    .export-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
 
     .btn-main {
       background: var(--mint);
@@ -319,18 +261,9 @@
     }
     .btn-alt:hover { border-color: var(--mint); }
 
-    .preview-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .preview-hint {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.74rem;
-      color: #8f94a8;
-    }
+    /* PREVIEW CARTOLINA */
+    .preview-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .preview-hint { font-family: 'Fira Code', monospace; font-size: 0.74rem; color: #8f94a8; }
 
     #card-render-stage {
       width: 100%;
@@ -345,13 +278,21 @@
       flex-direction: column;
     }
 
+    .draggable-photo-box {
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      position: relative;
+    }
+    .draggable-photo-box:active { cursor: grabbing; }
+
     #hidden-qr { display: none; }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <h1>🎨 Xmas Live Card Studio // v2.1</h1>
+    <h1>🎨 Xmas Live Card Studio // v3.0</h1>
     <a href="index.html" class="back-link">← Torna alla Sfida</a>
   </div>
 
@@ -403,27 +344,27 @@
             </div>
           </div>
 
+          <!-- GESTIONE FOTO + DRAG INTERATTIVO -->
           <div class="photo-manager">
             <div class="photo-top-row">
               <label class="file-btn" for="vis-photo">
-                <span id="photo-status">📷 Aggiungi una foto (affiancabile all'ASCII!)</span>
+                <span id="photo-status">📷 Aggiungi una foto (trascinabile nel box!)</span>
                 <span style="color:var(--mint); font-weight:700;">Sfoglia</span>
               </label>
-              <button type="button" class="btn-remove-photo" id="btn-remove-photo" onclick="removeUploadedPhoto()">✕ Rimuovi</button>
+              <button type="button" class="btn-small" id="btn-center-photo" onclick="resetPhotoTransform()">⌖ Centra</button>
+              <button type="button" class="btn-small danger" id="btn-remove-photo" onclick="removeUploadedPhoto()">✕</button>
               <input type="file" id="vis-photo" accept="image/*" style="display:none;">
             </div>
 
             <div class="photo-controls" id="photo-controls">
+              <div class="drag-badge">✋ Trascina la foto direttamente nell'anteprima a destra per centrarla!</div>
               <div>
-                <label>Adattamento (zero stretch):</label>
-                <select id="photo-fit" onchange="syncVisualToCode()">
-                  <option value="contain">🖼️ Intera (Proporzioni Originali)</option>
-                  <option value="cover">📐 Riempi Riquadro (Crop)</option>
-                </select>
+                <label>Zoom Foto: <span id="photo-zoom-val">100</span>%</label>
+                <input type="range" id="photo-zoom" min="100" max="240" value="100" oninput="photoScale = this.value / 100; document.getElementById('photo-zoom-val').textContent=this.value; syncVisualToCode();">
               </div>
               <div>
-                <label>Altezza Riquadro Foto: <span id="photo-h-val">180</span>px</label>
-                <input type="range" id="photo-height" min="110" max="280" value="180" oninput="document.getElementById('photo-h-val').textContent=this.value; syncVisualToCode();">
+                <label>Altezza Riquadro: <span id="photo-h-val">190</span>px</label>
+                <input type="range" id="photo-height" min="110" max="290" value="190" oninput="document.getElementById('photo-h-val').textContent=this.value; syncVisualToCode();">
               </div>
             </div>
           </div>
@@ -460,13 +401,14 @@
           </div>
         </div>
 
+        <!-- EDITOR DI CODICE PULITO (SENZA STRINGHE BASE64 INFINITE) -->
         <div id="code-editor-area">
           <div class="code-toolbar">
-            <span style="font-size:0.74rem; color:#9da3b8;">Editor Live HTML + &lt;style&gt; CSS:</span>
+            <span style="font-size:0.74rem; color:#9da3b8;">Codice HTML + &lt;style&gt; CSS pulito:</span>
             <button class="btn-alt" style="padding:5px 10px; font-size:0.72rem;" onclick="syncVisualToCode()">↺ Ripristina da Visuale</button>
           </div>
           <div class="code-tip">
-            💡 Puoi scrivere qualsiasi tag HTML e blocchi <code>&lt;style&gt; @keyframes ... &lt;/style&gt;</code>: l'anteprima a destra e il file <strong>.HTML</strong> esportato eseguiranno tutte le tue animazioni CSS!
+            ✨ Le immagini pesanti sono sostituite dai tag puliti <code>{{FOTO_UTENTE}}</code> e <code>{{QR_CODE}}</code>. Puoi scrivere qualsiasi HTML e animazione CSS <code>@keyframes</code>!
           </div>
           <textarea id="raw-code-input" spellcheck="false" oninput="renderFromRawCode()"></textarea>
         </div>
@@ -479,7 +421,7 @@
     </div>
 
     <div class="preview-col">
-      <span class="preview-hint">LIVE RENDER (480×640) — Supporta HTML &amp; Animazioni CSS</span>
+      <span class="preview-hint">LIVE RENDER (480×640) — Trascina la foto per spostarla</span>
       <div id="card-render-stage"></div>
     </div>
   </div>
@@ -489,6 +431,14 @@
   <script>
     let uploadedPhotoDataUrl = "";
     let qrDataUrl = "";
+
+    // Stato trasformazione foto (spostamento X/Y e zoom)
+    let photoOffsetX = 0;
+    let photoOffsetY = 0;
+    let photoScale = 1;
+    let isDraggingPhoto = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
 
     function generateChallengeQR() {
       const url = window.location.href.split("?")[0].replace("cartolina.html", "index.html");
@@ -533,7 +483,7 @@
       if (artType === "none") return "";
 
       if (artType === "tree") {
-        return `<pre class="xmas-art" style="font-family:'Fira Code',monospace; font-size:11px; line-height:1.35; color:${text}; text-align:center; margin:0;">
+        return `  <pre class="xmas-art" style="font-family:'Fira Code',monospace; font-size:11px; line-height:1.35; color:${text}; text-align:center; margin:0;">
 <span class="xmas-star" style="color:#ffd166; font-size:17px; display:inline-block;">★</span>
 /\\
 //\\\\
@@ -545,13 +495,13 @@
       }
 
       if (artType === "minimal") {
-        return `<div style="text-align:center; padding:10px 0;">
-          <div style="font-size:42px; line-height:1.1;">🎄✨🎁</div>
-          <div style="margin-top:6px; font-size:13px; letter-spacing:0.16em; color:${accent}; font-weight:700;">BUON NATALE &amp; FELICE 2027</div>
-        </div>`;
+        return `  <div style="text-align:center; padding:10px 0;">
+    <div style="font-size:42px; line-height:1.1;">🎄✨🎁</div>
+    <div style="margin-top:6px; font-size:13px; letter-spacing:0.16em; color:${accent}; font-weight:700;">BUON NATALE &amp; FELICE 2027</div>
+  </div>`;
       }
 
-      return `<pre class="xmas-art" style="font-family:'Fira Code',monospace; font-size:10px; line-height:1.25; color:${text}; text-align:center; margin:0;">
+      return `  <pre class="xmas-art" style="font-family:'Fira Code',monospace; font-size:10px; line-height:1.25; color:${text}; text-align:center; margin:0;">
        (  )          <span style="color:${accent};">.-----.</span>
       _||_          _|_____|_
      /    \\         ( o   o )
@@ -565,10 +515,9 @@ __|___|..|___|______|______|____
 
     function getPhotoBlock(accent) {
       if (!uploadedPhotoDataUrl) return "";
-      const fit = document.getElementById("photo-fit").value;
       const height = document.getElementById("photo-height").value;
-      return `<div style="width:100%; height:${height}px; border-radius:12px; overflow:hidden; border:2px solid ${accent}; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center;">
-    <img src="${uploadedPhotoDataUrl}" alt="Foto" style="width:100%; height:100%; object-fit:${fit}; display:block;">
+      return `  <div class="draggable-photo-box" style="width:100%; height:${height}px; border-radius:12px; overflow:hidden; border:2px solid ${accent}; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center;">
+    <img id="user-card-photo" src="{{FOTO_UTENTE}}" alt="Foto" draggable="false" style="max-width:100%; max-height:100%; transform: translate(${photoOffsetX}px, ${photoOffsetY}px) scale(${photoScale}); transition: transform 0.04s linear; display:block;">
   </div>`;
     }
 
@@ -593,8 +542,12 @@ __|___|..|___|______|______|____
 
       const artHtml = getArtBlock(art, accent, text);
       const photoHtml = getPhotoBlock(accent);
+      const qrBlock = qrDataUrl
+        ? `    <img src="{{QR_CODE}}" style="width:46px; height:46px; border-radius:6px; background:#fff; padding:2px;">`
+        : "";
 
-      const htmlCode = `<style>
+      // Codice pulitissimo da mostrare nell'editor!
+      const cleanTemplate = `<style>
   @keyframes starPulse {
     0%, 100% { transform: scale(1); filter: brightness(1); }
     50% { transform: scale(1.18); filter: brightness(1.3); }
@@ -602,25 +555,29 @@ __|___|..|___|______|______|____
   .xmas-star { animation: starPulse 2s infinite ease-in-out; }
 </style>
 
-<div class="xmas-card" style="${bgCss} color:${text}; font-family:${font}; width:100%; min-height:640px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; border:3px solid ${accent}; border-radius:14px; box-sizing:border-box;">
+<div class="xmas-card" style="${bgCss} color:${text}; font-family:${font}; width:100%; min-height:640px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; border:3px solid ${accent}; border-radius:14px;">
+  <!-- HEADER -->
   <div style="display:flex; justify-content:space-between; align-items:center; font-family:'Fira Code',monospace; font-size:12px; color:${accent}; font-weight:700;">
     <span>${badge}</span>
     <span>★ 2027</span>
   </div>
 
+  <!-- ILLUSTRAZIONE & FOTO -->
   <div style="display:flex; flex-direction:column; gap:12px; justify-content:center; flex:1;">
-    ${artHtml}
-    ${photoHtml}
+${artHtml}
+${photoHtml}
   </div>
 
+  <!-- DEDICA -->
   <div style="background:rgba(0,0,0,0.38); border:1px solid rgba(255,255,255,0.12); border-left:4px solid ${accent}; border-radius:10px; padding:14px;">
     <div style="font-size:11.5px; color:${accent}; font-family:'Fira Code',monospace; margin-bottom:5px;">PER: <strong>${to}</strong></div>
     <p style="font-size:14px; line-height:1.5; margin:0 0 8px 0;">${msg}</p>
     <div style="text-align:right; font-size:12.5px; font-weight:700; color:${accent};">— ${from}</div>
   </div>
 
+  <!-- FOOTER QR -->
   <div style="display:flex; align-items:center; gap:12px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.16);">
-    ${qrDataUrl ? `<img src="${qrDataUrl}" style="width:46px; height:46px; border-radius:6px; background:#fff; padding:2px;">` : ""}
+${qrBlock}
     <div style="font-family:'Fira Code',monospace; font-size:10px; line-height:1.4; opacity:0.88;">
       <strong style="color:${accent};">Sfidami al codice di Natale!</strong><br>
       ITS Academy ICT Piemonte
@@ -628,22 +585,79 @@ __|___|..|___|______|______|____
   </div>
 </div>`;
 
-      document.getElementById("raw-code-input").value = htmlCode;
+      document.getElementById("raw-code-input").value = cleanTemplate;
       renderFromRawCode();
+    }
+
+    function resolveAssets(templateStr) {
+      return templateStr
+        .replace(/\{\{FOTO_UTENTE\}\}/g, uploadedPhotoDataUrl || "")
+        .replace(/\{\{QR_CODE\}\}/g, qrDataUrl || "");
     }
 
     function renderFromRawCode() {
       const raw = document.getElementById("raw-code-input").value;
-      document.getElementById("card-render-stage").innerHTML = raw;
+      document.getElementById("card-render-stage").innerHTML = resolveAssets(raw);
+      attachPhotoDragHandlers();
     }
 
+    // Drag & Drop interattivo per spostare la foto dentro il suo riquadro
+    function attachPhotoDragHandlers() {
+      const box = document.querySelector(".draggable-photo-box");
+      const img = document.getElementById("user-card-photo");
+      if (!box || !img) return;
+
+      const onPointerDown = (e) => {
+        isDraggingPhoto = true;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        dragStartX = clientX - photoOffsetX;
+        dragStartY = clientY - photoOffsetY;
+      };
+
+      const onPointerMove = (e) => {
+        if (!isDraggingPhoto) return;
+        e.preventDefault();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        photoOffsetX = Math.round(clientX - dragStartX);
+        photoOffsetY = Math.round(clientY - dragStartY);
+        img.style.transform = `translate(${photoOffsetX}px, ${photoOffsetY}px) scale(${photoScale})`;
+      };
+
+      const onPointerUp = () => {
+        if (!isDraggingPhoto) return;
+        isDraggingPhoto = false;
+        // Aggiorna anche le coordinate nel codice sorgente
+        const editor = document.getElementById("raw-code-input");
+        editor.value = editor.value.replace(
+          /translate\([^)]+\)/,
+          `translate(${photoOffsetX}px, ${photoOffsetY}px)`
+        );
+      };
+
+      box.addEventListener("mousedown", onPointerDown);
+      box.addEventListener("touchstart", onPointerDown, { passive: false });
+      window.addEventListener("mousemove", onPointerMove);
+      window.addEventListener("touchmove", onPointerMove, { passive: false });
+      window.addEventListener("mouseup", onPointerUp);
+      window.addEventListener("touchend", onPointerUp);
+    }
+
+    // Upload foto utente
     document.getElementById("vis-photo").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
         uploadedPhotoDataUrl = ev.target.result;
-        document.getElementById("photo-status").textContent = "✓ Foto attiva (modificabile sotto)";
+        photoOffsetX = 0;
+        photoOffsetY = 0;
+        photoScale = 1;
+        document.getElementById("photo-zoom").value = 100;
+        document.getElementById("photo-zoom-val").textContent = "100";
+        document.getElementById("photo-status").textContent = "✓ Foto attiva (trascinala a destra!)";
+        document.getElementById("btn-center-photo").style.display = "inline-block";
         document.getElementById("btn-remove-photo").style.display = "inline-block";
         document.getElementById("photo-controls").style.display = "grid";
         syncVisualToCode();
@@ -651,15 +665,26 @@ __|___|..|___|______|______|____
       reader.readAsDataURL(file);
     });
 
+    function resetPhotoTransform() {
+      photoOffsetX = 0;
+      photoOffsetY = 0;
+      photoScale = 1;
+      document.getElementById("photo-zoom").value = 100;
+      document.getElementById("photo-zoom-val").textContent = "100";
+      syncVisualToCode();
+    }
+
     function removeUploadedPhoto() {
       uploadedPhotoDataUrl = "";
       document.getElementById("vis-photo").value = "";
-      document.getElementById("photo-status").textContent = "📷 Aggiungi una foto (affiancabile all'ASCII!)";
+      document.getElementById("photo-status").textContent = "📷 Aggiungi una foto (trascinabile nel box!)";
+      document.getElementById("btn-center-photo").style.display = "none";
       document.getElementById("btn-remove-photo").style.display = "none";
       document.getElementById("photo-controls").style.display = "none";
       syncVisualToCode();
     }
 
+    // Esporta PNG ad alta risoluzione
     async function exportCardPNG() {
       const stage = document.getElementById("card-render-stage");
       const canvas = await html2canvas(stage, { scale: 2.5, backgroundColor: null, useCORS: true });
@@ -682,8 +707,9 @@ __|___|..|___|______|______|____
       }, "image/png");
     }
 
+    // Esporta come file HTML autonomo risolvendo {{FOTO_UTENTE}} e {{QR_CODE}}
     function exportCardHTML() {
-      const code = document.getElementById("raw-code-input").value;
+      const resolvedCode = resolveAssets(document.getElementById("raw-code-input").value);
       const fullDoc = `<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -694,7 +720,7 @@ __|___|..|___|______|______|____
 </head>
 <body style="margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#090a0f; padding:16px;">
   <div style="width:100%; max-width:480px;">
-    ${code}
+    ${resolvedCode}
   </div>
 </body>
 </html>`;
