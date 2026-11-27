@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xmas Live Card Studio // v3.1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Xmas Live Card Studio // v3.2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -47,11 +47,10 @@
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 16px;
-      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .topbar h1 { font-family: 'Fira Code', monospace; font-size: 1.05rem; color: var(--mint); }
+    .topbar h1 { font-family: 'Fira Code', monospace; font-size: 1.02rem; color: var(--mint); }
 
     .back-link {
       font-family: 'Fira Code', monospace;
@@ -61,6 +60,7 @@
       padding: 6px 12px;
       border: 1px solid var(--border);
       border-radius: 6px;
+      white-space: nowrap;
     }
     .back-link:hover { border-color: var(--mint); color: #fff; }
 
@@ -109,10 +109,10 @@
       background: #0e1016;
       border: 1px solid #303444;
       color: #fff;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 8px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--mint); }
@@ -123,16 +123,16 @@
       background: #0e1016;
       border: 1px solid #303444;
       border-radius: 8px;
-      padding: 6px 8px;
+      padding: 7px 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-family: 'Fira Code', monospace;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: #b5bad0;
     }
 
-    .color-box input[type="color"] { border: none; width: 24px; height: 24px; background: none; cursor: pointer; }
+    .color-box input[type="color"] { border: none; width: 26px; height: 26px; background: none; cursor: pointer; }
 
     /* GESTIONE FOTO CON DRAG & ZOOM */
     .photo-manager {
@@ -151,9 +151,9 @@
       align-items: center;
       justify-content: space-between;
       border: 1px dashed #42475c;
-      padding: 8px 11px;
+      padding: 9px 11px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: #c2c7da;
       cursor: pointer;
     }
@@ -164,8 +164,8 @@
       border: 1px solid #383d52;
       color: #d0d5e6;
       font-family: 'Fira Code', monospace;
-      font-size: 0.72rem;
-      padding: 8px 10px;
+      font-size: 0.74rem;
+      padding: 9px 11px;
       border-radius: 8px;
       cursor: pointer;
       display: none;
@@ -186,7 +186,7 @@
       color: #9da3b8;
     }
 
-    .photo-controls input[type="range"] { width: 100%; margin-top: 4px; accent-color: var(--mint); }
+    .photo-controls input[type="range"] { width: 100%; margin-top: 6px; accent-color: var(--mint); height: 22px; }
 
     .drag-badge {
       grid-column: 1 / -1;
@@ -203,14 +203,14 @@
 
     #raw-code-input {
       width: 100%;
-      height: 420px;
+      height: 410px;
       background: #0a0b0f;
       color: #a6e22e;
       border: 1px solid #2e3242;
       border-radius: 8px;
       padding: 12px;
       font-family: 'Fira Code', monospace;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       line-height: 1.55;
       resize: vertical;
       white-space: pre;
@@ -221,7 +221,7 @@
 
     .code-tip {
       font-family: 'Fira Code', monospace;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: #9ba2b8;
       background: #101219;
       padding: 8px 10px;
@@ -284,30 +284,125 @@
     }
     .draggable-photo-box:active { cursor: grabbing; }
 
+    /* BARRA FISSA IN BASSO SOLO SU MOBILE */
+    .mobile-dock { display: none; }
+    .mobile-export-clone { display: none; }
+
     #hidden-qr { display: none; }
 
-    /* ================= OTTIMIZZAZIONE MOBILE ================= */
+    /* ================= MODALITÀ APP STATICA SU MOBILE ================= */
     @media (max-width: 920px) {
-      .workspace { grid-template-columns: 1fr; gap: 18px; }
-      .preview-col { order: -1; } /* Mostra subito la cartolina in alto su smartphone */
-    }
+      html, body {
+        height: 100dvh;
+        overflow: hidden; /* Blocca lo scroll della pagina intera: vista statica tipo app */
+        padding: 8px 8px 0 8px;
+      }
 
-    @media (max-width: 540px) {
-      body { padding: 10px; }
+      .topbar {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        flex-shrink: 0;
+      }
+      .topbar h1 { font-size: 0.88rem; }
+
+      .workspace {
+        display: block;
+        flex: 1;
+        width: 100%;
+        height: calc(100dvh - 112px);
+        overflow: hidden;
+      }
+
+      /* Le 2 schermate (Editor vs Anteprima) sono statiche e occupano esattamente lo schermo disponibile */
+      .studio-panel,
+      .preview-col {
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 24px;
+      }
+
+      .mode-tabs { display: none; } /* Sostituiti dalla barra dock in basso */
+
+      .studio-panel { display: block; }
+      .preview-col { display: none; justify-content: flex-start; }
+
+      body.mobile-show-preview .studio-panel { display: none; }
+      body.mobile-show-preview .preview-col { display: flex; }
+
+      .editor-body { padding: 12px; }
       .grid-2 { grid-template-columns: 1fr; gap: 6px; }
-      .editor-body { padding: 14px; }
-      .field input[type="text"], .field select, .field textarea { font-size: 16px; } /* Evita zoom automatico iOS/Android */
-      #card-render-stage { min-height: 560px; }
-      #raw-code-input { height: 280px; font-size: 0.72rem; }
+      .field { margin-bottom: 10px; }
+      .field input[type="text"], .field select, .field textarea { font-size: 16px; padding: 10px; }
+
+      #raw-code-input { height: 260px; font-size: 13px; }
       .export-bar { grid-template-columns: 1fr; }
+
+      #card-render-stage {
+        max-width: 100%;
+        min-height: 520px;
+      }
+
+      .mobile-export-clone {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+        margin-top: 8px;
+      }
+
+      /* Dock fisso in basso stile app nativa */
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        width: 100%;
+        height: 58px;
+        background: #101219;
+        border-top: 1px solid var(--border);
+        padding: 6px 8px;
+        flex-shrink: 0;
+      }
+
+      .dock-btn {
+        background: #191c26;
+        border: 1px solid #2c3040;
+        border-radius: 10px;
+        color: #9ba1b8;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.74rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        cursor: pointer;
+      }
+
+      .dock-btn.active {
+        background: rgba(73, 226, 178, 0.14);
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+
+      .dock-btn.preview-cta {
+        background: var(--mint);
+        border-color: var(--mint);
+        color: #0b0e12;
+      }
+      .dock-btn.preview-cta.active {
+        background: #fff;
+        border-color: #fff;
+        color: #0b0e12;
+      }
     }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <h1>🎨 Xmas Live Card Studio // v3.1</h1>
-    <a href="index.html" class="back-link">← Torna alla Sfida</a>
+    <h1>🎨 Xmas Card Studio // v3.2</h1>
+    <a href="index.html" class="back-link">← Sfida</a>
   </div>
 
   <div class="workspace">
@@ -362,7 +457,7 @@
           <div class="photo-manager">
             <div class="photo-top-row">
               <label class="file-btn" for="vis-photo">
-                <span id="photo-status">📷 Aggiungi una foto (trascinabile nel box!)</span>
+                <span id="photo-status">📷 Aggiungi una foto</span>
                 <span style="color:var(--mint); font-weight:700;">Sfoglia</span>
               </label>
               <button type="button" class="btn-small" id="btn-center-photo" onclick="resetPhotoTransform()">⌖ Centra</button>
@@ -371,13 +466,13 @@
             </div>
 
             <div class="photo-controls" id="photo-controls">
-              <div class="drag-badge">✋ Trascina la foto direttamente dentro il riquadro per spostarla!</div>
+              <div class="drag-badge">✋ Apri la cartolina e trascina la foto con il dito o il mouse!</div>
               <div>
                 <label>Zoom Foto: <span id="photo-zoom-val">100</span>%</label>
                 <input type="range" id="photo-zoom" min="60" max="240" value="100" oninput="photoScale = this.value / 100; document.getElementById('photo-zoom-val').textContent=this.value; syncVisualToCode();">
               </div>
               <div>
-                <label>Altezza Riquadro: <span id="photo-h-val">190</span>px</label>
+                <label>Altezza Box: <span id="photo-h-val">190</span>px</label>
                 <input type="range" id="photo-height" min="110" max="290" value="190" oninput="document.getElementById('photo-h-val').textContent=this.value; syncVisualToCode();">
               </div>
             </div>
@@ -418,11 +513,11 @@
         <!-- EDITOR DI CODICE PULITO -->
         <div id="code-editor-area">
           <div class="code-toolbar">
-            <span style="font-size:0.74rem; color:#9da3b8;">Codice HTML + &lt;style&gt; CSS pulito:</span>
-            <button class="btn-alt" style="padding:5px 10px; font-size:0.72rem;" onclick="syncVisualToCode()">↺ Ripristina da Visuale</button>
+            <span style="font-size:0.74rem; color:#9da3b8;">HTML + &lt;style&gt; CSS pulito:</span>
+            <button class="btn-alt" style="padding:6px 10px; font-size:0.72rem;" onclick="syncVisualToCode()">↺ Ripristina</button>
           </div>
           <div class="code-tip">
-            ✨ Le immagini pesanti sono sostituite dai tag puliti <code>{{FOTO_UTENTE}}</code> e <code>{{QR_CODE}}</code>. Puoi scrivere qualsiasi HTML e animazione CSS <code>@keyframes</code>!
+            ✨ Tag immagini puliti: <code>{{FOTO_UTENTE}}</code> e <code>{{QR_CODE}}</code>. Puoi scrivere qualsiasi HTML e <code>@keyframes</code> CSS!
           </div>
           <textarea id="raw-code-input" spellcheck="false" oninput="renderFromRawCode()"></textarea>
         </div>
@@ -435,10 +530,21 @@
     </div>
 
     <div class="preview-col">
-      <span class="preview-hint">LIVE RENDER (480×640) — Trascina la foto per spostarla</span>
+      <span class="preview-hint">LIVE RENDER — Trascina la foto nel box per spostarla</span>
       <div id="card-render-stage"></div>
+      <div class="mobile-export-clone">
+        <button class="btn-main" onclick="exportCardPNG()">📸 Condividi PNG</button>
+        <button class="btn-alt" onclick="exportCardHTML()">💾 Esporta .HTML</button>
+      </div>
     </div>
   </div>
+
+  <!-- BARRA NAVIGAZIONE STATICA IN BASSO PER MOBILE -->
+  <nav class="mobile-dock">
+    <button class="dock-btn active" id="dock-visual" onclick="setMobileView('visual')">🎛️ Visuale</button>
+    <button class="dock-btn" id="dock-code" onclick="setMobileView('code')">&lt;/&gt; Codice</button>
+    <button class="dock-btn preview-cta" id="dock-preview" onclick="setMobileView('preview')">👁️ Cartolina</button>
+  </nav>
 
   <div id="hidden-qr"></div>
 
@@ -452,6 +558,26 @@
     let isDraggingPhoto = false;
     let dragStartX = 0;
     let dragStartY = 0;
+
+    function setMobileView(view) {
+      const dVis = document.getElementById("dock-visual");
+      const dCode = document.getElementById("dock-code");
+      const dPrev = document.getElementById("dock-preview");
+
+      dVis.classList.remove("active");
+      dCode.classList.remove("active");
+      dPrev.classList.remove("active");
+
+      if (view === "preview") {
+        document.body.classList.add("mobile-show-preview");
+        dPrev.classList.add("active");
+      } else {
+        document.body.classList.remove("mobile-show-preview");
+        switchEditorMode(view);
+        if (view === "visual") dVis.classList.add("active");
+        if (view === "code") dCode.classList.add("active");
+      }
+    }
 
     function generateChallengeQR() {
       const url = window.location.href.split("?")[0].replace("cartolina.html", "index.html");
@@ -567,7 +693,7 @@ __|___|..|___|______|______|____
   .xmas-star { animation: starPulse 2s infinite ease-in-out; }
 </style>
 
-<div class="xmas-card" style="${bgCss} color:${text}; font-family:${font}; width:100%; min-height:640px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; border:3px solid ${accent}; border-radius:14px;">
+<div class="xmas-card" style="${bgCss} color:${text}; font-family:${font}; width:100%; min-height:560px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; border:3px solid ${accent}; border-radius:14px;">
   <!-- HEADER -->
   <div style="display:flex; justify-content:space-between; align-items:center; font-family:'Fira Code',monospace; font-size:12px; color:${accent}; font-weight:700;">
     <span>${badge}</span>
@@ -575,22 +701,22 @@ __|___|..|___|______|______|____
   </div>
 
   <!-- ILLUSTRAZIONE & FOTO -->
-  <div style="display:flex; flex-direction:column; gap:12px; justify-content:center; flex:1;">
+  <div style="display:flex; flex-direction:column; gap:10px; justify-content:center; flex:1;">
 ${artHtml}
 ${photoHtml}
   </div>
 
   <!-- DEDICA -->
-  <div style="background:rgba(0,0,0,0.38); border:1px solid rgba(255,255,255,0.12); border-left:4px solid ${accent}; border-radius:10px; padding:14px;">
-    <div style="font-size:11.5px; color:${accent}; font-family:'Fira Code',monospace; margin-bottom:5px;">PER: <strong>${to}</strong></div>
-    <p style="font-size:14px; line-height:1.5; margin:0 0 8px 0;">${msg}</p>
-    <div style="text-align:right; font-size:12.5px; font-weight:700; color:${accent};">— ${from}</div>
+  <div style="background:rgba(0,0,0,0.38); border:1px solid rgba(255,255,255,0.12); border-left:4px solid ${accent}; border-radius:10px; padding:13px;">
+    <div style="font-size:11.5px; color:${accent}; font-family:'Fira Code',monospace; margin-bottom:4px;">PER: <strong>${to}</strong></div>
+    <p style="font-size:13.5px; line-height:1.48; margin:0 0 7px 0;">${msg}</p>
+    <div style="text-align:right; font-size:12px; font-weight:700; color:${accent};">— ${from}</div>
   </div>
 
   <!-- FOOTER QR -->
-  <div style="display:flex; align-items:center; gap:12px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.16);">
+  <div style="display:flex; align-items:center; gap:10px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.16);">
 ${qrBlock}
-    <div style="font-family:'Fira Code',monospace; font-size:10px; line-height:1.4; opacity:0.88;">
+    <div style="font-family:'Fira Code',monospace; font-size:10px; line-height:1.38; opacity:0.88;">
       <strong style="color:${accent};">Sfidami al codice di Natale!</strong><br>
       ITS Academy ICT Piemonte
     </div>
@@ -613,7 +739,6 @@ ${qrBlock}
       attachPhotoDragHandlers();
     }
 
-    // Pointer Events unificati (Mouse + Touch + Penna)
     function attachPhotoDragHandlers() {
       const box = document.querySelector(".draggable-photo-box");
       const img = document.getElementById("user-card-photo");
@@ -658,7 +783,7 @@ ${qrBlock}
         photoScale = 1;
         document.getElementById("photo-zoom").value = 100;
         document.getElementById("photo-zoom-val").textContent = "100";
-        document.getElementById("photo-status").textContent = "✓ Foto attiva (trascinala nel box!)";
+        document.getElementById("photo-status").textContent = "✓ Foto attiva";
         document.getElementById("btn-center-photo").style.display = "inline-block";
         document.getElementById("btn-remove-photo").style.display = "inline-block";
         document.getElementById("photo-controls").style.display = "grid";
@@ -679,7 +804,7 @@ ${qrBlock}
     function removeUploadedPhoto() {
       uploadedPhotoDataUrl = "";
       document.getElementById("vis-photo").value = "";
-      document.getElementById("photo-status").textContent = "📷 Aggiungi una foto (trascinabile nel box!)";
+      document.getElementById("photo-status").textContent = "📷 Aggiungi una foto";
       document.getElementById("btn-center-photo").style.display = "none";
       document.getElementById("btn-remove-photo").style.display = "none";
       document.getElementById("photo-controls").style.display = "none";
@@ -687,6 +812,10 @@ ${qrBlock}
     }
 
     async function exportCardPNG() {
+      // Su mobile assicura che lo stage sia visibile durante la cattura
+      const wasHidden = document.body.classList.contains("mobile-show-preview") === false && window.innerWidth <= 920;
+      if (wasHidden) setMobileView("preview");
+
       const stage = document.getElementById("card-render-stage");
       const canvas = await html2canvas(stage, { scale: 2.5, backgroundColor: null, useCORS: true });
       canvas.toBlob(async (blob) => {
