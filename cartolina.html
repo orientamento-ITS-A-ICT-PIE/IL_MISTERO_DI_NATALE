@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Xmas Live Card Studio // v3.2</title>
+  <title>Xmas Live Card Studio // v3.3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
       --text: #e6e8f0;
     }
 
-    html, body, div, span, h1, p, a, label, input, select, textarea, button, pre, img {
+    html, body, div, span, h1, h2, p, a, label, input, select, textarea, button, pre, img {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -284,6 +284,120 @@
     }
     .draggable-photo-box:active { cursor: grabbing; }
 
+    /* ================= PANNELLO MODALE ESPORTAZIONE ================= */
+    .export-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 11, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .export-modal-backdrop.open { display: flex; }
+
+    .export-modal {
+      width: 100%;
+      max-width: 460px;
+      background: #151822;
+      border: 1px solid #32374a;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #262a38;
+      padding-bottom: 10px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.95rem;
+      color: var(--mint);
+    }
+
+    .modal-close {
+      background: #232735;
+      border: 1px solid #383e54;
+      color: #cbd0e2;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-family: 'Fira Code', monospace;
+      cursor: pointer;
+    }
+    .modal-close:hover { border-color: var(--mint); color: #fff; }
+
+    .modal-preview-wrap {
+      background: #0c0e14;
+      border: 1px solid #282c3a;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      max-height: 220px;
+      overflow: hidden;
+    }
+
+    .modal-preview-wrap img {
+      max-height: 198px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .link-copy-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .link-copy-box label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      color: #a4aac0;
+    }
+
+    .link-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .link-input-row input {
+      flex: 1;
+      background: #0c0e14;
+      border: 1px solid #303546;
+      color: #8ee8ca;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem;
+      padding: 9px 10px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .copy-feedback {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      color: var(--mint);
+      min-height: 16px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
     /* BARRA FISSA IN BASSO SOLO SU MOBILE */
     .mobile-dock { display: none; }
     .mobile-export-clone { display: none; }
@@ -294,7 +408,7 @@
     @media (max-width: 920px) {
       html, body {
         height: 100dvh;
-        overflow: hidden; /* Blocca lo scroll della pagina intera: vista statica tipo app */
+        overflow: hidden;
         padding: 8px 8px 0 8px;
       }
 
@@ -313,7 +427,6 @@
         overflow: hidden;
       }
 
-      /* Le 2 schermate (Editor vs Anteprima) sono statiche e occupano esattamente lo schermo disponibile */
       .studio-panel,
       .preview-col {
         height: 100%;
@@ -322,7 +435,7 @@
         padding-bottom: 24px;
       }
 
-      .mode-tabs { display: none; } /* Sostituiti dalla barra dock in basso */
+      .mode-tabs { display: none; }
 
       .studio-panel { display: block; }
       .preview-col { display: none; justify-content: flex-start; }
@@ -351,7 +464,6 @@
         margin-top: 8px;
       }
 
-      /* Dock fisso in basso stile app nativa */
       .mobile-dock {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -401,7 +513,7 @@
 <body>
 
   <div class="topbar">
-    <h1>🎨 Xmas Card Studio // v3.2</h1>
+    <h1>🎨 Xmas Card Studio // v3.3</h1>
     <a href="index.html" class="back-link">← Sfida</a>
   </div>
 
@@ -466,7 +578,7 @@
             </div>
 
             <div class="photo-controls" id="photo-controls">
-              <div class="drag-badge">✋ Apri la cartolina e trascina la foto con il dito o il mouse!</div>
+              <div class="drag-badge">✋ Trascina la foto dentro il riquadro per spostarla!</div>
               <div>
                 <label>Zoom Foto: <span id="photo-zoom-val">100</span>%</label>
                 <input type="range" id="photo-zoom" min="60" max="240" value="100" oninput="photoScale = this.value / 100; document.getElementById('photo-zoom-val').textContent=this.value; syncVisualToCode();">
@@ -523,7 +635,7 @@
         </div>
 
         <div class="export-bar">
-          <button class="btn-main" onclick="exportCardPNG()">📸 Scarica / Condividi PNG</button>
+          <button class="btn-main" onclick="openExportPanel()">📸 Scarica / Copia Link</button>
           <button class="btn-alt" onclick="exportCardHTML()">💾 Esporta Codice .HTML</button>
         </div>
       </div>
@@ -533,8 +645,36 @@
       <span class="preview-hint">LIVE RENDER — Trascina la foto nel box per spostarla</span>
       <div id="card-render-stage"></div>
       <div class="mobile-export-clone">
-        <button class="btn-main" onclick="exportCardPNG()">📸 Condividi PNG</button>
+        <button class="btn-main" onclick="openExportPanel()">📸 Scarica / Link</button>
         <button class="btn-alt" onclick="exportCardHTML()">💾 Esporta .HTML</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANNELLO DEDICATO: COPIA LINK OFFLINE-READY & SCARICA PNG -->
+  <div class="export-modal-backdrop" id="export-modal-backdrop" onclick="if(event.target===this) closeExportPanel()">
+    <div class="export-modal">
+      <div class="modal-header">
+        <h2>📦 Esporta Cartolina PNG</h2>
+        <button class="modal-close" onclick="closeExportPanel()">✕</button>
+      </div>
+
+      <div class="modal-preview-wrap">
+        <img id="modal-png-preview" src="" alt="Anteprima Cartolina PNG">
+      </div>
+
+      <div class="link-copy-box">
+        <label for="offline-img-link">Link diretto immagine (Data URL — apribile ovunque anche offline):</label>
+        <div class="link-input-row">
+          <input type="text" id="offline-img-link" readonly onclick="this.select()">
+          <button class="btn-alt" style="padding:8px 12px; font-size:0.76rem; white-space:nowrap;" onclick="copyImageLink()">📋 Copia Link</button>
+        </div>
+        <div class="copy-feedback" id="copy-feedback"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-main" onclick="triggerDirectDownload()">⬇️ Scarica PNG</button>
+        <button class="btn-alt" onclick="exportCardHTML()">💾 Scarica .HTML</button>
       </div>
     </div>
   </div>
@@ -551,6 +691,7 @@
   <script>
     let uploadedPhotoDataUrl = "";
     let qrDataUrl = "";
+    let latestPngDataUrl = "";
 
     let photoOffsetX = 0;
     let photoOffsetY = 0;
@@ -811,30 +952,51 @@ ${qrBlock}
       syncVisualToCode();
     }
 
-    async function exportCardPNG() {
-      // Su mobile assicura che lo stage sia visibile durante la cattura
-      const wasHidden = document.body.classList.contains("mobile-show-preview") === false && window.innerWidth <= 920;
-      if (wasHidden) setMobileView("preview");
+    // Genera PNG ad alta risoluzione, avvia il download diretto e apre il pannello Copia Link
+    async function openExportPanel() {
+      const wasHiddenOnMobile = !document.body.classList.contains("mobile-show-preview") && window.innerWidth <= 920;
+      if (wasHiddenOnMobile) setMobileView("preview");
 
       const stage = document.getElementById("card-render-stage");
-      const canvas = await html2canvas(stage, { scale: 2.5, backgroundColor: null, useCORS: true });
-      canvas.toBlob(async (blob) => {
-        const file = new File([blob], "cartolina-natale-27.png", { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({
-              title: "Auguri di Natale 27! 🎄",
-              text: "Ho creato questa cartolina natalizia! Prova anche tu la sfida:",
-              files: [file]
-            });
-            return;
-          } catch (e) {}
-        }
-        const a = document.createElement("a");
-        a.download = "cartolina-natale-27.png";
-        a.href = URL.createObjectURL(blob);
-        a.click();
-      }, "image/png");
+      const canvas = await html2canvas(stage, { scale: 2, backgroundColor: null, useCORS: true });
+      latestPngDataUrl = canvas.toDataURL("image/png");
+
+      document.getElementById("modal-png-preview").src = latestPngDataUrl;
+      document.getElementById("offline-img-link").value = latestPngDataUrl;
+      document.getElementById("copy-feedback").textContent = "";
+      document.getElementById("export-modal-backdrop").classList.add("open");
+
+      // Download automatico immediato (senza finestra di condivisione di Windows)
+      triggerDirectDownload();
+    }
+
+    function closeExportPanel() {
+      document.getElementById("export-modal-backdrop").classList.remove("open");
+    }
+
+    function triggerDirectDownload() {
+      if (!latestPngDataUrl) return;
+      const a = document.createElement("a");
+      a.download = "cartolina-natale-27.png";
+      a.href = latestPngDataUrl;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function copyImageLink() {
+      const input = document.getElementById("offline-img-link");
+      const feedback = document.getElementById("copy-feedback");
+      input.select();
+      input.setSelectionRange(0, input.value.length);
+
+      try {
+        await navigator.clipboard.writeText(input.value);
+        feedback.textContent = "✓ Link immagine copiato! Incollalo nella barra indirizzi di qualsiasi browser (funziona anche offline).";
+      } catch (err) {
+        document.execCommand("copy");
+        feedback.textContent = "✓ Link immagine copiato negli appunti!";
+      }
     }
 
     function exportCardHTML() {
@@ -857,7 +1019,9 @@ ${qrBlock}
       const a = document.createElement("a");
       a.download = "cartolina-natale-27.html";
       a.href = URL.createObjectURL(blob);
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
     }
 
     generateChallengeQR();
