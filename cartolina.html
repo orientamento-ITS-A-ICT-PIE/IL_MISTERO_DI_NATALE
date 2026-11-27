@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xmas Live Card Studio // v3.0</title>
+  <title>Xmas Live Card Studio // v3.1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -73,8 +73,6 @@
       align-items: start;
     }
 
-    @media (max-width: 920px) { .workspace { grid-template-columns: 1fr; } }
-
     .studio-panel {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -101,7 +99,6 @@
     .editor-body { padding: 18px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
     .field label { font-family: 'Fira Code', monospace; font-size: 0.74rem; color: #adb2c6; }
@@ -115,7 +112,7 @@
       padding: 9px 11px;
       border-radius: 8px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
 
     .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--mint); }
@@ -193,11 +190,11 @@
 
     .drag-badge {
       grid-column: 1 / -1;
-      background: rgba(73, 226, 178, 0.1);
+      background: rgba(73, 226, 178, 0.12);
       color: var(--mint);
-      padding: 5px 8px;
+      padding: 6px 8px;
       border-radius: 6px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       text-align: center;
     }
 
@@ -206,7 +203,7 @@
 
     #raw-code-input {
       width: 100%;
-      height: 430px;
+      height: 420px;
       background: #0a0b0f;
       color: #a6e22e;
       border: 1px solid #2e3242;
@@ -263,7 +260,7 @@
 
     /* PREVIEW CARTOLINA */
     .preview-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .preview-hint { font-family: 'Fira Code', monospace; font-size: 0.74rem; color: #8f94a8; }
+    .preview-hint { font-family: 'Fira Code', monospace; font-size: 0.74rem; color: #8f94a8; text-align: center; }
 
     #card-render-stage {
       width: 100%;
@@ -281,18 +278,35 @@
     .draggable-photo-box {
       cursor: grab;
       user-select: none;
+      -webkit-user-select: none;
       touch-action: none;
       position: relative;
     }
     .draggable-photo-box:active { cursor: grabbing; }
 
     #hidden-qr { display: none; }
+
+    /* ================= OTTIMIZZAZIONE MOBILE ================= */
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; gap: 18px; }
+      .preview-col { order: -1; } /* Mostra subito la cartolina in alto su smartphone */
+    }
+
+    @media (max-width: 540px) {
+      body { padding: 10px; }
+      .grid-2 { grid-template-columns: 1fr; gap: 6px; }
+      .editor-body { padding: 14px; }
+      .field input[type="text"], .field select, .field textarea { font-size: 16px; } /* Evita zoom automatico iOS/Android */
+      #card-render-stage { min-height: 560px; }
+      #raw-code-input { height: 280px; font-size: 0.72rem; }
+      .export-bar { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <h1>🎨 Xmas Live Card Studio // v3.0</h1>
+    <h1>🎨 Xmas Live Card Studio // v3.1</h1>
     <a href="index.html" class="back-link">← Torna alla Sfida</a>
   </div>
 
@@ -357,10 +371,10 @@
             </div>
 
             <div class="photo-controls" id="photo-controls">
-              <div class="drag-badge">✋ Trascina la foto direttamente nell'anteprima a destra per centrarla!</div>
+              <div class="drag-badge">✋ Trascina la foto direttamente dentro il riquadro per spostarla!</div>
               <div>
                 <label>Zoom Foto: <span id="photo-zoom-val">100</span>%</label>
-                <input type="range" id="photo-zoom" min="100" max="240" value="100" oninput="photoScale = this.value / 100; document.getElementById('photo-zoom-val').textContent=this.value; syncVisualToCode();">
+                <input type="range" id="photo-zoom" min="60" max="240" value="100" oninput="photoScale = this.value / 100; document.getElementById('photo-zoom-val').textContent=this.value; syncVisualToCode();">
               </div>
               <div>
                 <label>Altezza Riquadro: <span id="photo-h-val">190</span>px</label>
@@ -401,7 +415,7 @@
           </div>
         </div>
 
-        <!-- EDITOR DI CODICE PULITO (SENZA STRINGHE BASE64 INFINITE) -->
+        <!-- EDITOR DI CODICE PULITO -->
         <div id="code-editor-area">
           <div class="code-toolbar">
             <span style="font-size:0.74rem; color:#9da3b8;">Codice HTML + &lt;style&gt; CSS pulito:</span>
@@ -432,7 +446,6 @@
     let uploadedPhotoDataUrl = "";
     let qrDataUrl = "";
 
-    // Stato trasformazione foto (spostamento X/Y e zoom)
     let photoOffsetX = 0;
     let photoOffsetY = 0;
     let photoScale = 1;
@@ -517,7 +530,7 @@ __|___|..|___|______|______|____
       if (!uploadedPhotoDataUrl) return "";
       const height = document.getElementById("photo-height").value;
       return `  <div class="draggable-photo-box" style="width:100%; height:${height}px; border-radius:12px; overflow:hidden; border:2px solid ${accent}; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center;">
-    <img id="user-card-photo" src="{{FOTO_UTENTE}}" alt="Foto" draggable="false" style="max-width:100%; max-height:100%; transform: translate(${photoOffsetX}px, ${photoOffsetY}px) scale(${photoScale}); transition: transform 0.04s linear; display:block;">
+    <img id="user-card-photo" src="{{FOTO_UTENTE}}" alt="Foto" draggable="false" style="max-width:100%; max-height:100%; transform: translate(${photoOffsetX}px, ${photoOffsetY}px) scale(${photoScale}); display:block;">
   </div>`;
     }
 
@@ -546,7 +559,6 @@ __|___|..|___|______|______|____
         ? `    <img src="{{QR_CODE}}" style="width:46px; height:46px; border-radius:6px; background:#fff; padding:2px;">`
         : "";
 
-      // Codice pulitissimo da mostrare nell'editor!
       const cleanTemplate = `<style>
   @keyframes starPulse {
     0%, 100% { transform: scale(1); filter: brightness(1); }
@@ -601,34 +613,29 @@ ${qrBlock}
       attachPhotoDragHandlers();
     }
 
-    // Drag & Drop interattivo per spostare la foto dentro il suo riquadro
+    // Pointer Events unificati (Mouse + Touch + Penna)
     function attachPhotoDragHandlers() {
       const box = document.querySelector(".draggable-photo-box");
       const img = document.getElementById("user-card-photo");
       if (!box || !img) return;
 
-      const onPointerDown = (e) => {
+      box.addEventListener("pointerdown", (e) => {
         isDraggingPhoto = true;
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        dragStartX = clientX - photoOffsetX;
-        dragStartY = clientY - photoOffsetY;
-      };
+        box.setPointerCapture(e.pointerId);
+        dragStartX = e.clientX - photoOffsetX;
+        dragStartY = e.clientY - photoOffsetY;
+      });
 
-      const onPointerMove = (e) => {
+      box.addEventListener("pointermove", (e) => {
         if (!isDraggingPhoto) return;
-        e.preventDefault();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        photoOffsetX = Math.round(clientX - dragStartX);
-        photoOffsetY = Math.round(clientY - dragStartY);
+        photoOffsetX = Math.round(e.clientX - dragStartX);
+        photoOffsetY = Math.round(e.clientY - dragStartY);
         img.style.transform = `translate(${photoOffsetX}px, ${photoOffsetY}px) scale(${photoScale})`;
-      };
+      });
 
-      const onPointerUp = () => {
+      const endDrag = () => {
         if (!isDraggingPhoto) return;
         isDraggingPhoto = false;
-        // Aggiorna anche le coordinate nel codice sorgente
         const editor = document.getElementById("raw-code-input");
         editor.value = editor.value.replace(
           /translate\([^)]+\)/,
@@ -636,15 +643,10 @@ ${qrBlock}
         );
       };
 
-      box.addEventListener("mousedown", onPointerDown);
-      box.addEventListener("touchstart", onPointerDown, { passive: false });
-      window.addEventListener("mousemove", onPointerMove);
-      window.addEventListener("touchmove", onPointerMove, { passive: false });
-      window.addEventListener("mouseup", onPointerUp);
-      window.addEventListener("touchend", onPointerUp);
+      box.addEventListener("pointerup", endDrag);
+      box.addEventListener("pointercancel", endDrag);
     }
 
-    // Upload foto utente
     document.getElementById("vis-photo").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -656,7 +658,7 @@ ${qrBlock}
         photoScale = 1;
         document.getElementById("photo-zoom").value = 100;
         document.getElementById("photo-zoom-val").textContent = "100";
-        document.getElementById("photo-status").textContent = "✓ Foto attiva (trascinala a destra!)";
+        document.getElementById("photo-status").textContent = "✓ Foto attiva (trascinala nel box!)";
         document.getElementById("btn-center-photo").style.display = "inline-block";
         document.getElementById("btn-remove-photo").style.display = "inline-block";
         document.getElementById("photo-controls").style.display = "grid";
@@ -684,7 +686,6 @@ ${qrBlock}
       syncVisualToCode();
     }
 
-    // Esporta PNG ad alta risoluzione
     async function exportCardPNG() {
       const stage = document.getElementById("card-render-stage");
       const canvas = await html2canvas(stage, { scale: 2.5, backgroundColor: null, useCORS: true });
@@ -707,7 +708,6 @@ ${qrBlock}
       }, "image/png");
     }
 
-    // Esporta come file HTML autonomo risolvendo {{FOTO_UTENTE}} e {{QR_CODE}}
     function exportCardHTML() {
       const resolvedCode = resolveAssets(document.getElementById("raw-code-input").value);
       const fullDoc = `<!DOCTYPE html>
